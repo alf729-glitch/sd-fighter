@@ -442,92 +442,92 @@
         portX: 0,
         accent: "#38bdf8",
         accent2: "#a855f7",
-        speed: 348,
-        boostSpeed: 760,
+        speed: 286,
+        boostSpeed: 650,
         jumpVel: -745,
         maxHp: 1000,
         moves: {
-          // Flash Combo 1: Fast 5F Mid Starter (J) -> chains into fc2 / fcOH / fcLow
+          // Flash Combo 1: 8F Mid Poke (J) -> +6F on hit, -6F on block (can 1-2 pressure into fc2 or risk mixup)
           fc1: {
-            anim: "slash1", startupF: 5, activeF: 4, recoveryF: 10,
-            hitstunF: 18, blockstunF: 11, dmg: 44, range: 132, kb: 135, meter: 7, lunge: 110,
-            level: "mid", heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash1", startupF: 8, activeF: 4, recoveryF: 17,
+            hitstunF: 23, blockstunF: 11, dmg: 44, range: 132, kb: 135, meter: 7, lunge: 95,
+            level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "輕斬"
           },
-          // Flash Combo 2: 6F Mid Slash (J -> J) -> branches into fc3 / fcOH (上段!) / fcLow (下段!)
+          // Flash Combo 2: 10F Mid Slash (J -> J) -> +4F on hit, -10F on block (NO mash into fc3 on block!)
           fc2: {
-            anim: "slash2", startupF: 6, activeF: 4, recoveryF: 12,
-            hitstunF: 20, blockstunF: 12, dmg: 52, range: 142, kb: 165, meter: 8, lunge: 140,
-            level: "mid", heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash2", startupF: 10, activeF: 4, recoveryF: 22,
+            hitstunF: 26, blockstunF: 12, dmg: 54, range: 144, kb: 165, meter: 8, lunge: 125,
+            level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "二連斬"
           },
-          // Flash Combo 3: 7F Rapid Kick flurry (J -> J -> J) -> chains into fc4 Finisher
+          // Flash Combo 3: 11F Rapid Kick (J -> J -> J, hit-confirm only!)
           fc3: {
-            anim: "kick", startupF: 7, activeF: 6, recoveryF: 14,
-            hitstunF: 22, blockstunF: 12, dmg: 58, range: 134, kb: 185, meter: 9, lunge: 150,
-            level: "mid", heavy: true, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "kick", startupF: 11, activeF: 6, recoveryF: 26,
+            hitstunF: 28, blockstunF: 12, dmg: 60, range: 136, kb: 185, meter: 9, lunge: 135,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "迅雷連踢"
           },
-          // Flash Combo 4 Finisher: 9F Huge Crescent Slash (J -> J -> J -> J) -> Knockdown + 2 Gems!
+          // Flash Combo 4 Finisher: 13F Huge Crescent (J -> J -> J -> J) -> Knockdown, -22F if blocked
           fc4: {
-            anim: "slash3", startupF: 9, activeF: 5, recoveryF: 22,
-            hitstunF: 30, blockstunF: 12, dmg: 84, range: 164, kb: 390, meter: 12, lunge: 185,
-            level: "mid", heavy: true, knockdown: true, launchVy: -370, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash3", startupF: 13, activeF: 5, recoveryF: 34,
+            hitstunF: 32, blockstunF: 12, dmg: 86, range: 166, kb: 390, meter: 12, lunge: 170,
+            level: "mid", heavy: true, knockdown: true, launchVy: -375, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "月牙破・終結"
           },
-          // Standing Heavy (K): Multi-kick rush (punishable on block -8F, cancels to Special/Ult)
+          // Standing Heavy (K): 14F startup, 30F recovery (-17F on block — clear punish opening!)
           midH: {
-            anim: "kick", startupF: 9, activeF: 7, recoveryF: 19,
-            hitstunF: 24, blockstunF: 12, dmg: 76, range: 132, kb: 240, meter: 10, lunge: 140,
-            level: "mid", heavy: true, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "kick", startupF: 14, activeF: 6, recoveryF: 30,
+            hitstunF: 28, blockstunF: 13, dmg: 78, range: 136, kb: 245, meter: 10, lunge: 130,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・迅雷亂踢"
           },
-          // Overhead Branch / Forward+K (上段・破蹲防! 13F readable startup, bounces into knockdown!)
+          // Overhead (上段・破蹲防! 19F humanly reactable startup with red glint, -20F on block!)
           fcOH: {
-            anim: "slash2", startupF: 13, activeF: 5, recoveryF: 21,
-            hitstunF: 26, blockstunF: 11, dmg: 78, range: 150, kb: 290, meter: 11, lunge: 180, hop: -245,
-            level: "high", heavy: true, knockdown: true, launchVy: -300, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash2", startupF: 19, activeF: 5, recoveryF: 32,
+            hitstunF: 28, blockstunF: 12, dmg: 80, range: 152, kb: 290, meter: 11, lunge: 165, hop: -245,
+            level: "high", heavy: true, knockdown: true, launchVy: -305, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・破防兜割"
           },
           // Air Attack (Jump + J/K -> Overhead 上段!)
           airAtk: {
-            anim: "slash1", startupF: 6, activeF: 8, recoveryF: 12,
-            hitstunF: 22, blockstunF: 14, dmg: 60, range: 138, kb: 170, meter: 8, lunge: 75,
+            anim: "slash1", startupF: 8, activeF: 8, recoveryF: 14,
+            hitstunF: 24, blockstunF: 14, dmg: 60, range: 138, kb: 170, meter: 8, lunge: 70,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・跳躍斬"
           },
-          // Low Light (Down + J -> 6F fast low starter, chains into fc2 or lowH!)
+          // Low Light (Down + J -> 9F fast low poke, -8F on block)
           lowL: {
-            anim: "slash3", startupF: 6, activeF: 4, recoveryF: 11,
-            hitstunF: 18, blockstunF: 10, dmg: 40, range: 136, kb: 125, meter: 6, lunge: 95,
-            level: "low", crouchAtk: true, heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash3", startupF: 9, activeF: 4, recoveryF: 18,
+            hitstunF: 22, blockstunF: 10, dmg: 42, range: 136, kb: 125, meter: 6, lunge: 85,
+            level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・低掃斬"
           },
-          // Low Heavy / Flash Combo Low Finisher (Down + K or J-J-↓K -> Low Sweep Knockdown, punishable -12F on block!)
+          // Low Heavy Sweep (Down + K -> 15F startup with green glint, 34F recovery, -22F on block!)
           lowH: {
-            anim: "slash3", startupF: 11, activeF: 5, recoveryF: 24,
-            hitstunF: 28, blockstunF: 12, dmg: 72, range: 158, kb: 290, meter: 10, lunge: 145,
-            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -275, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash3", startupF: 15, activeF: 5, recoveryF: 34,
+            hitstunF: 30, blockstunF: 12, dmg: 74, range: 160, kb: 295, meter: 10, lunge: 135,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -280, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・足拂月牙"
           },
           fcLow: {
-            anim: "slash3", startupF: 10, activeF: 5, recoveryF: 23,
-            hitstunF: 28, blockstunF: 12, dmg: 74, range: 160, kb: 310, meter: 10, lunge: 155,
-            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -290, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash3", startupF: 14, activeF: 5, recoveryF: 33,
+            hitstunF: 30, blockstunF: 12, dmg: 76, range: 162, kb: 310, meter: 10, lunge: 145,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支掃腿"
           },
-          // Special Beam (L — scales with Blue Gem Lv.1 / Lv.2 / Lv.3!)
+          // Special Beam (L — 16F startup, 32F recovery so close-range spam is punishable!)
           special: {
-            anim: "palm", startupF: 11, activeF: 5, recoveryF: 22,
-            hitstunF: 24, blockstunF: 13, dmg: 68, range: 125, kb: 260, meter: -25, lunge: 40,
+            anim: "palm", startupF: 16, activeF: 5, recoveryF: 32,
+            hitstunF: 26, blockstunF: 13, dmg: 68, range: 125, kb: 260, meter: -25, lunge: 35,
             level: "mid", heavy: true, knockdown: false, specialCancel: false, superCancel: true, boostCancel: false, gemDrop: 1,
-            proj: { speed: 660, dmg: 76, color: "#38bdf8", core: "#e0f2fe", r: 28, style: "sonic" },
+            proj: { speed: 600, dmg: 76, color: "#38bdf8", core: "#e0f2fe", r: 28, style: "sonic" },
             routes: {}, label: "蒼穹衝擊波"
           },
-          // Ultimate Super (U / Space — scales with Gold Gem Lv.1 / Lv.2 / Lv.3!)
+          // Ultimate Super (U / Space — 18F startup, 38F recovery!)
           ult: {
-            anim: "ult", startupF: 16, activeF: 14, recoveryF: 26,
-            hitstunF: 36, blockstunF: 16, dmg: 110, range: 220, kb: 490, meter: -100, lunge: 235,
+            anim: "ult", startupF: 18, activeF: 14, recoveryF: 38,
+            hitstunF: 36, blockstunF: 16, dmg: 112, range: 220, kb: 490, meter: -100, lunge: 225,
             level: "mid", heavy: true, isUlt: true, knockdown: true, launchVy: -440, gemDrop: 3,
             routes: {}, label: "奧義・武者破空斬"
           }
@@ -541,81 +541,81 @@
         portX: 160,
         accent: "#f59e0b",
         accent2: "#ef4444",
-        speed: 334,
-        boostSpeed: 780,
+        speed: 274,
+        boostSpeed: 665,
         jumpVel: -760,
         maxHp: 1040,
         moves: {
           fc1: {
-            anim: "slash1", startupF: 6, activeF: 4, recoveryF: 10,
-            hitstunF: 18, blockstunF: 11, dmg: 48, range: 136, kb: 140, meter: 7, lunge: 120,
-            level: "mid", heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash1", startupF: 9, activeF: 4, recoveryF: 17,
+            hitstunF: 23, blockstunF: 11, dmg: 48, range: 136, kb: 140, meter: 7, lunge: 105,
+            level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "龍牙斬"
           },
           fc2: {
-            anim: "slash2", startupF: 7, activeF: 4, recoveryF: 12,
-            hitstunF: 20, blockstunF: 12, dmg: 56, range: 146, kb: 170, meter: 8, lunge: 150,
-            level: "mid", heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash2", startupF: 11, activeF: 4, recoveryF: 22,
+            hitstunF: 26, blockstunF: 12, dmg: 58, range: 148, kb: 170, meter: 8, lunge: 135,
+            level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "炎龍連牙"
           },
           fc3: {
-            anim: "slash1", startupF: 7, activeF: 5, recoveryF: 14,
-            hitstunF: 22, blockstunF: 12, dmg: 62, range: 148, kb: 195, meter: 9, lunge: 160,
-            level: "mid", heavy: true, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash1", startupF: 11, activeF: 5, recoveryF: 26,
+            hitstunF: 28, blockstunF: 12, dmg: 64, range: 150, kb: 195, meter: 9, lunge: 145,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "龍翼亂舞"
           },
           fc4: {
-            anim: "special", startupF: 10, activeF: 6, recoveryF: 23,
-            hitstunF: 32, blockstunF: 12, dmg: 88, range: 168, kb: 410, meter: 12, lunge: 195,
+            anim: "special", startupF: 14, activeF: 6, recoveryF: 34,
+            hitstunF: 32, blockstunF: 12, dmg: 90, range: 168, kb: 410, meter: 12, lunge: 180,
             level: "mid", heavy: true, knockdown: true, launchVy: -385, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "炎龍破・終結"
           },
           midH: {
-            anim: "slash2", startupF: 10, activeF: 6, recoveryF: 20,
-            hitstunF: 24, blockstunF: 12, dmg: 80, range: 152, kb: 260, meter: 10, lunge: 175,
-            level: "mid", heavy: true, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash2", startupF: 15, activeF: 6, recoveryF: 31,
+            hitstunF: 28, blockstunF: 13, dmg: 82, range: 154, kb: 260, meter: 10, lunge: 160,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・炎龍破"
           },
           fcOH: {
-            anim: "slash2", startupF: 13, activeF: 5, recoveryF: 21,
-            hitstunF: 26, blockstunF: 11, dmg: 82, range: 152, kb: 300, meter: 11, lunge: 185, hop: -255,
+            anim: "slash2", startupF: 19, activeF: 5, recoveryF: 32,
+            hitstunF: 28, blockstunF: 12, dmg: 84, range: 154, kb: 300, meter: 11, lunge: 170, hop: -255,
             level: "high", heavy: true, knockdown: true, launchVy: -310, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・翔龍壓斬"
           },
           airAtk: {
-            anim: "slash1", startupF: 6, activeF: 8, recoveryF: 12,
-            hitstunF: 22, blockstunF: 14, dmg: 64, range: 140, kb: 175, meter: 8, lunge: 80,
+            anim: "slash1", startupF: 8, activeF: 8, recoveryF: 14,
+            hitstunF: 24, blockstunF: 14, dmg: 64, range: 140, kb: 175, meter: 8, lunge: 75,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・飛翼斬"
           },
           lowL: {
-            anim: "slash1", startupF: 6, activeF: 4, recoveryF: 11,
-            hitstunF: 18, blockstunF: 10, dmg: 44, range: 138, kb: 130, meter: 6, lunge: 100,
-            level: "low", crouchAtk: true, heavy: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            anim: "slash1", startupF: 9, activeF: 4, recoveryF: 18,
+            hitstunF: 22, blockstunF: 10, dmg: 46, range: 138, kb: 130, meter: 6, lunge: 90,
+            level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・地龍斬"
           },
           lowH: {
-            anim: "slash2", startupF: 11, activeF: 5, recoveryF: 24,
-            hitstunF: 28, blockstunF: 12, dmg: 76, range: 160, kb: 300, meter: 10, lunge: 155,
-            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -280, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash2", startupF: 15, activeF: 5, recoveryF: 34,
+            hitstunF: 30, blockstunF: 12, dmg: 78, range: 162, kb: 300, meter: 10, lunge: 145,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -285, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・炎龍掃尾"
           },
           fcLow: {
-            anim: "slash2", startupF: 10, activeF: 5, recoveryF: 23,
-            hitstunF: 28, blockstunF: 12, dmg: 78, range: 162, kb: 320, meter: 10, lunge: 165,
-            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash2", startupF: 14, activeF: 5, recoveryF: 33,
+            hitstunF: 30, blockstunF: 12, dmg: 80, range: 164, kb: 320, meter: 10, lunge: 150,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -300, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支龍尾"
           },
           special: {
-            anim: "special", startupF: 12, activeF: 5, recoveryF: 23,
-            hitstunF: 24, blockstunF: 13, dmg: 72, range: 148, kb: 270, meter: -25, lunge: 70,
+            anim: "special", startupF: 17, activeF: 5, recoveryF: 33,
+            hitstunF: 26, blockstunF: 13, dmg: 72, range: 148, kb: 270, meter: -25, lunge: 60,
             level: "mid", heavy: true, knockdown: false, specialCancel: false, superCancel: true, boostCancel: false, gemDrop: 1,
-            proj: { speed: 620, dmg: 82, color: "#f97316", core: "#fef08a", r: 30, style: "flame" },
+            proj: { speed: 565, dmg: 82, color: "#f97316", core: "#fef08a", r: 30, style: "flame" },
             routes: {}, label: "天翔龍烈焰波"
           },
           ult: {
-            anim: "ult", startupF: 16, activeF: 14, recoveryF: 26,
-            hitstunF: 36, blockstunF: 16, dmg: 116, range: 230, kb: 510, meter: -100, lunge: 245,
+            anim: "ult", startupF: 18, activeF: 14, recoveryF: 38,
+            hitstunF: 36, blockstunF: 16, dmg: 118, range: 230, kb: 510, meter: -100, lunge: 235,
             level: "mid", heavy: true, isUlt: true, knockdown: true, launchVy: -450, gemDrop: 3,
             routes: {}, label: "奧義・龍神焚天斬"
           }
@@ -697,6 +697,7 @@
         moveData: null,
         movePhase: "none", // startup | active | recovery
         moveContact: null, // null | "hit" | "block"
+        extraRecoveryT: 0,
         ultHitsLeft: 0,
         ultNextHitT: 0,
         projFired: false,
@@ -1013,6 +1014,7 @@
       f.moveData = mv;
       f.movePhase = "startup";
       f.moveContact = null;
+      f.extraRecoveryT = 0;
       f.anim = mv.anim;
       f.animT = 0;
       f.stateT = 0;
@@ -1096,9 +1098,9 @@
       const away = dx >= 0 ? "left" : "right";
 
       const dp = {
-        easy:   { react: 0.40, guardChance: 0.28, mixupRead: 0.35, aggro: 0.45, techChance: 0.20, gemSeek: 0.30 },
-        normal: { react: 0.22, guardChance: 0.56, mixupRead: 0.62, aggro: 0.68, techChance: 0.55, gemSeek: 0.65 },
-        hard:   { react: 0.10, guardChance: 0.80, mixupRead: 0.84, aggro: 0.88, techChance: 0.85, gemSeek: 0.90 }
+        easy:   { react: 0.68, guardChance: 0.44, mixupRead: 0.35, aggro: 0.40, techChance: 0.20, gemSeek: 0.30 },
+        normal: { react: 0.44, guardChance: 0.68, mixupRead: 0.62, aggro: 0.60, techChance: 0.55, gemSeek: 0.65 },
+        hard:   { react: 0.25, guardChance: 0.85, mixupRead: 0.84, aggro: 0.80, techChance: 0.85, gemSeek: 0.90 }
       }[config.diff];
 
       // Tech recovery (受身) when launched!
@@ -1120,9 +1122,9 @@
       }
 
       // Pocket Fighter AI: chase nearby dropped Power Gems!
-      if (state.gems.length > 0 && dist > 160 && Math.random() < dp.gemSeek) {
+      if (state.gems.length > 0 && dist > 165 && Math.random() < dp.gemSeek) {
         const nearest = state.gems.reduce((best, g) => Math.abs(g.x - f.x) < Math.abs(best.x - f.x) ? g : best, state.gems[0]);
-        if (Math.abs(nearest.x - f.x) < 260) {
+        if (Math.abs(nearest.x - f.x) < 250) {
           inp[nearest.x >= f.x ? "right" : "left"] = true;
           return inp;
         }
@@ -1131,53 +1133,53 @@
       f.aiGoalT -= dt;
       if (f.aiGoalT <= 0) {
         const r = Math.random();
-        if (dist > 250) f.aiGoal = r < 0.78 ? "approach" : "zone";
-        else if (dist > 138) f.aiGoal = r < dp.aggro ? "approach" : "space";
-        else f.aiGoal = r < 0.76 ? "brawl" : "retreat";
-        f.aiGoalT = 0.26 + Math.random() * 0.40;
+        if (dist > 260) f.aiGoal = r < 0.72 ? "approach" : "zone";
+        else if (dist > 148) f.aiGoal = r < dp.aggro ? "approach" : "space";
+        else f.aiGoal = r < 0.52 ? "brawl" : "retreat";
+        f.aiGoalT = 0.36 + Math.random() * 0.48;
       }
 
       if (f.aiGoal === "approach") {
         inp[towards] = true;
-        if (dist > 235 && f.boost >= 42 && Math.random() < 0.04) inp.boost = true;
-      } else if (f.aiGoal === "retreat" || (f.aiGoal === "space" && dist < 175)) {
+        if (dist > 250 && f.boost >= 45 && Math.random() < 0.025) inp.boost = true;
+      } else if (f.aiGoal === "retreat" || (f.aiGoal === "space" && dist < 185)) {
         inp[away] = true;
       }
 
       f.aiCooldown -= dt;
       if (f.aiCooldown <= 0) {
-        // Flash Combo continuation on confirmed hit!
+        // Flash Combo continuation ONLY on confirmed hit!
         if (f.state === "attack" && f.moveContact === "hit" && f.moveData) {
           const r = Math.random();
-          if (f.meter >= 100 && r < 0.30) { inp.ult = true; f.aiCooldown = 0.4; }
-          else if (f.moveData.routes.heavy && r < 0.28) { inp.heavy = true; f.aiCooldown = 0.14; }
-          else if (f.moveData.routes.lowHeavy && r < 0.50) { inp.down = true; inp.heavy = true; f.aiCooldown = 0.14; }
-          else if (f.moveData.routes.light && r < dp.aggro) { inp.light = true; f.aiCooldown = 0.12; }
-          else if (f.meter >= 25 && r < 0.72) { inp.special = true; f.aiCooldown = 0.35; }
+          if (f.meter >= 100 && r < 0.28) { inp.ult = true; f.aiCooldown = 0.55; }
+          else if (f.moveData.routes.heavy && r < 0.26) { inp.heavy = true; f.aiCooldown = 0.24; }
+          else if (f.moveData.routes.lowHeavy && r < 0.48) { inp.down = true; inp.heavy = true; f.aiCooldown = 0.24; }
+          else if (f.moveData.routes.light && r < dp.aggro) { inp.light = true; f.aiCooldown = 0.20; }
+          else if (f.meter >= 25 && r < 0.70) { inp.special = true; f.aiCooldown = 0.50; }
           return inp;
         }
-        // Punish opponent recovery!
-        const oppWhiffing = opp.state === "attack" && opp.movePhase === "recovery" && dist < 155;
+        // Punish opponent heavy/whiff recovery!
+        const oppWhiffing = opp.state === "attack" && opp.movePhase === "recovery" && opp.moveContact !== "hit" && dist < 160;
         if (oppWhiffing) {
           inp.light = true;
-          f.aiCooldown = 0.12;
+          f.aiCooldown = 0.22;
           return inp;
         }
-        if (f.meter >= 100 && dist < 210 && Math.random() < 0.55) {
+        if (f.meter >= 100 && dist < 210 && Math.random() < 0.45) {
           inp.ult = true;
-          f.aiCooldown = dp.react + 0.35;
-        } else if (dist < 140) {
+          f.aiCooldown = dp.react + 0.45;
+        } else if (dist < 142) {
           const r = Math.random();
-          if (r < 0.48) { inp.light = true; f.aiCooldown = dp.react + 0.12; }
-          else if (r < 0.70) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.14; }
-          else if (r < 0.86) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.26; }
-          else { inp.heavy = true; f.aiCooldown = dp.react + 0.24; }
-        } else if (dist >= 185 && dist < 440 && f.meter >= 25 && Math.random() < 0.48) {
+          if (r < 0.42) { inp.light = true; f.aiCooldown = dp.react + 0.22; }
+          else if (r < 0.64) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.24; }
+          else if (r < 0.80) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
+          else { inp.heavy = true; f.aiCooldown = dp.react + 0.34; }
+        } else if (dist >= 200 && dist < 440 && f.meter >= 25 && Math.random() < 0.42) {
           inp.special = true;
-          f.aiCooldown = dp.react + 0.55;
-        } else if (dist < 220 && Math.random() < 0.14) {
+          f.aiCooldown = dp.react + 0.70;
+        } else if (dist < 220 && Math.random() < 0.12) {
           inp.up = true; inp[towards] = true;
-          f.aiCooldown = dp.react + 0.25;
+          f.aiCooldown = dp.react + 0.35;
         } else {
           f.aiCooldown = dp.react;
         }
@@ -1212,29 +1214,36 @@
       }
 
       const now = performance.now();
-      const perfectGuard = blocked && (now - defender.backStartTime < 210);
+      const perfectGuard = blocked && (now - defender.backStartTime < 230);
 
       if (blocked) {
-        const chip = perfectGuard ? 0 : Math.max(3, Math.round(dmg * 0.14));
+        const chip = perfectGuard ? 0 : Math.max(2, Math.round(dmg * 0.12));
         defender.hp = Math.max(1, defender.hp - chip);
         defender.state = "blockstun";
-        defender.stateT = (perfectGuard ? Math.max(6, blockstunF - 4) : blockstunF) * F;
+        // Just Guard recovers MUCH faster & staggers attacker (+12F extra recovery!) for a real reversal turn!
+        defender.stateT = (perfectGuard ? Math.max(4, blockstunF - 7) : blockstunF) * F;
         defender.anim = "guard";
-        defender.guardFlashT = defender.stateT;
-        defender.vx = attacker.facing * kb * (perfectGuard ? 0.20 : 0.45);
-        defender.meter = Math.min(100, defender.meter + (perfectGuard ? 15 : 5));
-        attacker.meter = Math.min(100, attacker.meter + 3);
-        state.hitStop = perfectGuard ? 0.09 : 0.045;
+        defender.guardFlashT = Math.max(0.24, defender.stateT);
+        // Stronger block pushback breaks point-blank mash loops & resets neutral spacing!
+        defender.vx = attacker.facing * Math.max(200, kb * (perfectGuard ? 0.35 : 0.88));
+        if (attacker.state === "attack") {
+          attacker.vx = -attacker.facing * (perfectGuard ? 185 : 95);
+          if (perfectGuard) attacker.extraRecoveryT += 12 * F;
+        }
+        defender.meter = Math.min(100, defender.meter + (perfectGuard ? 18 : 6));
+        if (perfectGuard) defender.boost = Math.min(100, defender.boost + 28);
+        attacker.meter = Math.min(100, attacker.meter + 2);
+        state.hitStop = perfectGuard ? 0.13 : 0.068;
         SFX.guard(perfectGuard);
         const gx = defender.x + defender.facing * 26;
         const gy = isCrouchGuard ? defender.y - 46 : defender.y - 84;
-        spawnSparks(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 18 : 10, 260, 4);
-        spawnRing(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 74 : 50);
-        spawnPopup(gx, gy - 32, perfectGuard ? "JUST GUARD!" : (isCrouchGuard ? `蹲擋 -${chip}` : `站擋 -${chip}`), perfectGuard ? "#facc15" : "#7dd3fc", perfectGuard ? 1.1 : 0.85);
+        spawnSparks(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 22 : 12, 280, 4.5);
+        spawnRing(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 90 : 54);
+        spawnPopup(gx, gy - 32, perfectGuard ? "JUST GUARD! 反擊!" : (isCrouchGuard ? `蹲擋 -${chip}` : `站擋 -${chip}`), perfectGuard ? "#facc15" : "#7dd3fc", perfectGuard ? 1.15 : 0.88);
         return "block";
       }
 
-      // Check COUNTER (hit during opponent startup!) or PUNISH (hit during opponent whiff recovery!)
+      // Check COUNTER (hit during opponent startup!) or PUNISH (hit during opponent whiff/unsafe recovery!)
       const isCounter = defender.state === "attack" && defender.movePhase === "startup";
       const isPunish = defender.state === "attack" && defender.movePhase === "recovery";
 
@@ -1248,7 +1257,7 @@
       // Combo Damage Scaling (Pocket Fighter / Capcom feel!)
       const scaleIdx = Math.min(COMBO_SCALING.length - 1, attacker.comboCount);
       const scaleMult = isUlt ? Math.max(0.60, COMBO_SCALING[scaleIdx]) : COMBO_SCALING[scaleIdx];
-      const bonusMult = (isCounter || isPunish) ? 1.15 : 1.0;
+      const bonusMult = (isCounter || isPunish) ? 1.18 : 1.0;
       const guardUltMult = (tryingGuard && isUlt) ? 0.55 : 1.0;
       const finalDmg = Math.max(8, Math.round(dmg * scaleMult * bonusMult * guardUltMult));
 
@@ -1258,9 +1267,10 @@
       defender.moveKey = null;
       defender.moveData = null;
       defender.movePhase = "none";
+      defender.extraRecoveryT = 0;
 
       attacker.comboCount++;
-      attacker.comboTimer = 1.45;
+      attacker.comboTimer = 1.55;
       if (attacker.side === 0) {
         state.matchStats.p1MaxCombo = Math.max(state.matchStats.p1MaxCombo, attacker.comboCount);
         state.matchStats.p1Dmg += finalDmg;
@@ -1281,12 +1291,12 @@
         defender.vy = launchVy || -330;
         defender.vx = attacker.facing * Math.max(220, kb * 0.9);
         defender.y = Math.min(defender.y, GROUND_Y - 4);
-        defender.techWindowT = 0.65; // Player can press Tech (受身) mid-air or before landing!
+        defender.techWindowT = 0.68;
       } else {
         defender.state = "hit";
         defender.anim = "hit";
         defender.animT = 0;
-        const extraF = (isCounter || isPunish) ? 5 : 0;
+        const extraF = (isCounter || isPunish) ? 6 : 0;
         defender.stateT = (hitstunF + extraF) * F;
         defender.vx = attacker.facing * kb;
       }
@@ -1297,8 +1307,9 @@
         spawnPowerGems(hitX, hitY, Math.min(3, totalGems), attacker.facing);
       }
 
-      state.hitStop = isUlt ? 0.13 : (isCounter ? 0.11 : (heavy ? 0.08 : 0.048));
-      state.shake = isUlt ? 15 : (heavy || isCounter ? 8.5 : 4);
+      // Meatier, deliberate hitstop for clear arcade readability!
+      state.hitStop = isUlt ? 0.16 : ((isCounter || isPunish || guardBrokenBy) ? 0.145 : (heavy ? 0.11 : 0.072));
+      state.shake = isUlt ? 16 : (heavy || isCounter || isPunish ? 9.5 : 4.5);
 
       if (guardBrokenBy) SFX.guardBreak();
       else if (isCounter) SFX.counter();
@@ -1461,7 +1472,7 @@
         const mv = f.moveData;
         const startupT = mv.startupF * F;
         const activeEndT = (mv.startupF + mv.activeF) * F;
-        const totalT = getMoveTotalDur(mv);
+        const totalT = getMoveTotalDur(mv) + f.extraRecoveryT;
 
         // Update authentic 3-phase frame state: startup -> active -> recovery!
         if (f.stateT < startupT) f.movePhase = "startup";
@@ -1534,10 +1545,10 @@
           }
         }
 
-        // === CANCEL WINDOWS (ONLY ON CONTACT — WHIFF MUST EAT FULL RECOVERY!) ===
+        // === CANCEL WINDOWS (ONLY ON CONTACT — WHIFF & JUST-GUARDED ATTACKS MUST EAT FULL RECOVERY!) ===
         const hasContact = f.moveContact === "hit" || f.moveContact === "block";
         const onHit = f.moveContact === "hit";
-        if (hasContact && f.stateT >= startupT + 2 * F) {
+        if (hasContact && f.extraRecoveryT <= 0 && f.stateT >= startupT + 2 * F) {
           // 1) Super Cancel (into Ult)
           if (inp.ult && f.meter >= 100 && (mv.specialCancel || mv.superCancel) && onHit) {
             use("ult");
@@ -1555,20 +1566,20 @@
             startAttack(f, "special", "SPECIAL CANCEL!");
             return;
           }
-          // 4) Pocket Fighter Flash Combo Branching! (Works on Hit & Light Block-pressure!)
-          const canBranch = onHit || (!mv.heavy && f.moveContact === "block");
-          if (canBranch && mv.routes) {
-            if (inp.heavy && inp.down && mv.routes.lowHeavy) {
+          // 4) Pocket Fighter Flash Combo Branching!
+          // On Hit: full combo tree. On Block: only 1-step poke (blockChain) or risky reactable Overhead/Low mixup!
+          if (mv.routes) {
+            if (inp.heavy && inp.down && mv.routes.lowHeavy && (onHit || mv.blockChain || f.moveKey === "fc2")) {
               use("heavy");
               startAttack(f, mv.routes.lowHeavy, "FLASH LOW!");
               return;
             }
-            if (inp.heavy && mv.routes.heavy) {
+            if (inp.heavy && mv.routes.heavy && (onHit || mv.blockChain || f.moveKey === "fc2")) {
               use("heavy");
               startAttack(f, mv.routes.heavy, mv.routes.heavy === "fcOH" ? "FLASH HIGH!" : "FLASH COMBO!");
               return;
             }
-            if (inp.light && mv.routes.light) {
+            if (inp.light && mv.routes.light && (onHit || mv.blockChain)) {
               use("light");
               startAttack(f, mv.routes.light, mv.routes.light === "fc4" ? "FLASH FINISH!" : null);
               return;
@@ -1583,6 +1594,7 @@
           f.moveData = null;
           f.movePhase = "none";
           f.moveContact = null;
+          f.extraRecoveryT = 0;
         }
       } else {
         // === NEUTRAL / MOVEMENT / CROUCH / AUTO-GUARD / ATTACK TRIGGERS ===
@@ -1861,14 +1873,24 @@
     }
 
     // === RENDERING ===
-    function getSpriteFrame(charId, animName, animT, moveDur) {
+    function getSpriteFrame(charId, animName, animT, moveData, extraRecT = 0) {
       const atlasKey = CHARS[charId].atlasKey;
       const meta = SPRITE_META[atlasKey];
       const list = meta.anims[animName] || meta.anims.idle;
       let idx = 0;
-      if (moveDur) {
-        const p = Math.min(0.999, Math.max(0, animT / moveDur));
-        idx = Math.floor(p * list.length);
+      if (moveData && typeof moveData === "object") {
+        const st = moveData.startupF * F;
+        const ac = moveData.activeF * F;
+        const rc = moveData.recoveryF * F + extraRecT;
+        let p = 0;
+        if (animT < st) {
+          p = (animT / Math.max(0.001, st)) * 0.28; // windup anticipation
+        } else if (animT < st + ac) {
+          p = 0.28 + ((animT - st) / Math.max(0.001, ac)) * 0.44; // explosive strike peak!
+        } else {
+          p = 0.72 + Math.min(0.999, (animT - st - ac) / Math.max(0.001, rc)) * 0.279; // follow-through recovery
+        }
+        idx = Math.min(list.length - 1, Math.max(0, Math.floor(p * list.length)));
       } else {
         const fps = animName === "idle" ? 8 : (animName === "run" ? 13 : 10);
         idx = Math.floor(animT * fps) % list.length;
@@ -2004,8 +2026,8 @@
 
     function drawFighter(f) {
       if (!assetsReady) return;
-      const moveDur = f.state === "attack" && f.moveData ? getMoveTotalDur(f.moveData) : null;
-      const { img, fr } = getSpriteFrame(f.charId, f.anim, f.animT, moveDur);
+      const mvRef = f.state === "attack" && f.moveData ? f.moveData : null;
+      const { img, fr } = getSpriteFrame(f.charId, f.anim, mvRef ? f.stateT : f.animT, mvRef, f.extraRecoveryT);
       const [sx, sy, sw, sh, ox, oy] = fr;
 
       // Ground shadow
@@ -2050,6 +2072,13 @@
         (f.state === "blockstun" && f.holdingCrouch) ||
         (f.state === "attack" && f.moveData && f.moveData.crouchAtk);
 
+      // Clear visual recovery vulnerability when stuck in whiff / unsafe heavy / Just-Guarded recovery!
+      const isPunishableRecovery =
+        f.state === "attack" &&
+        f.movePhase === "recovery" &&
+        f.moveData &&
+        (f.extraRecoveryT > 0 || (f.moveContact !== "hit" && f.moveData.recoveryF >= 22));
+
       ctx.save();
       ctx.translate(f.x, f.y);
       if (f.state === "ko" || f.state === "knockdown") {
@@ -2067,6 +2096,8 @@
         ctx.globalAlpha = 0.85;
       } else if (f.state === "boost") {
         ctx.rotate(f.facing * 0.14);
+      } else if (isPunishableRecovery) {
+        ctx.rotate(f.facing * 0.08); // visible over-extension during heavy recovery!
       }
 
       // Wakeup / Tech invulnerability shimmer
@@ -2082,9 +2113,54 @@
         ctx.filter = "hue-rotate(155deg) saturate(1.25)";
       } else if (f.state === "hit" && Math.floor(performance.now() / 45) % 2 === 0) {
         ctx.filter = "brightness(1.85)";
+      } else if (isPunishableRecovery) {
+        ctx.filter = "brightness(0.84) saturate(0.85)";
       }
       ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
       ctx.restore();
+
+      // Startup Telegraph Glint for humanly reactable Overhead (紅・上段) & Low Sweep (綠・下段)!
+      if (f.state === "attack" && f.movePhase === "startup" && f.moveData && f.moveData.heavy && !f.moveData.isUlt && !f.moveData.proj) {
+        const lv = f.moveData.level;
+        if (lv === "high" || lv === "low") {
+          const p = f.stateT / Math.max(0.01, f.moveData.startupF * F);
+          const gx = f.x + f.facing * 26;
+          const gy = lv === "high" ? f.y - 118 : f.y - 26;
+          const col = lv === "high" ? "#fb7185" : "#34d399";
+          ctx.save();
+          ctx.globalAlpha = 0.45 + 0.55 * Math.sin(p * Math.PI);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 3;
+          const r = 10 + (1 - p) * 18;
+          ctx.beginPath();
+          ctx.arc(gx, gy, r, 0, Math.PI * 2);
+          ctx.stroke();
+          // 4-point starburst glint
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - 12); ctx.lineTo(gx + 3.5, gy - 3.5); ctx.lineTo(gx + 12, gy);
+          ctx.lineTo(gx + 3.5, gy + 3.5); ctx.lineTo(gx, gy + 12); ctx.lineTo(gx - 3.5, gy + 3.5);
+          ctx.lineTo(gx - 12, gy); ctx.lineTo(gx - 3.5, gy - 3.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Recovery Vulnerability Tag ("破綻!" amber shimmer on Just Guarded or Heavy Whiff/Block recovery)
+      if (isPunishableRecovery) {
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#020617";
+        const rTxt = f.extraRecoveryT > 0 ? "受創硬直!" : "收招破綻";
+        ctx.strokeText(rTxt, f.x, f.y - 122);
+        ctx.fillStyle = f.extraRecoveryT > 0 ? "#facc15" : "#fb923c";
+        ctx.fillText(rTxt, f.x, f.y - 122);
+        ctx.restore();
+      }
 
       // Tech Recovery Prompt above tumbling fighter!
       if (f.state === "tumble" && f.techWindowT > 0 && (f.side === 0 || config.mode === "pvp")) {
