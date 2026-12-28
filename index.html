@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>機甲無雙：武者巴巴托斯 vs 天翔龍孔明 — MECHA DUEL</title>
+  <title>機甲無雙：武者巴巴托斯 vs 天翔龍孔明 — SD FIGHTER</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -39,29 +39,39 @@
       background: var(--background);
       color: var(--foreground);
     }
-    .touch-btn {
+    .pad-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      border-radius: 9999px;
-      font-weight: 700;
+      border-radius: 0.75rem;
+      font-weight: 800;
       font-size: 13px;
-      border: 1.5px solid rgba(255,255,255,0.28);
-      background: rgba(15, 23, 42, 0.72);
-      color: #f8fafc;
-      backdrop-filter: blur(4px);
-      transition: transform 0.06s ease, background-color 0.06s ease;
+      line-height: 1.1;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      transition: transform 0.06s ease, background-color 0.06s ease, border-color 0.06s ease;
+      cursor: pointer;
     }
-    .touch-btn:active, .touch-btn.active {
-      transform: scale(0.92);
-      background: rgba(56, 189, 248, 0.55);
-      border-color: #7dd3fc;
+    .pad-btn:active, .pad-btn.active {
+      transform: scale(0.93);
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
     }
-    .touch-btn.ult-ready {
-      border-color: #facc15;
-      background: rgba(202, 138, 4, 0.72);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    .pad-btn.boost-btn {
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #10b981;
+    }
+    .pad-btn.boost-btn:active, .pad-btn.boost-btn.active {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #34d399;
+    }
+    .pad-btn.ult-ready {
+      border-color: #eab308;
+      background: rgba(234, 179, 8, 0.22);
+      color: #facc15;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
     }
     .fighter-card {
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
@@ -85,28 +95,29 @@
         <div class="w-2.5 h-6 rounded-sm bg-sky-500 shrink-0"></div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">機甲無雙：武者巴巴托斯 vs 天翔龍孔明</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">2D 機甲格鬥對戰 — 支援單人街機 / 雙人對戰 / 訓練模式</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">KOF 風格上／中／下三段攻防・拉後自動防禦・衝前 Booster</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
         <button id="btn-menu" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">選單</button>
         <button id="btn-restart" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">重開本場</button>
-        <button id="btn-touch-toggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">觸控按鍵</button>
+        <button id="btn-touch-toggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">虛擬手掣</button>
         <button id="btn-sound" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">音效：開</button>
       </div>
     </header>
 
-    <!-- Main Stage Canvas Container -->
+    <!-- Main Stage Card -->
     <main class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm">
+      <!-- Unobstructed 16:9 Fight Canvas -->
       <div id="stage-wrap" class="stage-frame">
         <canvas id="game-canvas" width="960" height="540" class="w-full h-full"></canvas>
 
         <!-- Start / Character Select Overlay -->
         <div id="overlay-menu" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/82 backdrop-blur-sm z-20 overflow-y-auto">
           <div class="w-full max-w-2xl rounded-xl border border-slate-700/80 bg-slate-900/95 text-slate-100 p-4 sm:p-5 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
-                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">MECHA DUEL ARCADE</div>
+                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">SD FIGHTER ARCADE</div>
                 <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">選擇模式與機體</h2>
               </div>
               <div class="flex gap-1.5" id="mode-tabs">
@@ -175,8 +186,15 @@
               </div>
             </div>
 
+            <!-- KOF Mechanics Quick Tip -->
+            <div class="rounded-lg bg-slate-800/70 border border-slate-700/70 px-3 py-2 text-xs text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+              <span><strong class="text-sky-400">拉後自動擋</strong>：退後擋上/中段，下+後蹲擋中/下段</span>
+              <span><strong class="text-amber-400">上/中/下三段</strong>：跳或前+K破蹲防・蹲+J/K破站防</span>
+              <span><strong class="text-emerald-400">衝前 Booster</strong>：按 Shift/I 或連按前噴射突進</span>
+            </div>
+
             <!-- Difficulty & Start Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-800">
               <div id="diff-wrap" class="flex items-center gap-2">
                 <span class="text-xs text-slate-400 font-semibold">AI 難度：</span>
                 <button data-diff="easy" class="diff-btn px-2.5 py-1 text-xs font-bold rounded-md bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">新手</button>
@@ -202,49 +220,60 @@
             </div>
           </div>
         </div>
-
-        <!-- On-Screen Touch Controls (Auto on touch screens or toggled) -->
-        <div id="touch-controls" class="hidden absolute inset-x-0 bottom-0 p-3 flex items-end justify-between pointer-events-none z-10">
-          <!-- Left D-Pad -->
-          <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
-            <div></div>
-            <button class="touch-btn w-12 h-12" data-key="KeyW">跳</button>
-            <div></div>
-            <button class="touch-btn w-12 h-12" data-key="KeyA">◀</button>
-            <button class="touch-btn w-12 h-12" data-key="KeyS">防</button>
-            <button class="touch-btn w-12 h-12" data-key="KeyD">▶</button>
-          </div>
-          <!-- Right Action Pad -->
-          <div class="grid grid-cols-2 gap-2 pointer-events-auto">
-            <button class="touch-btn w-14 h-14" data-key="KeyJ"><span>輕斬</span></button>
-            <button class="touch-btn w-14 h-14" data-key="KeyK"><span>重擊</span></button>
-            <button class="touch-btn w-14 h-14" data-key="KeyL"><span>氣波</span></button>
-            <button id="touch-ult-btn" class="touch-btn w-14 h-14" data-key="KeyU"><span>奧義</span></button>
-          </div>
-        </div>
       </div>
 
-      <!-- Controls Reference Footer -->
-      <div class="px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--card)] grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span class="font-bold text-sky-500">P1 操作</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">A</span> <span class="key-cap">D</span> 移動 (連按衝刺)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">W</span> 跳</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">S</span> 防禦</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">J</span> 連斬</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">K</span> 連踢/重斬</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">L</span> 氣波(25氣)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">U</span> / <span class="key-cap">Space</span> 奧義(100氣)</span>
+      <!-- Dedicated Control Deck BELOW Canvas (Never blocks the arena!) -->
+      <section id="touch-controls" class="hidden border-t border-[var(--border)] bg-[var(--card)] px-3 py-3 sm:px-5">
+        <div class="flex items-center justify-between gap-3 max-w-2xl mx-auto">
+          <!-- Left D-Pad (Move / Jump / Crouch — Hold Back to Auto-Guard!) -->
+          <div class="grid grid-cols-3 gap-1.5 shrink-0">
+            <div></div>
+            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyW"><span>▲</span><span class="text-xs opacity-70">跳</span></button>
+            <div></div>
+            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyA"><span>◀</span><span class="text-xs opacity-70">左/擋</span></button>
+            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyS"><span>▼</span><span class="text-xs opacity-70">蹲</span></button>
+            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyD"><span>▶</span><span class="text-xs opacity-70">右/擋</span></button>
+          </div>
+
+          <!-- Center Booster Button -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button type="button" class="pad-btn boost-btn px-3.5 py-2.5 sm:px-5 sm:py-3" data-key="ShiftLeft">
+              <span>⚡ BOOST</span>
+              <span class="text-xs opacity-80">衝前噴射</span>
+            </button>
+            <span class="text-xs text-[var(--muted-foreground)] text-center">拉後自動擋・下+攻掃下段</span>
+          </div>
+
+          <!-- Right Action Pad -->
+          <div class="grid grid-cols-2 gap-1.5 shrink-0">
+            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyJ"><span>輕攻</span><span class="text-xs opacity-70">J 連段</span></button>
+            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyK"><span>重攻</span><span class="text-xs opacity-70">K 破防</span></button>
+            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyL"><span>氣波</span><span class="text-xs opacity-70">L 25氣</span></button>
+            <button type="button" id="touch-ult-btn" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyU"><span>奧義</span><span class="text-xs opacity-70">U 滿氣</span></button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 md:border-l md:border-[var(--border)] md:pl-3">
-          <span class="font-bold text-amber-500">P2 操作 (雙人模式)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">←</span> <span class="key-cap">→</span> 移動</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">↑</span> 跳</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">↓</span> 防禦</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">1</span> / <span class="key-cap">N</span> 斬</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">2</span> / <span class="key-cap">M</span> 重</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">3</span> / <span class="key-cap">,</span> 波</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">4</span> / <span class="key-cap">.</span> 奧義</span>
+      </section>
+
+      <!-- Controls Reference Footer -->
+      <div class="px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--card)] grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-xs">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <span class="font-bold text-sky-500">P1 操作</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">A</span><span class="key-cap">D</span> 移動 (拉後自動擋)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">W</span> 跳 / <span class="key-cap">S</span> 蹲</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">Shift</span> / <span class="key-cap">I</span> 衝前Booster</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">J</span> 中段連斬 (<span class="key-cap">S</span>+<span class="key-cap">J</span>下段)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">K</span> 重擊 (前+<span class="key-cap">K</span>上段破蹲防 / <span class="key-cap">S</span>+<span class="key-cap">K</span>下掃)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">L</span> 氣波 / <span class="key-cap">U</span> 奧義</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 lg:border-l lg:border-[var(--border)] lg:pl-3">
+          <span class="font-bold text-amber-500">P2 操作 (雙人)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">←</span><span class="key-cap">→</span> 移動(拉後擋)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">↑</span> 跳 / <span class="key-cap">↓</span> 蹲</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">0</span> / <span class="key-cap">/</span> Booster</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">1</span>/<span class="key-cap">N</span> 輕攻</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">2</span>/<span class="key-cap">M</span> 重攻</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">3</span>/<span class="key-cap">,</span> 波</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">4</span>/<span class="key-cap">.</span> 奧義</span>
         </div>
       </div>
     </main>
@@ -338,13 +367,14 @@
       return {
         toggle() { enabled = !enabled; return enabled; },
         isEnabled() { return enabled; },
-        swing() { noise(0.11, 0.12, 2200); tone("triangle", 520, 170, 0.09, 0.08); },
+        swing() { noise(0.10, 0.12, 2200); tone("triangle", 520, 170, 0.09, 0.08); },
         hitLight() { noise(0.09, 0.18, 1200); tone("square", 240, 75, 0.09, 0.12); },
         hitHeavy() { noise(0.16, 0.25, 850); tone("sawtooth", 190, 48, 0.17, 0.18); tone("triangle", 680, 140, 0.12, 0.12); },
         guard(perfect) {
-          tone("sine", perfect ? 1180 : 780, perfect ? 1760 : 520, 0.14, 0.15);
+          tone("sine", perfect ? 1180 : 760, perfect ? 1760 : 520, 0.14, 0.15);
           noise(0.07, 0.10, 3400);
         },
+        guardBreak() { noise(0.22, 0.26, 950); tone("sawtooth", 420, 90, 0.22, 0.18); },
         beam() { tone("sawtooth", 300, 920, 0.22, 0.14); noise(0.20, 0.14, 2400); },
         clash() { noise(0.32, 0.28, 1100); tone("sawtooth", 640, 80, 0.30, 0.20); tone("sine", 980, 260, 0.26, 0.15); },
         ult() {
@@ -353,7 +383,10 @@
           noise(0.28, 0.18, 1800, 0.12);
         },
         jump() { tone("sine", 200, 460, 0.11, 0.08); },
-        dash() { noise(0.09, 0.11, 3000); },
+        boost() {
+          noise(0.18, 0.16, 2600);
+          tone("sawtooth", 180, 560, 0.16, 0.11);
+        },
         ko() {
           tone("sawtooth", 140, 38, 0.55, 0.22);
           noise(0.45, 0.24, 700);
@@ -363,7 +396,8 @@
       };
     })();
 
-    // === CHARACTER DEFINITIONS ===
+    // === CHARACTER DEFINITIONS (KOF High / Mid / Low 3-Height System) ===
+    // level: "high" (上段・破蹲防, must stand-guard) | "mid" (中段, stand or crouch guard) | "low" (下段・破站防, must crouch-guard)
     const CHARS = {
       azure: {
         id: "azure",
@@ -373,17 +407,29 @@
         portX: 0,
         accent: "#38bdf8",
         accent2: "#a855f7",
-        speed: 350,
-        dashSpeed: 740,
-        jumpVel: -720,
+        speed: 345,
+        boostSpeed: 760,
+        jumpVel: -740,
         maxHp: 1000,
         moves: {
-          slash1: { anim: "slash1", dur: 0.28, hitAt: [0.10], dmg: 52, range: 132, kb: 190, stun: 0.24, meter: 8, lunge: 130, chain: "slash2", heavy: false, label: "居合斬" },
-          slash2: { anim: "slash2", dur: 0.30, hitAt: [0.11], dmg: 60, range: 142, kb: 210, stun: 0.26, meter: 9, lunge: 155, chain: "slash3", heavy: false, label: "迴旋斬" },
-          slash3: { anim: "slash3", dur: 0.38, hitAt: [0.14], dmg: 88, range: 158, kb: 370, stun: 0.34, meter: 12, lunge: 185, chain: null, heavy: true, label: "月牙破" },
-          heavy:  { anim: "kick",   dur: 0.46, hitAt: [0.10, 0.21, 0.32], dmg: 38, range: 122, kb: 165, stun: 0.24, meter: 6, lunge: 110, chain: null, heavy: true, label: "迅雷連踢" },
-          special:{ anim: "palm",   dur: 0.44, hitAt: [0.16], dmg: 76, range: 125, kb: 280, stun: 0.28, meter: -25, lunge: 40, proj: { speed: 670, dmg: 85, color: "#38bdf8", core: "#e0f2fe", r: 30, style: "sonic" }, heavy: true, label: "蒼穹衝擊波" },
-          ult:    { anim: "ult",    dur: 0.78, hitAt: [0.36, 0.46], dmg: 130, range: 215, kb: 520, stun: 0.55, meter: -100, lunge: 230, heavy: true, isUlt: true, label: "奧義・武者破空斬" }
+          // 中段連斬 (Standing J -> J -> J)
+          mid1:    { anim: "slash1", dur: 0.26, hitAt: [0.09], dmg: 48, range: 132, kb: 175, stun: 0.24, meter: 7, lunge: 120, chain: "mid2", heavy: false, level: "mid", label: "中段・居合斬" },
+          mid2:    { anim: "slash2", dur: 0.29, hitAt: [0.10], dmg: 58, range: 142, kb: 205, stun: 0.26, meter: 8, lunge: 145, chain: "mid3", heavy: false, level: "mid", label: "中段・迴旋斬" },
+          mid3:    { anim: "slash3", dur: 0.36, hitAt: [0.13], dmg: 84, range: 158, kb: 360, stun: 0.34, meter: 11, lunge: 175, chain: null, heavy: true, level: "mid", label: "中段・月牙破" },
+          // 中段重擊 (Standing K)
+          midH:    { anim: "kick",   dur: 0.44, hitAt: [0.09, 0.20, 0.30], dmg: 36, range: 124, kb: 165, stun: 0.25, meter: 6, lunge: 110, chain: null, heavy: true, level: "mid", label: "中段・迅雷連踢" },
+          // 上段壓制劈 (Forward + K -> Overhead breaks Crouch Guard!)
+          highOH:  { anim: "slash2", dur: 0.38, hitAt: [0.18], dmg: 76, range: 146, kb: 260, stun: 0.30, meter: 10, lunge: 175, hop: -240, chain: null, heavy: true, level: "high", label: "上段・破防兜割" },
+          // 空中上段跳劈 (Air J / K -> Overhead breaks Crouch Guard!)
+          airAtk:  { anim: "slash1", dur: 0.28, hitAt: [0.09], dmg: 64, range: 136, kb: 200, stun: 0.26, meter: 8, lunge: 80, chain: null, heavy: false, level: "high", label: "上段・跳躍斬" },
+          // 下段輕斬 (Crouch + J -> Low breaks Standing Guard!)
+          lowL:    { anim: "slash3", dur: 0.27, hitAt: [0.09], dmg: 44, range: 136, kb: 140, stun: 0.23, meter: 7, lunge: 95, chain: "lowH", heavy: false, level: "low", crouchAtk: true, label: "下段・低掃斬" },
+          // 下段重掃 (Crouch + K -> Low Sweep breaks Standing Guard!)
+          lowH:    { anim: "slash3", dur: 0.36, hitAt: [0.13], dmg: 72, range: 156, kb: 320, stun: 0.34, meter: 10, lunge: 145, chain: null, heavy: true, level: "low", crouchAtk: true, sweep: true, label: "下段・足拂月牙" },
+          // 必殺氣波 (L)
+          special: { anim: "palm",   dur: 0.44, hitAt: [0.16], dmg: 74, range: 125, kb: 270, stun: 0.28, meter: -25, lunge: 40, proj: { speed: 670, dmg: 84, color: "#38bdf8", core: "#e0f2fe", r: 30, style: "sonic" }, heavy: true, level: "mid", label: "蒼穹衝擊波" },
+          // 奧義必殺 (U / Space)
+          ult:     { anim: "ult",    dur: 0.78, hitAt: [0.36, 0.46], dmg: 130, range: 215, kb: 520, stun: 0.55, meter: -100, lunge: 230, heavy: true, isUlt: true, level: "mid", label: "奧義・武者破空斬" }
         }
       },
       golden: {
@@ -394,16 +440,20 @@
         portX: 160,
         accent: "#f59e0b",
         accent2: "#ef4444",
-        speed: 335,
-        dashSpeed: 760,
-        jumpVel: -745,
+        speed: 332,
+        boostSpeed: 780,
+        jumpVel: -760,
         maxHp: 1040,
         moves: {
-          slash1: { anim: "slash1",  dur: 0.30, hitAt: [0.11], dmg: 58, range: 134, kb: 210, stun: 0.25, meter: 8, lunge: 140, chain: "slash2", heavy: false, label: "龍牙斬" },
-          slash2: { anim: "slash2",  dur: 0.38, hitAt: [0.17], dmg: 86, range: 150, kb: 340, stun: 0.32, meter: 11, lunge: 175, chain: null, heavy: true, label: "炎龍連牙" },
-          heavy:  { anim: "slash2",  dur: 0.40, hitAt: [0.16, 0.26], dmg: 55, range: 152, kb: 310, stun: 0.32, meter: 9, lunge: 195, chain: null, heavy: true, label: "炎龍破" },
-          special:{ anim: "special", dur: 0.46, hitAt: [0.22], dmg: 82, range: 148, kb: 310, stun: 0.30, meter: -25, lunge: 75, proj: { speed: 630, dmg: 92, color: "#f97316", core: "#fef08a", r: 34, style: "flame" }, heavy: true, label: "天翔龍烈焰波" },
-          ult:    { anim: "ult",     dur: 0.78, hitAt: [0.34, 0.46], dmg: 138, range: 230, kb: 540, stun: 0.56, meter: -100, lunge: 250, heavy: true, isUlt: true, label: "奧義・龍神焚天斬" }
+          mid1:    { anim: "slash1",  dur: 0.28, hitAt: [0.10], dmg: 54, range: 136, kb: 195, stun: 0.25, meter: 8, lunge: 135, chain: "mid2", heavy: false, level: "mid", label: "中段・龍牙斬" },
+          mid2:    { anim: "slash2",  dur: 0.36, hitAt: [0.16], dmg: 82, range: 152, kb: 330, stun: 0.32, meter: 10, lunge: 170, chain: null, heavy: true, level: "mid", label: "中段・炎龍連牙" },
+          midH:    { anim: "slash2",  dur: 0.39, hitAt: [0.15, 0.25], dmg: 52, range: 152, kb: 300, stun: 0.32, meter: 9, lunge: 190, chain: null, heavy: true, level: "mid", label: "中段・炎龍破" },
+          highOH:  { anim: "slash2",  dur: 0.39, hitAt: [0.19], dmg: 80, range: 150, kb: 270, stun: 0.32, meter: 10, lunge: 185, hop: -250, chain: null, heavy: true, level: "high", label: "上段・翔龍壓斬" },
+          airAtk:  { anim: "slash1",  dur: 0.29, hitAt: [0.10], dmg: 68, range: 138, kb: 210, stun: 0.26, meter: 8, lunge: 85, chain: null, heavy: false, level: "high", label: "上段・飛翼斬" },
+          lowL:    { anim: "slash1",  dur: 0.28, hitAt: [0.10], dmg: 48, range: 138, kb: 150, stun: 0.24, meter: 7, lunge: 105, chain: "lowH", heavy: false, level: "low", crouchAtk: true, label: "下段・地龍斬" },
+          lowH:    { anim: "slash2",  dur: 0.38, hitAt: [0.16], dmg: 76, range: 158, kb: 335, stun: 0.34, meter: 10, lunge: 160, chain: null, heavy: true, level: "low", crouchAtk: true, sweep: true, label: "下段・炎龍掃尾" },
+          special: { anim: "special", dur: 0.46, hitAt: [0.22], dmg: 80, range: 148, kb: 305, stun: 0.30, meter: -25, lunge: 75, proj: { speed: 630, dmg: 90, color: "#f97316", core: "#fef08a", r: 34, style: "flame" }, heavy: true, level: "mid", label: "天翔龍烈焰波" },
+          ult:     { anim: "ult",     dur: 0.78, hitAt: [0.34, 0.46], dmg: 138, range: 230, kb: 540, stun: 0.56, meter: -100, lunge: 250, heavy: true, isUlt: true, level: "mid", label: "奧義・龍神焚天斬" }
         }
       }
     };
@@ -436,8 +486,8 @@
       hitStop: 0,
       slowMo: 0,
       shake: 0,
-      cutIn: null, // { side, charId, label, timer, maxTimer }
-      banner: null, // { text, sub, color, timer, maxTimer }
+      cutIn: null,
+      banner: null,
       fighters: [],
       projectiles: [],
       particles: [],
@@ -460,7 +510,7 @@
     function createFighter(side, charId, mirrorAlt) {
       const def = CHARS[charId];
       return {
-        side, // 0 = P1, 1 = P2
+        side,
         charId,
         def,
         mirrorAlt,
@@ -472,8 +522,12 @@
         hp: def.maxHp,
         displayHp: def.maxHp,
         meter: config.mode === "train" ? 100 : 25,
+        boost: 100,         // Forward Booster Fuel (0..100)
+        boostRegenWait: 0,
+        boosting: false,
+        boostTimer: 0,
         wins: 0,
-        state: "idle", // idle | run | jump | guard | attack | hit | ko
+        state: "idle",      // idle | run | crouch | jump | guard | guard_crouch | boost | attack | hit | ko
         anim: "idle",
         animT: 0,
         stateT: 0,
@@ -482,9 +536,11 @@
         hitsDone: [],
         projFired: false,
         queuedChain: false,
-        guardStart: 0,
+        holdingBack: false,
+        holdingCrouch: false,
+        backStartTime: 0,
+        guardFlashT: 0,
         invuln: 0,
-        dashTimer: 0,
         comboCount: 0,
         comboTimer: 0,
         aiCooldown: 0.35,
@@ -507,18 +563,18 @@
       state.afterimages = [];
       state.popups = [];
       state.cutIn = null;
-      state.timer = config.mode === "train" ? 99 : 99;
+      state.timer = 99;
       state.hitStop = 0;
       state.slowMo = 0;
       state.shake = 0;
       state.phase = "intro";
-      state.phaseTimer = 1.45;
+      state.phaseTimer = 1.35;
       state.banner = {
         text: config.mode === "train" ? "TRAINING" : `ROUND ${state.round}`,
         sub: "READY...",
         color: "#facc15",
-        timer: 1.45,
-        maxTimer: 1.45
+        timer: 1.35,
+        maxTimer: 1.35
       };
       SFX.gong();
     }
@@ -536,13 +592,29 @@
     function handleKeyDown(code) {
       if (!keys[code]) {
         justPressed[code] = true;
-        // Double-tap dash detection
         const now = performance.now();
-        if (code === "KeyA") { if (now - lastTap.p1L < 240) triggerDash(state.fighters[0], -1); lastTap.p1L = now; }
-        if (code === "KeyD") { if (now - lastTap.p1R < 240) triggerDash(state.fighters[0], 1); lastTap.p1R = now; }
-        if (config.mode === "pvp") {
-          if (code === "ArrowLeft") { if (now - lastTap.p2L < 240) triggerDash(state.fighters[1], -1); lastTap.p2L = now; }
-          if (code === "ArrowRight") { if (now - lastTap.p2R < 240) triggerDash(state.fighters[1], 1); lastTap.p2R = now; }
+        // Double-tap forward triggers Forward Booster!
+        const f0 = state.fighters[0];
+        if (f0) {
+          if (code === "KeyD") {
+            if (now - lastTap.p1R < 240 && f0.facing === 1) triggerBooster(f0);
+            lastTap.p1R = now;
+          }
+          if (code === "KeyA") {
+            if (now - lastTap.p1L < 240 && f0.facing === -1) triggerBooster(f0);
+            lastTap.p1L = now;
+          }
+        }
+        const f1 = state.fighters[1];
+        if (config.mode === "pvp" && f1) {
+          if (code === "ArrowRight") {
+            if (now - lastTap.p2R < 240 && f1.facing === 1) triggerBooster(f1);
+            lastTap.p2R = now;
+          }
+          if (code === "ArrowLeft") {
+            if (now - lastTap.p2L < 240 && f1.facing === -1) triggerBooster(f1);
+            lastTap.p2L = now;
+          }
         }
       }
       keys[code] = true;
@@ -561,9 +633,9 @@
     window.addEventListener("keyup", e => handleKeyUp(e.code));
     window.addEventListener("blur", () => { Object.keys(keys).forEach(k => keys[k] = false); });
 
-    // Touch controls binding
+    // Dedicated Touch Control Deck (BELOW the canvas — never overlaps screen!)
     const touchEl = document.getElementById("touch-controls");
-    if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+    if ("ontouchstart" in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
       touchEl.classList.remove("hidden");
     }
     document.getElementById("btn-touch-toggle").addEventListener("click", () => {
@@ -579,7 +651,7 @@
       btn.addEventListener("pointerleave", up);
     });
 
-    // === COMBAT & PHYSICS ===
+    // === COMBAT VFX HELPERS ===
     function spawnSparks(x, y, color, count = 14, speed = 320, size = 4) {
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
@@ -597,6 +669,24 @@
       }
     }
 
+    function spawnBoostFlame(f) {
+      const bx = f.x - f.facing * 42;
+      const by = f.y - 68 + (Math.random() - 0.5) * 26;
+      for (let i = 0; i < 3; i++) {
+        state.particles.push({
+          x: bx,
+          y: by + (Math.random() - 0.5) * 14,
+          vx: -f.facing * (280 + Math.random() * 240),
+          vy: (Math.random() - 0.5) * 70,
+          life: 0.14 + Math.random() * 0.10,
+          maxLife: 0.24,
+          color: i === 0 ? "#ffffff" : (f.side === 0 ? "#38bdf8" : "#fb923c"),
+          size: 4.5 + Math.random() * 3.5,
+          grav: 0
+        });
+      }
+    }
+
     function spawnRing(x, y, color, maxR = 90) {
       state.particles.push({
         type: "ring", x, y, r: 10, maxR, color, life: 0.26, maxLife: 0.26
@@ -604,17 +694,36 @@
     }
 
     function spawnPopup(x, y, text, color, scale = 1) {
-      state.popups.push({ x, y, vy: -78, text, color, scale, life: 0.72, maxLife: 0.72 });
+      state.popups.push({ x, y, vy: -76, text, color, scale, life: 0.78, maxLife: 0.78 });
     }
 
-    function triggerDash(f, dir) {
-      if (!f || state.phase !== "fight") return;
-      if (f.state !== "idle" && f.state !== "run" && f.state !== "jump") return;
-      if (f.dashTimer > 0) return;
-      f.dashTimer = 0.22;
-      f.vx = dir * f.def.dashSpeed;
-      SFX.dash();
-      spawnSparks(f.x, f.y - 40, f.def.accent, 8, 180, 3);
+    // === FORWARD BOOSTER MECHANIC ===
+    function triggerBooster(f) {
+      if (!f || state.phase !== "fight" || f.state === "ko" || f.state === "hit") return false;
+      const cost = 24;
+      if (f.boost < cost) return false;
+      // Supports Booster Dash-Cancel out of normal attacks (KOF / Gundam EXVS style!)
+      const isCancel = f.state === "attack" && f.moveData && !f.moveData.isUlt && f.stateT > 0.11;
+      if (f.state === "attack" && !isCancel) return false;
+      if (f.boosting && f.boostTimer > 0.10) return false;
+
+      f.boost = Math.max(0, f.boost - cost);
+      f.boostRegenWait = 0.55;
+      f.boosting = true;
+      f.boostTimer = 0.24;
+      f.state = "boost";
+      f.anim = "run";
+      f.moveKey = null;
+      f.moveData = null;
+      f.vx = f.facing * f.def.boostSpeed;
+      if (f.y < GROUND_Y) f.vy = Math.min(f.vy, -60); // air boost hover!
+      SFX.boost();
+      spawnRing(f.x - f.facing * 24, f.y - 65, "#34d399", 68);
+      spawnBoostFlame(f);
+      if (isCancel) {
+        spawnPopup(f.x, f.y - 115, "BOOST CANCEL!", "#34d399", 0.95);
+      }
+      return true;
     }
 
     function startAttack(f, moveKey) {
@@ -622,6 +731,8 @@
       if (!mv) return false;
       if (mv.meter < 0 && f.meter < -mv.meter) return false;
       if (mv.meter < 0) f.meter = Math.max(0, f.meter + mv.meter);
+      f.boosting = false;
+      f.boostTimer = 0;
       f.state = "attack";
       f.moveKey = moveKey;
       f.moveData = mv;
@@ -632,6 +743,10 @@
       f.projFired = false;
       f.queuedChain = false;
       f.vx = f.facing * mv.lunge;
+      if (mv.hop && f.y >= GROUND_Y - 1) {
+        f.vy = mv.hop;
+        f.y -= 2;
+      }
       if (mv.isUlt) {
         f.invuln = 0.42;
         state.hitStop = 0.36;
@@ -660,7 +775,9 @@
           left: !!keys.KeyA,
           right: !!keys.KeyD,
           up: !!justPressed.KeyW,
-          guard: !!keys.KeyS,
+          down: !!keys.KeyS,
+          boostPress: !!(justPressed.ShiftLeft || justPressed.KeyI),
+          boostHold: !!(keys.ShiftLeft || keys.KeyI),
           light: !!justPressed.KeyJ,
           heavy: !!justPressed.KeyK,
           special: !!justPressed.KeyL,
@@ -671,59 +788,74 @@
         left: !!keys.ArrowLeft,
         right: !!keys.ArrowRight,
         up: !!justPressed.ArrowUp,
-        guard: !!keys.ArrowDown,
+        down: !!keys.ArrowDown,
+        boostPress: !!(justPressed.Digit0 || justPressed.Numpad0 || justPressed.Slash || justPressed.ShiftRight),
+        boostHold: !!(keys.Digit0 || keys.Numpad0 || keys.Slash || keys.ShiftRight),
         light: !!(justPressed.Digit1 || justPressed.Numpad1 || justPressed.KeyN),
         heavy: !!(justPressed.Digit2 || justPressed.Numpad2 || justPressed.KeyM),
         special: !!(justPressed.Digit3 || justPressed.Numpad3 || justPressed.Comma),
-        ult: !!(justPressed.Digit4 || justPressed.Numpad0 || justPressed.Numpad4 || justPressed.Period)
+        ult: !!(justPressed.Digit4 || justPressed.Numpad4 || justPressed.Period)
       };
     }
 
+    function isUnderThreat(f, opp) {
+      const dist = Math.abs(opp.x - f.x);
+      if (opp.state === "attack" && dist < 245) return true;
+      return state.projectiles.some(p => {
+        if (p.owner === f.side) return false;
+        const movingToward = (p.vx > 0 && p.x < f.x + 30) || (p.vx < 0 && p.x > f.x - 30);
+        return movingToward && Math.abs(p.x - f.x) < 270;
+      });
+    }
+
     function readAIInput(f, opp, dt) {
-      const inp = { left: false, right: false, up: false, guard: false, light: false, heavy: false, special: false, ult: false };
-      if (config.mode === "train") {
-        // Training dummy gently guards occasional hits or stands idle
-        return inp;
-      }
+      const inp = { left: false, right: false, up: false, down: false, boostPress: false, boostHold: false, light: false, heavy: false, special: false, ult: false };
+      if (config.mode === "train") return inp;
+
       const dx = opp.x - f.x;
       const dist = Math.abs(dx);
       const towards = dx >= 0 ? "right" : "left";
       const away = dx >= 0 ? "left" : "right";
 
       const diffParams = {
-        easy:   { react: 0.38, guardChance: 0.25, aggro: 0.45, ultChance: 0.35 },
-        normal: { react: 0.20, guardChance: 0.52, aggro: 0.68, ultChance: 0.65 },
-        hard:   { react: 0.09, guardChance: 0.78, aggro: 0.88, ultChance: 0.90 }
+        easy:   { react: 0.38, guardChance: 0.28, mixupGuard: 0.35, aggro: 0.45, ultChance: 0.35, boostChance: 0.18 },
+        normal: { react: 0.20, guardChance: 0.56, mixupGuard: 0.62, aggro: 0.68, ultChance: 0.65, boostChance: 0.40 },
+        hard:   { react: 0.09, guardChance: 0.80, mixupGuard: 0.85, aggro: 0.88, ultChance: 0.90, boostChance: 0.68 }
       }[config.diff];
 
-      // React to incoming projectiles or close attacks
-      const incomingProj = state.projectiles.some(p => p.owner !== f.side && Math.abs(p.x - f.x) < 190);
-      if ((incomingProj || (opp.state === "attack" && dist < 175)) && Math.random() < diffParams.guardChance) {
-        if (incomingProj && dist > 180 && Math.random() < 0.45) {
-          inp.up = true;
-        } else {
-          inp.guard = true;
-          return inp;
+      // KOF-style reactive hold-back / crouch-back guard!
+      if (isUnderThreat(f, opp) && Math.random() < diffParams.guardChance) {
+        inp[away] = true;
+        // Read high/low mixup according to AI difficulty
+        if (opp.state === "attack" && opp.moveData) {
+          if (opp.moveData.level === "low" && Math.random() < diffParams.mixupGuard) {
+            inp.down = true;
+          } else if (opp.moveData.level === "high" && Math.random() < diffParams.mixupGuard) {
+            inp.down = false;
+          } else if (Math.random() < 0.45) {
+            inp.down = true;
+          }
         }
+        return inp;
       }
 
       f.aiGoalT -= dt;
       if (f.aiGoalT <= 0) {
         const r = Math.random();
-        if (dist > 250) f.aiGoal = r < 0.75 ? "approach" : "zone";
-        else if (dist > 135) f.aiGoal = r < diffParams.aggro ? "approach" : "space";
-        else f.aiGoal = r < 0.72 ? "brawl" : "retreat";
-        f.aiGoalT = 0.28 + Math.random() * 0.45;
+        if (dist > 255) f.aiGoal = r < 0.78 ? "approach" : "zone";
+        else if (dist > 138) f.aiGoal = r < diffParams.aggro ? "approach" : "space";
+        else f.aiGoal = r < 0.75 ? "brawl" : "retreat";
+        f.aiGoalT = 0.26 + Math.random() * 0.42;
       }
 
       if (f.aiGoal === "approach") {
         inp[towards] = true;
-        if (dist > 260 && Math.random() < 0.03 * (config.diff === "hard" ? 2 : 1)) {
-          triggerDash(f, dx >= 0 ? 1 : -1);
+        if (dist > 230 && f.boost >= 40 && Math.random() < 0.04 * (diffParams.boostChance * 3)) {
+          inp.boostPress = true;
         }
       } else if (f.aiGoal === "retreat") {
         inp[away] = true;
-      } else if (f.aiGoal === "space" && dist < 180) {
+      } else if (f.aiGoal === "space" && dist < 175) {
         inp[away] = true;
       }
 
@@ -732,25 +864,37 @@
         if (f.meter >= 100 && dist < 210 && Math.random() < diffParams.ultChance) {
           inp.ult = true;
           f.aiCooldown = diffParams.react + 0.35;
-        } else if (dist < 138) {
+        } else if (dist < 142) {
           const r = Math.random();
           if (f.state === "attack" && f.moveData && f.moveData.chain && r < diffParams.aggro) {
             inp.light = true;
             f.aiCooldown = 0.14;
-          } else if (r < 0.54) {
+          } else if (r < 0.26) {
+            // Low sweep mixup!
+            inp.down = true;
+            inp.light = Math.random() < 0.5;
+            inp.heavy = !inp.light;
+            f.aiCooldown = diffParams.react + 0.18;
+          } else if (r < 0.46) {
+            // Overhead mixup!
+            inp[towards] = true;
+            inp.heavy = true;
+            f.aiCooldown = diffParams.react + 0.24;
+          } else if (r < 0.74) {
+            // Mid combo
             inp.light = true;
             f.aiCooldown = diffParams.react + 0.14;
-          } else if (r < 0.85) {
+          } else if (r < 0.90) {
             inp.heavy = true;
             f.aiCooldown = diffParams.react + 0.24;
           } else if (f.meter >= 25) {
             inp.special = true;
             f.aiCooldown = diffParams.react + 0.30;
           }
-        } else if (dist >= 180 && dist < 440 && f.meter >= 25 && Math.random() < 0.55) {
+        } else if (dist >= 185 && dist < 440 && f.meter >= 25 && Math.random() < 0.52) {
           inp.special = true;
           f.aiCooldown = diffParams.react + 0.55;
-        } else if (dist < 220 && Math.random() < 0.14) {
+        } else if (dist < 220 && Math.random() < 0.16) {
           inp.up = true;
           inp[towards] = true;
           f.aiCooldown = diffParams.react + 0.25;
@@ -761,37 +905,66 @@
       return inp;
     }
 
-    function applyHit(attacker, defender, dmg, kb, stun, heavy, isUlt, hitX, hitY) {
+    function applyHit(attacker, defender, dmg, kb, stun, heavy, isUlt, level, hitX, hitY, sweep = false) {
       if (defender.state === "ko" || defender.invuln > 0) return;
 
-      // Check guard
-      const guarding = defender.state === "guard" && defender.y >= GROUND_Y - 2;
-      const now = performance.now();
-      const perfectGuard = guarding && (now - defender.guardStart < 190);
+      // KOF Hold-Back Auto-Guard Evaluation!
+      const onGround = defender.y >= GROUND_Y - 2;
+      const canGuardState = ["idle", "run", "crouch", "guard", "guard_crouch"].includes(defender.state);
+      const tryingGuard = onGround && canGuardState && defender.holdingBack;
+      const isCrouchGuard = tryingGuard && defender.holdingCrouch;
+      const isStandGuard = tryingGuard && !defender.holdingCrouch;
 
-      if (guarding && !isUlt) {
-        const chip = perfectGuard ? 0 : Math.max(4, Math.round(dmg * 0.18));
+      let blocked = false;
+      let guardBrokenBy = null;
+      if (tryingGuard && !isUlt) {
+        if (level === "high") {
+          if (isStandGuard) blocked = true;
+          else guardBrokenBy = "上段破蹲防!";
+        } else if (level === "low") {
+          if (isCrouchGuard) blocked = true;
+          else guardBrokenBy = "下段破站防!";
+        } else {
+          // mid can be blocked by both standing & crouching guard
+          blocked = true;
+        }
+      }
+
+      const now = performance.now();
+      const perfectGuard = blocked && (now - defender.backStartTime < 210);
+
+      if (blocked) {
+        const chip = perfectGuard ? 0 : Math.max(3, Math.round(dmg * 0.15));
         defender.hp = Math.max(1, defender.hp - chip);
-        defender.vx = attacker.facing * kb * (perfectGuard ? 0.22 : 0.48);
-        defender.meter = Math.min(100, defender.meter + (perfectGuard ? 16 : 6));
+        defender.state = isCrouchGuard ? "guard_crouch" : "guard";
+        defender.anim = "guard";
+        defender.guardFlashT = 0.24;
+        defender.vx = attacker.facing * kb * (perfectGuard ? 0.20 : 0.45);
+        defender.meter = Math.min(100, defender.meter + (perfectGuard ? 15 : 6));
         attacker.meter = Math.min(100, attacker.meter + 3);
         state.hitStop = perfectGuard ? 0.10 : 0.05;
         SFX.guard(perfectGuard);
-        spawnSparks(hitX, hitY, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 18 : 10, 260, 4);
-        spawnRing(hitX, hitY, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 75 : 52);
-        spawnPopup(hitX, hitY - 35, perfectGuard ? "PERFECT GUARD!" : `GUARD -${chip}`, perfectGuard ? "#facc15" : "#7dd3fc", perfectGuard ? 1.1 : 0.85);
+        const gx = defender.x + defender.facing * 26;
+        const gy = isCrouchGuard ? defender.y - 46 : defender.y - 84;
+        spawnSparks(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 18 : 10, 260, 4);
+        spawnRing(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 74 : 52);
+        spawnPopup(gx, gy - 32, perfectGuard ? "JUST GUARD!" : (isCrouchGuard ? `蹲擋 -${chip}` : `站擋 -${chip}`), perfectGuard ? "#facc15" : "#7dd3fc", perfectGuard ? 1.1 : 0.85);
         return;
       }
 
-      // Guard break if ult hits blocking target (55% dmg)
-      const finalDmg = (guarding && isUlt) ? Math.round(dmg * 0.55) : dmg;
+      // Ult chip through guard (55% dmg)
+      const finalDmg = (tryingGuard && isUlt) ? Math.round(dmg * 0.55) : dmg;
       defender.hp = Math.max(0, defender.hp - finalDmg);
+      defender.boosting = false;
+      defender.boostTimer = 0;
       defender.state = "hit";
       defender.anim = "hit";
       defender.animT = 0;
       defender.stateT = stun;
       defender.vx = attacker.facing * kb;
-      if (heavy && defender.y >= GROUND_Y - 1) defender.vy = -170;
+      if ((heavy || sweep) && defender.y >= GROUND_Y - 1) {
+        defender.vy = sweep ? -260 : -170;
+      }
 
       // Combo & Meter
       attacker.comboCount++;
@@ -809,11 +982,20 @@
       state.hitStop = isUlt ? 0.14 : (heavy ? 0.085 : 0.045);
       state.shake = isUlt ? 16 : (heavy ? 9 : 4);
 
-      if (heavy || isUlt) SFX.hitHeavy(); else SFX.hitLight();
-      spawnSparks(hitX, hitY, attacker.def.accent, isUlt ? 34 : (heavy ? 20 : 12), isUlt ? 520 : 340, isUlt ? 5.5 : 4);
+      if (guardBrokenBy) SFX.guardBreak();
+      else if (heavy || isUlt) SFX.hitHeavy();
+      else SFX.hitLight();
+
+      const levelColor = level === "high" ? "#f43f5e" : (level === "low" ? "#10b981" : attacker.def.accent);
+      spawnSparks(hitX, hitY, levelColor, isUlt ? 34 : (heavy ? 20 : 12), isUlt ? 520 : 340, isUlt ? 5.5 : 4);
       spawnSparks(hitX, hitY, "#ffffff", isUlt ? 16 : 8, 280, 3);
-      if (heavy || isUlt) spawnRing(hitX, hitY, attacker.def.accent, isUlt ? 150 : 85);
-      spawnPopup(hitX + (Math.random() - 0.5) * 20, hitY - 30, `-${finalDmg}`, isUlt ? "#facc15" : (heavy ? "#fb923c" : "#f8fafc"), isUlt ? 1.35 : (heavy ? 1.1 : 0.92));
+      if (heavy || isUlt || guardBrokenBy) spawnRing(hitX, hitY, levelColor, isUlt ? 150 : 88);
+
+      const levelTag = level === "high" ? "上" : (level === "low" ? "下" : "中");
+      spawnPopup(hitX + (Math.random() - 0.5) * 18, hitY - 26, `${levelTag} -${finalDmg}`, isUlt ? "#facc15" : (guardBrokenBy ? "#fb7185" : (heavy ? "#fb923c" : "#f8fafc")), isUlt ? 1.35 : (heavy ? 1.1 : 0.92));
+      if (guardBrokenBy) {
+        spawnPopup(defender.x, defender.y - 125, guardBrokenBy, "#f43f5e", 1.05);
+      }
 
       // Check K.O.
       if (defender.hp <= 0) {
@@ -843,30 +1025,26 @@
 
     function updateFighter(f, opp, dt) {
       // Smooth HP trail
-      if (f.displayHp > f.hp) {
-        f.displayHp = Math.max(f.hp, f.displayHp - 360 * dt);
-      } else {
-        f.displayHp = f.hp;
+      if (f.displayHp > f.hp) f.displayHp = Math.max(f.hp, f.displayHp - 360 * dt);
+      else f.displayHp = f.hp;
+
+      // Boost fuel auto-regen
+      if (f.boostRegenWait > 0) {
+        f.boostRegenWait = Math.max(0, f.boostRegenWait - dt);
+      } else if (!f.boosting && f.boost < 100) {
+        f.boost = Math.min(100, f.boost + 38 * dt);
       }
 
       if (config.mode === "train") {
         f.meter = 100;
+        if (!f.boosting) f.boost = 100;
         if (f.state !== "hit" && f.hp < f.def.maxHp) {
           f.hp = Math.min(f.def.maxHp, f.hp + 120 * dt);
         }
       }
 
       if (f.invuln > 0) f.invuln = Math.max(0, f.invuln - dt);
-      if (f.dashTimer > 0) {
-        f.dashTimer = Math.max(0, f.dashTimer - dt);
-        if (Math.random() < 0.65) {
-          state.afterimages.push({
-            charId: f.charId, anim: f.anim, animT: f.animT,
-            x: f.x, y: f.y, facing: f.facing, color: f.def.accent,
-            life: 0.18, maxLife: 0.18
-          });
-        }
-      }
+      if (f.guardFlashT > 0) f.guardFlashT = Math.max(0, f.guardFlashT - dt);
       if (f.comboTimer > 0) {
         f.comboTimer -= dt;
         if (f.comboTimer <= 0) f.comboCount = 0;
@@ -875,12 +1053,21 @@
       const canControl = state.phase === "fight" && f.state !== "ko";
       const inp = canControl
         ? (f.side === 0 || config.mode === "pvp" ? readHumanInput(f.side) : readAIInput(f, opp, dt))
-        : { left: false, right: false, up: false, guard: false, light: false, heavy: false, special: false, ult: false };
+        : { left: false, right: false, up: false, down: false, boostPress: false, boostHold: false, light: false, heavy: false, special: false, ult: false };
 
-      // Auto face opponent when idle / running / guarding
-      if (f.state === "idle" || f.state === "run" || f.state === "guard") {
+      // Auto face opponent when neutral / moving / guarding
+      if (["idle", "run", "crouch", "guard", "guard_crouch"].includes(f.state)) {
         f.facing = opp.x >= f.x ? 1 : -1;
       }
+
+      const moveDir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+      const holdingForward = moveDir === f.facing;
+      const nowHoldingBack = moveDir === -f.facing;
+      if (nowHoldingBack && !f.holdingBack) f.backStartTime = performance.now();
+      f.holdingBack = nowHoldingBack;
+      f.holdingCrouch = inp.down;
+
+      const onGround = f.y >= GROUND_Y - 1;
 
       // State machine
       if (f.state === "ko") {
@@ -889,17 +1076,63 @@
       } else if (f.state === "hit") {
         f.stateT -= dt;
         f.vx *= Math.pow(0.05, dt);
-        if (f.stateT <= 0 && f.y >= GROUND_Y - 1) {
+        if (f.stateT <= 0 && onGround) {
           f.state = "idle";
           f.anim = "idle";
         }
+      } else if (f.state === "boost") {
+        f.boostTimer -= dt;
+        f.vx = f.facing * f.def.boostSpeed;
+        spawnBoostFlame(f);
+        if (Math.random() < 0.8) {
+          state.afterimages.push({
+            charId: f.charId, anim: f.anim, animT: f.animT,
+            x: f.x, y: f.y, facing: f.facing, color: "#34d399",
+            life: 0.18, maxLife: 0.18
+          });
+        }
+        // Hold Booster key to keep jet-gliding while fuel remains!
+        if (inp.boostHold && f.boost > 0 && f.boostTimer <= 0.05) {
+          f.boost = Math.max(0, f.boost - 65 * dt);
+          f.boostRegenWait = 0.55;
+          f.boostTimer = 0.06;
+        }
+        // Instant attack out of Booster!
+        if (inp.ult && f.meter >= 100) {
+          startAttack(f, "ult");
+        } else if (inp.special && f.meter >= 25) {
+          startAttack(f, "special");
+        } else if (inp.heavy) {
+          startAttack(f, !onGround ? "airAtk" : (inp.down ? "lowH" : (holdingForward ? "highOH" : "midH")));
+        } else if (inp.light) {
+          startAttack(f, !onGround ? "airAtk" : (inp.down ? "lowL" : "mid1"));
+        } else if (inp.up && onGround) {
+          // Boost Super-Jump!
+          f.boosting = false;
+          f.vy = f.def.jumpVel * 1.08;
+          f.vx = f.facing * f.def.speed * 1.45;
+          f.y -= 2;
+          f.state = "jump";
+          f.anim = "jump";
+          SFX.jump();
+        } else if (f.boostTimer <= 0 || nowHoldingBack) {
+          f.boosting = false;
+          f.state = onGround ? "idle" : "jump";
+          f.anim = f.state;
+          f.vx *= 0.45;
+        }
       } else if (f.state === "attack") {
         f.stateT += dt;
-        f.vx *= Math.pow(0.02, dt);
+        f.vx *= Math.pow(0.025, dt);
         const mv = f.moveData;
 
-        // Buffer next combo hit
-        if (inp.light && mv.chain && f.stateT > mv.dur * 0.35) {
+        // Booster Cancel out of normal attacks!
+        if (inp.boostPress && !mv.isUlt && f.stateT > 0.11 && triggerBooster(f)) {
+          return;
+        }
+
+        // Buffer next combo hit (standing mid1->mid2->mid3 OR crouching lowL->lowH!)
+        if ((inp.light || (mv.chain === "lowH" && inp.heavy)) && mv.chain && f.stateT > mv.dur * 0.34) {
           f.queuedChain = true;
         }
         // Ult cancel!
@@ -932,65 +1165,71 @@
             f.hitsDone.push(idx);
             const dx = (opp.x - f.x) * f.facing;
             const dy = Math.abs(opp.y - f.y);
-            if (dx > -28 && dx < mv.range && dy < 110) {
+            if (dx > -28 && dx < mv.range && dy < 115) {
               const hx = (f.x + opp.x) / 2 + f.facing * 18;
-              const hy = Math.min(f.y, opp.y) - 74;
-              applyHit(f, opp, mv.dmg, mv.kb, mv.stun, mv.heavy, !!mv.isUlt, hx, hy);
+              const hy = mv.level === "low" ? opp.y - 28 : (mv.level === "high" ? opp.y - 102 : Math.min(f.y, opp.y) - 72);
+              applyHit(f, opp, mv.dmg, mv.kb, mv.stun, mv.heavy, !!mv.isUlt, mv.level, hx, hy, !!mv.sweep);
             }
           }
         });
 
         // Chain combo transition
-        if (f.queuedChain && mv.chain && f.stateT >= mv.dur * 0.68) {
+        if (f.queuedChain && mv.chain && f.stateT >= mv.dur * 0.66) {
           startAttack(f, mv.chain);
           return;
         }
 
         if (f.stateT >= mv.dur) {
-          f.state = f.y < GROUND_Y ? "jump" : "idle";
-          f.anim = f.state;
+          f.state = !onGround ? "jump" : (inp.down ? "crouch" : "idle");
+          f.anim = f.state === "crouch" ? "guard" : f.state;
           f.moveKey = null;
           f.moveData = null;
         }
       } else {
-        // Free movement / attack triggers
-        const onGround = f.y >= GROUND_Y - 1;
-        if (inp.ult && f.meter >= 100) {
+        // Free neutral / movement / crouch / auto-guard / attacks / booster
+        if (inp.boostPress && triggerBooster(f)) {
+          // entered boost state
+        } else if (inp.ult && f.meter >= 100) {
           startAttack(f, "ult");
         } else if (inp.special && f.meter >= 25) {
           startAttack(f, "special");
         } else if (inp.heavy) {
-          startAttack(f, "heavy");
+          if (!onGround) startAttack(f, "airAtk");
+          else if (inp.down) startAttack(f, "lowH");
+          else if (holdingForward) startAttack(f, "highOH"); // Forward + K = 上段破蹲防劈!
+          else startAttack(f, "midH");
         } else if (inp.light) {
-          startAttack(f, "slash1");
-        } else if (inp.guard && onGround) {
-          if (f.state !== "guard") f.guardStart = performance.now();
-          f.state = "guard";
+          if (!onGround) startAttack(f, "airAtk");
+          else if (inp.down) startAttack(f, "lowL"); // Down + J = 下段破站防掃斬!
+          else startAttack(f, "mid1");
+        } else if (inp.up && onGround) {
+          f.vy = f.def.jumpVel;
+          f.y -= 2;
+          f.state = "jump";
+          f.anim = "jump";
+          f.animT = 0;
+          SFX.jump();
+          spawnSparks(f.x, GROUND_Y, "#cbd5e1", 6, 130, 2.5);
+        } else if (onGround && nowHoldingBack && isUnderThreat(f, opp)) {
+          // KOF Hold-Back Automatic Guard Stance (only activates visually when threatened!)
+          f.state = inp.down ? "guard_crouch" : "guard";
+          f.anim = "guard";
+          f.vx *= Math.pow(0.005, dt);
+        } else if (onGround && inp.down) {
+          f.state = "crouch";
           f.anim = "guard";
           f.vx *= Math.pow(0.005, dt);
         } else {
-          if (inp.up && onGround) {
-            f.vy = f.def.jumpVel;
-            f.y -= 2;
+          const airMult = onGround ? 1 : 0.88;
+          // Walking backward is slightly more measured than advancing (classic KOF spacing)
+          const walkSpd = nowHoldingBack && onGround ? f.def.speed * 0.80 : f.def.speed;
+          f.vx = moveDir * walkSpd * airMult;
+          if (onGround) {
+            f.state = moveDir !== 0 ? "run" : "idle";
+            f.anim = f.state;
+          } else {
             f.state = "jump";
             f.anim = "jump";
-            f.animT = 0;
-            SFX.jump();
-            spawnSparks(f.x, GROUND_Y, "#cbd5e1", 6, 130, 2.5);
-          }
-          if (f.dashTimer <= 0) {
-            let moveDir = 0;
-            if (inp.left) moveDir -= 1;
-            if (inp.right) moveDir += 1;
-            const airMult = onGround ? 1 : 0.85;
-            f.vx = moveDir * f.def.speed * airMult;
-            if (onGround) {
-              f.state = moveDir !== 0 ? "run" : "idle";
-              f.anim = f.state;
-            } else {
-              f.state = "jump";
-              f.anim = "jump";
-            }
           }
         }
       }
@@ -1009,8 +1248,6 @@
         }
       }
       f.x = Math.max(STAGE_MIN_X, Math.min(STAGE_MAX_X, f.x));
-
-      // Advance animation timer
       f.animT += dt;
     }
 
@@ -1034,7 +1271,6 @@
         p.x += p.vx * dt;
         p.life -= dt;
 
-        // Trail particles
         if (Math.random() < 0.7) {
           state.particles.push({
             x: p.x - p.facing * 14,
@@ -1046,7 +1282,6 @@
           });
         }
 
-        // Check projectile vs projectile clash (homage to photo-1.gif!)
         let clashed = false;
         for (let j = i - 1; j >= 0; j--) {
           const q = state.projectiles[j];
@@ -1069,11 +1304,10 @@
         }
         if (clashed) continue;
 
-        // Check hit on opponent
         const opp = state.fighters[p.owner === 0 ? 1 : 0];
         const att = state.fighters[p.owner];
         if (opp && opp.state !== "ko" && Math.abs(p.x - opp.x) < p.r + 36 && Math.abs(p.y - (opp.y - 68)) < p.r + 52) {
-          applyHit(att, opp, p.dmg, 270, 0.28, true, false, p.x, p.y);
+          applyHit(att, opp, p.dmg, 270, 0.28, true, false, "mid", p.x, p.y);
           state.projectiles.splice(i, 1);
           continue;
         }
@@ -1087,7 +1321,6 @@
     function updateStep(rawDt) {
       let dt = Math.min(0.05, rawDt);
 
-      // Update cut-in banner
       if (state.cutIn) {
         state.cutIn.timer -= dt;
         if (state.cutIn.timer <= 0) state.cutIn = null;
@@ -1098,7 +1331,6 @@
       }
       if (state.shake > 0) state.shake = Math.max(0, state.shake - 42 * dt);
 
-      // Background embers always drift
       for (const e of state.embers) {
         e.x += e.vx * dt;
         e.y += e.vy * dt;
@@ -1109,20 +1341,17 @@
 
       if (state.phase === "menu") return;
 
-      // Hit-stop freeze frames
       if (state.hitStop > 0) {
         state.hitStop = Math.max(0, state.hitStop - dt);
         clearJustPressed();
         return;
       }
 
-      // Slow motion on K.O.
       if (state.slowMo > 0) {
         state.slowMo = Math.max(0, state.slowMo - dt);
         dt *= 0.28;
       }
 
-      // Phase timers
       if (state.phase === "intro") {
         state.phaseTimer -= rawDt;
         if (state.phaseTimer <= 0) {
@@ -1154,18 +1383,15 @@
         }
       }
 
-      // Update fighters
       if (state.fighters.length === 2) {
         updateFighter(state.fighters[0], state.fighters[1], dt);
         updateFighter(state.fighters[1], state.fighters[0], dt);
         resolvePushbox();
         updateProjectiles(dt);
 
-        // Update touch Ult button glow
         const ultBtn = document.getElementById("touch-ult-btn");
         if (ultBtn) ultBtn.classList.toggle("ult-ready", state.fighters[0].meter >= 100);
 
-        // Smooth camera framing
         const midX = (state.fighters[0].x + state.fighters[1].x) / 2;
         const dist = Math.abs(state.fighters[0].x - state.fighters[1].x);
         const targetZoom = Math.max(1.0, Math.min(1.13, 1.15 - dist / 2400));
@@ -1173,27 +1399,19 @@
         state.camZoom += (targetZoom - state.camZoom) * Math.min(1, dt * 5);
       }
 
-      // Particles
       for (let i = state.particles.length - 1; i >= 0; i--) {
         const p = state.particles[i];
         p.life -= dt;
         if (p.life <= 0) { state.particles.splice(i, 1); continue; }
-        if (p.type === "ring") {
-          p.r = p.maxR * (1 - p.life / p.maxLife);
-        } else {
-          p.vy += p.grav * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-        }
+        if (p.type === "ring") p.r = p.maxR * (1 - p.life / p.maxLife);
+        else { p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
       }
 
-      // Afterimages
       for (let i = state.afterimages.length - 1; i >= 0; i--) {
         state.afterimages[i].life -= dt;
         if (state.afterimages[i].life <= 0) state.afterimages.splice(i, 1);
       }
 
-      // Popups
       for (let i = state.popups.length - 1; i >= 0; i--) {
         const u = state.popups[i];
         u.life -= dt;
@@ -1236,7 +1454,6 @@
     }
 
     function drawStage(t) {
-      // Sky gradient (Moonlit Cyber-Shrine Arena)
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, "#070c18");
       sky.addColorStop(0.52, "#122038");
@@ -1244,7 +1461,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
-      // Luminous Crescent / Full Moon behind Torii
       const moonGrad = ctx.createRadialGradient(W * 0.5, 165, 16, W * 0.5, 165, 160);
       moonGrad.addColorStop(0, "rgba(254, 249, 195, 0.92)");
       moonGrad.addColorStop(0.28, "rgba(253, 224, 71, 0.25)");
@@ -1259,7 +1475,6 @@
       ctx.arc(W * 0.5, 165, 42, 0, Math.PI * 2);
       ctx.fill();
 
-      // Distant mountain silhouettes
       ctx.fillStyle = "#0e172a";
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
@@ -1274,23 +1489,18 @@
       ctx.closePath();
       ctx.fill();
 
-      // Center Monumental Torii Gate silhouette with subtle crimson & gold trim
       ctx.save();
       ctx.fillStyle = "#162136";
       ctx.fillRect(368, 220, 18, 248);
       ctx.fillRect(574, 220, 18, 248);
-      // Upper curved beam
       ctx.fillRect(318, 210, 324, 20);
       ctx.fillRect(344, 250, 272, 12);
-      // Crimson accent trim
       ctx.fillStyle = "rgba(239, 68, 68, 0.42)";
       ctx.fillRect(326, 212, 308, 4);
       ctx.fillRect(468, 228, 24, 24);
-      // Side mecha pillars
       ctx.fillStyle = "#111b2e";
       ctx.fillRect(92, 260, 34, 208);
       ctx.fillRect(834, 260, 34, 208);
-      // Subtle cyan/gold energy strips on pillars
       const pulse = 0.45 + 0.35 * Math.sin(t * 2.8);
       ctx.fillStyle = `rgba(56, 189, 248, ${pulse * 0.7})`;
       ctx.fillRect(106, 278, 5, 150);
@@ -1298,7 +1508,6 @@
       ctx.fillRect(848, 278, 5, 150);
       ctx.restore();
 
-      // Arena Floor (metallic stone deck with crisp perspective horizon)
       const fl = ctx.createLinearGradient(0, GROUND_Y - 8, 0, H);
       fl.addColorStop(0, "#1e293b");
       fl.addColorStop(0.18, "#0f172a");
@@ -1306,7 +1515,6 @@
       ctx.fillStyle = fl;
       ctx.fillRect(0, GROUND_Y - 8, W, H - GROUND_Y + 8);
 
-      // Horizon energy line
       const lineGrad = ctx.createLinearGradient(0, 0, W, 0);
       lineGrad.addColorStop(0, "rgba(56, 189, 248, 0.15)");
       lineGrad.addColorStop(0.5, "rgba(248, 250, 252, 0.55)");
@@ -1314,7 +1522,6 @@
       ctx.fillStyle = lineGrad;
       ctx.fillRect(0, GROUND_Y - 8, W, 2.5);
 
-      // Perspective floor seams
       ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
       ctx.lineWidth = 1.2;
       for (let i = -5; i <= 5; i++) {
@@ -1324,7 +1531,6 @@
         ctx.stroke();
       }
 
-      // Drifting embers
       for (const e of state.embers) {
         ctx.fillStyle = `hsla(${e.hue}, 95%, 68%, ${e.a})`;
         ctx.beginPath();
@@ -1347,7 +1553,6 @@
       ctx.ellipse(f.x, GROUND_Y + 2, 54 * altRatio, 13 * altRatio, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle fighter ground aura when ult is ready
       if (f.meter >= 100 && f.state !== "ko") {
         const p = 0.5 + 0.5 * Math.sin(performance.now() * 0.01);
         ctx.strokeStyle = f.def.accent;
@@ -1359,36 +1564,89 @@
       }
       ctx.restore();
 
-      // Sprite draw
+      // Booster thruster cone behind mecha while boosting!
+      if (f.state === "boost") {
+        ctx.save();
+        ctx.translate(f.x - f.facing * 42, f.y - 68);
+        ctx.scale(f.facing, 1);
+        const bg = ctx.createLinearGradient(0, 0, -95, 0);
+        bg.addColorStop(0, "rgba(255,255,255,0.95)");
+        bg.addColorStop(0.35, "rgba(52, 211, 153, 0.85)");
+        bg.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(-92 - Math.random() * 24, 0);
+        ctx.lineTo(0, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Sprite draw (with crouch squash for crouching / low attacks!)
+      const isCrouchingVisual =
+        f.state === "crouch" ||
+        f.state === "guard_crouch" ||
+        (f.state === "attack" && f.moveData && f.moveData.crouchAtk);
+
       ctx.save();
       ctx.translate(f.x, f.y);
       if (f.state === "ko") {
         ctx.rotate(-f.facing * 0.55);
         ctx.globalAlpha = 0.85;
+      } else if (f.state === "boost") {
+        ctx.rotate(f.facing * 0.14); // aggressive forward boost lean!
       }
-      ctx.scale(f.facing * 1.18, 1.18);
+      const scaleX = f.facing * (isCrouchingVisual ? 1.24 : 1.18);
+      const scaleY = isCrouchingVisual ? 0.94 : 1.18;
+      ctx.scale(scaleX, scaleY);
 
-      // Mirror-match alternate tint so both characters are unmistakably distinct!
       if (f.mirrorAlt) {
         ctx.filter = "hue-rotate(155deg) saturate(1.25)";
       } else if (f.state === "hit" && Math.floor(performance.now() / 45) % 2 === 0) {
         ctx.filter = "brightness(1.85)";
       }
-
       ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
       ctx.restore();
 
-      // Guard hexagonal energy shield
-      if (f.state === "guard") {
+      // Subtle height-zone slash indicator arc for High (紅/上段) & Low (綠/下段) attacks
+      if (f.state === "attack" && f.moveData && !f.moveData.isUlt && !f.moveData.proj) {
+        const mv = f.moveData;
+        const p = f.stateT / mv.dur;
+        if (p > 0.18 && p < 0.72) {
+          ctx.save();
+          ctx.globalAlpha = (1 - Math.abs(p - 0.45) / 0.27) * 0.78;
+          ctx.translate(f.x + f.facing * 42, f.y);
+          ctx.scale(f.facing, 1);
+          if (mv.level === "high") {
+            ctx.strokeStyle = "#fb7185";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(10, -96, 62, -Math.PI * 0.75, Math.PI * 0.18);
+            ctx.stroke();
+          } else if (mv.level === "low") {
+            ctx.strokeStyle = "#34d399";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.ellipse(24, -18, 72, 16, 0, -Math.PI * 0.2, Math.PI * 0.85);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      // Guard hexagonal energy shield (shows when auto-blocking high/mid or crouch-blocking mid/low!)
+      if (f.state === "guard" || f.state === "guard_crouch" || f.guardFlashT > 0) {
+        const lowG = f.state === "guard_crouch";
         ctx.save();
-        ctx.translate(f.x + f.facing * 44, f.y - 74);
-        ctx.strokeStyle = "#38bdf8";
-        ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.translate(f.x + f.facing * 42, lowG ? f.y - 46 : f.y - 84);
+        ctx.strokeStyle = lowG ? "#34d399" : "#38bdf8";
+        ctx.fillStyle = lowG ? "rgba(52, 211, 153, 0.22)" : "rgba(56, 189, 248, 0.22)";
         ctx.lineWidth = 3;
         ctx.beginPath();
         for (let k = 0; k < 6; k++) {
           const a = (Math.PI / 3) * k - Math.PI / 6;
-          const rx = Math.cos(a) * 28, ry = Math.sin(a) * 52;
+          const rx = Math.cos(a) * 26, ry = Math.sin(a) * (lowG ? 38 : 48);
           if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
         }
         ctx.closePath();
@@ -1404,10 +1662,10 @@
         const { img, fr } = getSpriteFrame(g.charId, g.anim, g.animT, null);
         const [sx, sy, sw, sh, ox, oy] = fr;
         ctx.save();
-        ctx.globalAlpha = (g.life / g.maxLife) * 0.35;
+        ctx.globalAlpha = (g.life / g.maxLife) * 0.36;
         ctx.translate(g.x, g.y);
         ctx.scale(g.facing * 1.18, 1.18);
-        ctx.filter = "brightness(1.6) saturate(1.5)";
+        ctx.filter = "brightness(1.5) saturate(1.5)";
         ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
         ctx.restore();
       }
@@ -1419,7 +1677,6 @@
         ctx.translate(p.x, p.y);
         ctx.scale(p.facing, 1);
 
-        // Outer glow
         const gr = ctx.createRadialGradient(0, 0, 4, 0, 0, p.r * 1.9);
         gr.addColorStop(0, p.core);
         gr.addColorStop(0.45, p.color);
@@ -1430,7 +1687,6 @@
         ctx.fill();
 
         if (p.style === "sonic") {
-          // Concentric cyan-violet shockwave crescent
           ctx.strokeStyle = p.core;
           ctx.lineWidth = 5;
           ctx.beginPath();
@@ -1442,7 +1698,6 @@
           ctx.arc(-18, 0, p.r * 0.78, -Math.PI * 0.42, Math.PI * 0.42);
           ctx.stroke();
         } else {
-          // Blazing golden-crimson dragon crescent wave
           ctx.fillStyle = p.core;
           ctx.beginPath();
           ctx.arc(0, 0, p.r * 1.05, -Math.PI * 0.52, Math.PI * 0.52);
@@ -1495,11 +1750,9 @@
       if (state.fighters.length < 2) return;
       const [f1, f2] = state.fighters;
 
-      // Top HUD Backdrop
-      const barY = 22, barH = 22, barW = 338;
+      const barY = 22, barH = 21, barW = 338;
       const p1X = 78, p2X = W - 78 - barW;
 
-      // Portraits
       function drawPort(f, x) {
         ctx.save();
         ctx.fillStyle = "#0f172a";
@@ -1523,19 +1776,16 @@
       drawPort(f1, 14);
       drawPort(f2, W - 70);
 
-      // Health Bars
       function drawBar(f, x, rightAligned) {
         const hpRatio = Math.max(0, f.hp / f.def.maxHp);
         const trailRatio = Math.max(0, f.displayHp / f.def.maxHp);
 
-        // Name & Round Wins
         ctx.font = "800 13px system-ui, sans-serif";
         ctx.fillStyle = "#f8fafc";
         ctx.textAlign = rightAligned ? "right" : "left";
         const tag = f.side === 0 ? `P1  ${f.def.name}` : `${f.def.name}  ${config.mode === "pvp" ? "P2" : "CPU"}`;
         ctx.fillText(tag, rightAligned ? x + barW : x, barY - 6);
 
-        // Round win gems
         for (let r = 0; r < 2; r++) {
           const gx = rightAligned ? x + 10 + r * 18 : x + barW - 10 - r * 18;
           ctx.beginPath();
@@ -1547,7 +1797,7 @@
           ctx.stroke();
         }
 
-        // Bar Track
+        // HP Bar
         ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
         ctx.strokeStyle = "rgba(226, 232, 240, 0.35)";
         ctx.lineWidth = 2;
@@ -1556,13 +1806,11 @@
         ctx.fill();
         ctx.stroke();
 
-        // Red damage trail
         const tw = (barW - 4) * trailRatio;
         const hw = (barW - 4) * hpRatio;
         ctx.fillStyle = "#ef4444";
         ctx.fillRect(rightAligned ? x + 2 : x + barW - 2 - tw, barY + 2, tw, barH - 4);
 
-        // Active HP gradient
         const g = ctx.createLinearGradient(x, 0, x + barW, 0);
         if (hpRatio < 0.25) {
           g.addColorStop(0, "#dc2626");
@@ -1577,8 +1825,8 @@
         ctx.fillStyle = g;
         ctx.fillRect(rightAligned ? x + 2 : x + barW - 2 - hw, barY + 2, hw, barH - 4);
 
-        // Energy Meter below HP
-        const my = barY + barH + 6, mh = 10, mw = barW * 0.78;
+        // Energy Meter (氣槽)
+        const my = barY + barH + 5, mh = 9, mw = barW * 0.72;
         const mx = rightAligned ? x + barW - mw : x;
         ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
         ctx.fillRect(mx, my, mw, mh);
@@ -1592,11 +1840,29 @@
         ctx.lineWidth = 1.2;
         ctx.strokeRect(mx, my, mw, mh);
 
+        // Booster Fuel Gauge (噴射推進槽) right beside Energy Meter
+        const bw = barW * 0.24;
+        const bx = rightAligned ? x : x + mw + 8;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.fillRect(bx, my, bw, mh);
+        const bRatio = Math.min(1, f.boost / 100);
+        ctx.fillStyle = f.boost < 24 ? "#64748b" : "#10b981";
+        const bfw = (bw - 2) * bRatio;
+        ctx.fillRect(rightAligned ? bx + bw - 1 - bfw : bx + 1, my + 1, bfw, mh - 2);
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(bx, my, bw, mh);
+
+        ctx.font = "800 11px system-ui, sans-serif";
+        ctx.fillStyle = "#6ee7b7";
+        ctx.textAlign = rightAligned ? "left" : "right";
+        ctx.fillText("BOOST", rightAligned ? bx : bx + bw, my + 21);
+
         if (isFull) {
           ctx.font = "900 12px system-ui, sans-serif";
           ctx.fillStyle = "#fde047";
           ctx.textAlign = rightAligned ? "right" : "left";
-          ctx.fillText("奧義 MAX [U]", rightAligned ? x + barW : x, my + 24);
+          ctx.fillText("奧義 MAX [U]", rightAligned ? x + barW : x, my + 22);
         }
       }
 
@@ -1639,7 +1905,6 @@
     }
 
     function drawCutInAndBanner() {
-      // Anime Ultimate Cut-In Flash
       if (state.cutIn) {
         const c = state.cutIn;
         const p = 1 - c.timer / c.maxTimer;
@@ -1649,7 +1914,6 @@
         ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
         ctx.fillRect(0, 0, W, H);
 
-        // Diagonal speed band
         ctx.fillStyle = c.accent;
         ctx.beginPath();
         ctx.moveTo(0, 178);
@@ -1668,7 +1932,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Speed lines
         ctx.strokeStyle = c.accent;
         ctx.lineWidth = 2;
         for (let i = 0; i < 10; i++) {
@@ -1680,14 +1943,12 @@
           ctx.stroke();
         }
 
-        // Portrait zoom
         if (assetsReady) {
           const sx = CHARS[c.charId].portX;
           const px = c.side === 0 ? 110 : W - 290;
           ctx.drawImage(imgs.portraits, sx, 0, 160, 160, px, 164, 172, 172);
         }
 
-        // Skill Name
         ctx.font = "900 36px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.lineWidth = 6;
@@ -1698,7 +1959,6 @@
         ctx.restore();
       }
 
-      // Round / Fight / KO Banner
       if (state.banner) {
         const b = state.banner;
         const p = 1 - b.timer / b.maxTimer;
@@ -1729,7 +1989,6 @@
     function render(t) {
       ctx.clearRect(0, 0, W, H);
 
-      // Camera transform + Screen Shake
       ctx.save();
       const sx = state.shake > 0 ? (Math.random() - 0.5) * state.shake * 1.6 : 0;
       const sy = state.shake > 0 ? (Math.random() - 0.5) * state.shake * 1.2 : 0;
@@ -1740,7 +1999,6 @@
 
       drawStage(t);
       drawAfterimages();
-      // Draw attacking fighter on top
       const sorted = [...state.fighters].sort((a, b) => (a.state === "attack" ? 1 : 0) - (b.state === "attack" ? 1 : 0));
       sorted.forEach(drawFighter);
       drawProjectiles();
@@ -1753,7 +2011,6 @@
       }
     }
 
-    // Main 60fps loop
     let lastTs = performance.now();
     function loop(ts) {
       const dt = (ts - lastTs) / 1000;
@@ -1808,9 +2065,7 @@
 
     document.getElementById("btn-start-fight").addEventListener("click", startMatch);
     document.getElementById("btn-rematch").addEventListener("click", startMatch);
-    document.getElementById("btn-restart").addEventListener("click", () => {
-      if (state.phase === "menu") startMatch(); else startMatch();
-    });
+    document.getElementById("btn-restart").addEventListener("click", startMatch);
     document.getElementById("btn-menu").addEventListener("click", () => {
       state.phase = "menu";
       document.getElementById("overlay-result").classList.add("hidden");
@@ -1826,9 +2081,7 @@
       e.currentTarget.textContent = on ? "音效：開" : "音效：關";
     });
 
-    // Live themechange listener per generative_ui guidelines
     window.addEventListener("themechange", () => render(performance.now() / 1000));
-
     syncMenuUI();
   })();
   </script>
