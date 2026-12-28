@@ -53,46 +53,72 @@
       color: var(--foreground);
       transition: transform 0.06s ease, background-color 0.06s ease, border-color 0.06s ease;
       cursor: pointer;
+      touch-action: none;
     }
     .pad-btn:active, .pad-btn.active {
       transform: scale(0.93);
       background: rgba(56, 189, 248, 0.25);
       border-color: #38bdf8;
     }
-    .pad-btn.boost-btn {
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #10b981;
-    }
-    .pad-btn.boost-btn:active, .pad-btn.boost-btn.active {
-      background: rgba(16, 185, 129, 0.28);
-      border-color: #34d399;
-    }
-    .pad-btn.tech-btn {
-      border-color: rgba(192, 132, 252, 0.65);
-      color: #c084fc;
-    }
-    .pad-btn.tech-btn:active, .pad-btn.tech-btn.active {
-      background: rgba(192, 132, 252, 0.28);
-      border-color: #e879f9;
-    }
+    .pad-btn.boost-btn { border-color: rgba(16, 185, 129, 0.65); color: #10b981; }
+    .pad-btn.boost-btn:active, .pad-btn.boost-btn.active { background: rgba(16, 185, 129, 0.28); border-color: #34d399; }
+    .pad-btn.tech-btn { border-color: rgba(192, 132, 252, 0.65); color: #c084fc; }
+    .pad-btn.tech-btn:active, .pad-btn.tech-btn.active { background: rgba(192, 132, 252, 0.28); border-color: #e879f9; }
+    .pad-btn.throw-btn { border-color: rgba(251, 146, 60, 0.65); color: #fb923c; }
+    .pad-btn.throw-btn:active, .pad-btn.throw-btn.active { background: rgba(251, 146, 60, 0.28); border-color: #fdba74; }
     .pad-btn.ult-ready {
       border-color: #eab308;
       background: rgba(234, 179, 8, 0.22);
       color: #facc15;
       box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
     }
-    .fighter-card {
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    /* 8-Way Touch Virtual Joystick */
+    .joy-zone {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      border: 2px solid var(--border);
+      background: radial-gradient(circle at center, rgba(56,189,248,0.08) 0%, rgba(15,23,42,0.22) 72%, rgba(15,23,42,0.45) 100%);
+      touch-action: none;
+      flex-shrink: 0;
+      cursor: grab;
     }
+    .joy-zone:active { cursor: grabbing; border-color: #38bdf8; }
+    .joy-ring-inner {
+      position: absolute;
+      inset: 18px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(148,163,184,0.35);
+      pointer-events: none;
+    }
+    .joy-dir-label {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted-foreground);
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .joy-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin-left: -23px;
+      margin-top: -23px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #0284c7 68%, #0c4a6e);
+      border: 2px solid rgba(255,255,255,0.75);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+      pointer-events: none;
+      transition: transform 0.04s linear;
+    }
+    .fighter-card { transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
     .fighter-card:hover { transform: translateY(-2px); }
-    .fighter-card.selected-p1 {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
-    }
-    .fighter-card.selected-p2 {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
-    }
+    .fighter-card.selected-p1 { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .fighter-card.selected-p2 { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -103,13 +129,14 @@
         <div class="w-2.5 h-6 rounded-sm bg-sky-500 shrink-0"></div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">機甲無雙：武者巴巴托斯 vs 天翔龍孔明</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Pocket Fighter 分支連段・寶石 Lv.1–3 升級・受身・KOF 拉後防禦・衝前 Booster</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">近戰突進 vs 遠戰彈幕・方向必殺 5 招＋破防投・寶石 Lv.1–3・Touch 搖桿</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="btn-movelist" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">招式表</button>
         <button id="btn-menu" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">選單</button>
         <button id="btn-restart" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">重開本場</button>
-        <button id="btn-touch-toggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">虛擬手掣</button>
+        <button id="btn-touch-toggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">虛擬搖桿</button>
         <button id="btn-sound" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">音效：開</button>
       </div>
     </header>
@@ -121,11 +148,11 @@
         <canvas id="game-canvas" width="960" height="540" class="w-full h-full"></canvas>
 
         <!-- Start / Character Select Overlay -->
-        <div id="overlay-menu" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/82 backdrop-blur-sm z-20 overflow-y-auto">
+        <div id="overlay-menu" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/84 backdrop-blur-sm z-20 overflow-y-auto">
           <div class="w-full max-w-2xl rounded-xl border border-slate-700/80 bg-slate-900/95 text-slate-100 p-4 sm:p-5 space-y-3.5 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
-                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">SD FIGHTER × POCKET COMBO</div>
+                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">SD FIGHTER — MELEE VS ZONER</div>
                 <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">選擇模式與機體</h2>
               </div>
               <div class="flex gap-1.5" id="mode-tabs">
@@ -141,7 +168,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs font-bold">
                   <span class="text-sky-400">PLAYER 1 機體</span>
-                  <span id="p1-pick-label" class="text-slate-300">武者巴巴托斯</span>
+                  <span id="p1-pick-label" class="text-slate-300">武者巴巴托斯（近戰型）</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" data-side="p1" data-char="azure" class="fighter-card selected-p1 rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
@@ -149,7 +176,7 @@
                       <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
                       <div class="min-w-0">
                         <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯</div>
-                        <div class="text-xs text-sky-300 truncate">四連分支 / 衝擊波</div>
+                        <div class="text-xs text-sky-300 truncate">近戰・突進／升龍／穿波</div>
                       </div>
                     </div>
                   </button>
@@ -158,7 +185,7 @@
                       <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
                       <div class="min-w-0">
                         <div class="text-xs font-extrabold text-white truncate">天翔龍孔明</div>
-                        <div class="text-xs text-amber-300 truncate">炎龍連段 / 烈焰波</div>
+                        <div class="text-xs text-amber-300 truncate">遠戰・火波／火柱／巨炮</div>
                       </div>
                     </div>
                   </button>
@@ -169,7 +196,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs font-bold">
                   <span id="p2-role-title" class="text-amber-400">CPU 對手</span>
-                  <span id="p2-pick-label" class="text-slate-300">天翔龍孔明</span>
+                  <span id="p2-pick-label" class="text-slate-300">天翔龍孔明（遠戰型）</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" data-side="p2" data-char="azure" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
@@ -177,7 +204,7 @@
                       <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
                       <div class="min-w-0">
                         <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯</div>
-                        <div class="text-xs text-sky-300 truncate">暗影配色可同機</div>
+                        <div class="text-xs text-sky-300 truncate">近戰・突進連段壓制</div>
                       </div>
                     </div>
                   </button>
@@ -186,7 +213,7 @@
                       <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
                       <div class="min-w-0">
                         <div class="text-xs font-extrabold text-white truncate">天翔龍孔明</div>
-                        <div class="text-xs text-amber-300 truncate">高爆發火龍翼</div>
+                        <div class="text-xs text-amber-300 truncate">遠戰・多軌彈幕控場</div>
                       </div>
                     </div>
                   </button>
@@ -194,12 +221,10 @@
               </div>
             </div>
 
-            <!-- Pocket Fighter & KOF System Quick Guide -->
+            <!-- Archetype Quick Summary -->
             <div class="rounded-lg bg-slate-800/70 border border-slate-700/70 px-3 py-2 text-xs text-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              <span><strong class="text-sky-400">Flash Combo 分支</strong>：<code class="text-white">J-J-J-J</code> 擊飛 / <code class="text-rose-300">J-J-K</code> 轉上段 / <code class="text-emerald-300">J-J-↓K</code> 轉下掃</span>
-              <span><strong class="text-amber-400">寶石升級 (Lv.1→3)</strong>：打中跌出藍/金核心，執取強化氣波與奧義！</span>
-              <span><strong class="text-emerald-400">硬直與取消</strong>：揮空有收招硬直；命中可駁必殺 / 奧義 / Booster 追擊</span>
-              <span><strong class="text-fuchsia-300">拉後防禦與受身</strong>：退後自動擋；擊飛落地前按 <code class="text-white">O</code> 受身反制</span>
+              <span><strong class="text-sky-400">武者巴巴托斯（近戰）</strong>：中立<code class="text-white">L</code>震波消彈・<code class="text-white">前L</code>居合突進・<code class="text-white">下L</code>無敵升龍・<code class="text-white">後L</code>穿波閃步・<code class="text-white">空L</code>急降斬</span>
+              <span><strong class="text-amber-400">天翔龍孔明（遠戰）</strong>：中立<code class="text-white">L</code>烈焰波・<code class="text-white">前L</code>連射彈・<code class="text-white">下L</code>地面火柱・<code class="text-white">後L</code>翼陣退步砲・<code class="text-white">空L</code>斜射彈</span>
             </div>
 
             <!-- Difficulty & Start Row -->
@@ -213,6 +238,47 @@
               <button id="btn-start-fight" type="button" class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-sky-400 to-amber-400 text-slate-950 font-black text-sm tracking-wide hover:brightness-110 active:scale-95 transition cursor-pointer shadow-lg">
                 開戰 FIGHT!
               </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Move List Overlay Modal -->
+        <div id="overlay-movelist" class="hidden absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/88 backdrop-blur-sm z-30 overflow-y-auto">
+          <div class="w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-900/98 text-slate-100 p-4 sm:p-5 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <h2 class="text-base sm:text-lg font-black text-white">完整招式表（指令以面向右側為例）</h2>
+              <button id="btn-close-movelist" type="button" class="px-3 py-1 text-xs font-bold rounded-md bg-slate-800 border border-slate-700 hover:bg-slate-700 cursor-pointer">關閉</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="rounded-lg border border-sky-500/30 bg-slate-950/60 p-3 space-y-1.5">
+                <div class="font-black text-sky-400 text-sm">武者巴巴托斯 — 近戰突進型</div>
+                <div><strong>J→J→J→J</strong>：四段 Flash 連斬（終結擊飛）</div>
+                <div><strong>J→J→K / 前+K</strong>：上段・破防兜割（紅閃・破蹲防）</div>
+                <div><strong>J→J→↓K / ↓+K</strong>：下段・足拂月牙（綠閃・破站防）</div>
+                <div><strong>L（中立）</strong>：蒼穹震波掌（近中距・<span class="text-sky-300">震碎對手飛彈</span>）</div>
+                <div><strong>前 + L</strong>：迅影居合突進（高速拉近・Lv.3 二段斬）</div>
+                <div><strong>下 + L</strong>：武者升龍斬（<span class="text-sky-300">對空無敵反擊</span>・大落地硬直）</div>
+                <div><strong>後 + L</strong>：殘影幻步（<span class="text-sky-300">短距穿波無敵</span>閃進貼身）</div>
+                <div><strong>空中 + L</strong>：急降斷空斬（斜下高速劈落）</div>
+                <div><strong>貼身 J+K / 投</strong>：阿賴耶識摔投（破防・震出 2 寶石）</div>
+                <div><strong>U（滿氣）</strong>：奧義・武者破空斬（近中距爆發劈斬）</div>
+              </div>
+              <div class="rounded-lg border border-amber-500/30 bg-slate-950/60 p-3 space-y-1.5">
+                <div class="font-black text-amber-400 text-sm">天翔龍孔明 — 遠戰彈幕型</div>
+                <div><strong>J→J→J→J</strong>：中距劍氣連段（推遠重奪距離）</div>
+                <div><strong>J→J→K / 前+K</strong>：上段・翔龍壓斬（紅閃・破蹲防）</div>
+                <div><strong>J→J→↓K / ↓+K</strong>：下段・炎龍掃尾（綠閃・破站防）</div>
+                <div><strong>L（中立）</strong>：天翔龍烈焰波（直線巨型貫穿火波）</div>
+                <div><strong>前 + L</strong>：龍牙連射彈（Lv.1 兩發→Lv.3 三向扇形連射）</div>
+                <div><strong>下 + L</strong>：炎龍衝天柱（對手腳下陣法預警→<span class="text-amber-300">衝天火柱</span>）</div>
+                <div><strong>後 + L</strong>：翼陣退步砲（震開貼身＋<span class="text-amber-300">後躍拉距射擊</span>）</div>
+                <div><strong>空中 + L</strong>：天翔斜射龍彈（滯空向斜下 45° 射擊）</div>
+                <div><strong>貼身 J+K / 投</strong>：翼擊推離投（破防並大幅吹飛對手）</div>
+                <div><strong>U（滿氣）</strong>：奧義・龍神焚天炮（<span class="text-amber-300">全畫面貫穿巨炮</span>）</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-400">
+              共通系統：<strong>拉後自動站擋／下+後自動蹲擋</strong>｜命中瞬間拉後觸發 <strong>JUST GUARD（+14F 攻方硬直）</strong>｜<strong>Shift / I</strong> 衝前 Booster（命中可 Boost Cancel）｜被擊飛按 <strong>O</strong> 受身
             </div>
           </div>
         </div>
@@ -231,40 +297,45 @@
         </div>
       </div>
 
-      <!-- Dedicated Control Deck BELOW Canvas (Never blocks the arena!) -->
+      <!-- Dedicated Control Deck BELOW Canvas (8-Way Touch Virtual Joystick + Action Pad, ZERO Overlap!) -->
       <section id="touch-controls" class="hidden border-t border-[var(--border)] bg-[var(--card)] px-3 py-3 sm:px-5">
-        <div class="flex items-center justify-between gap-2.5 max-w-2xl mx-auto">
-          <!-- Left D-Pad (Move / Jump / Crouch — Hold Back to Auto-Guard!) -->
-          <div class="grid grid-cols-3 gap-1.5 shrink-0">
-            <div></div>
-            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyW"><span>▲</span><span class="text-xs opacity-70">跳</span></button>
-            <div></div>
-            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyA"><span>◀</span><span class="text-xs opacity-70">左/擋</span></button>
-            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyS"><span>▼</span><span class="text-xs opacity-70">蹲</span></button>
-            <button type="button" class="pad-btn w-12 h-11 sm:w-14 sm:h-12" data-key="KeyD"><span>▶</span><span class="text-xs opacity-70">右/擋</span></button>
+        <div class="flex items-center justify-between gap-2 sm:gap-4 max-w-2xl mx-auto">
+          <!-- Left: 8-Way Touch Virtual Joystick -->
+          <div class="flex flex-col items-center gap-1 shrink-0">
+            <div id="touch-joystick" class="joy-zone" aria-label="虛擬搖桿">
+              <div class="joy-ring-inner"></div>
+              <span class="joy-dir-label" style="top:4px;left:50%;transform:translateX(-50%);">跳</span>
+              <span class="joy-dir-label" style="bottom:4px;left:50%;transform:translateX(-50%);">蹲</span>
+              <span class="joy-dir-label" style="left:6px;top:50%;transform:translateY(-50%);">◀</span>
+              <span class="joy-dir-label" style="right:6px;top:50%;transform:translateY(-50%);">▶</span>
+              <div id="joy-knob" class="joy-knob"></div>
+            </div>
+            <span id="joy-readout" class="text-xs text-[var(--muted-foreground)] font-semibold">拖動搖桿・拉後自動擋</span>
           </div>
 
-          <!-- Center Booster & Ukemi Recovery Buttons -->
+          <!-- Center: Booster, Throw & Tech Recovery -->
           <div class="flex flex-col items-center gap-1.5">
-            <div class="flex items-center gap-1.5">
-              <button type="button" class="pad-btn boost-btn px-3 py-2 sm:px-4 sm:py-2.5" data-key="ShiftLeft">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" class="pad-btn boost-btn px-2.5 py-2 sm:px-3.5 sm:py-2.5" data-key="ShiftLeft">
                 <span>⚡ BOOST</span>
-                <span class="text-xs opacity-80">衝前噴射</span>
+                <span class="text-xs opacity-80">衝前</span>
               </button>
-              <button type="button" class="pad-btn tech-btn px-3 py-2 sm:px-4 sm:py-2.5" data-key="KeyO">
-                <span>↺ 受身</span>
-                <span class="text-xs opacity-80">空中回復</span>
+              <button type="button" class="pad-btn throw-btn px-2.5 py-2 sm:px-3.5 sm:py-2.5" data-key="KeyH">
+                <span>✊ 投技</span>
+                <span class="text-xs opacity-80">破防</span>
               </button>
             </div>
-            <span class="text-xs text-[var(--muted-foreground)] text-center">拉後自動擋・執寶石升技 Lv.3</span>
+            <button type="button" class="pad-btn tech-btn w-full py-1.5 px-3" data-key="KeyO">
+              <span>↺ 受身（空中按鍵回復）</span>
+            </button>
           </div>
 
-          <!-- Right Action Pad -->
+          <!-- Right: 4-Button Attack Pad -->
           <div class="grid grid-cols-2 gap-1.5 shrink-0">
-            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyJ"><span>輕攻</span><span class="text-xs opacity-70">J 連段</span></button>
-            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyK"><span>重攻</span><span class="text-xs opacity-70">K 分支</span></button>
-            <button type="button" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyL"><span>氣波</span><span class="text-xs opacity-70">L 25氣</span></button>
-            <button type="button" id="touch-ult-btn" class="pad-btn w-14 h-11 sm:w-16 sm:h-12" data-key="KeyU"><span>奧義</span><span class="text-xs opacity-70">U 滿氣</span></button>
+            <button type="button" class="pad-btn w-14 h-12 sm:w-16 sm:h-12" data-key="KeyJ"><span>輕攻</span><span class="text-xs opacity-70">J 連段</span></button>
+            <button type="button" class="pad-btn w-14 h-12 sm:w-16 sm:h-12" data-key="KeyK"><span>重攻</span><span class="text-xs opacity-70">K 分支</span></button>
+            <button type="button" class="pad-btn w-14 h-12 sm:w-16 sm:h-12" data-key="KeyL"><span>必殺</span><span class="text-xs opacity-70">方向+L</span></button>
+            <button type="button" id="touch-ult-btn" class="pad-btn w-14 h-12 sm:w-16 sm:h-12" data-key="KeyU"><span>奧義</span><span class="text-xs opacity-70">U 滿氣</span></button>
           </div>
         </div>
       </section>
@@ -272,23 +343,20 @@
       <!-- Controls Reference Footer -->
       <div class="px-3.5 py-2.5 border-t border-[var(--border)] bg-[var(--card)] grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-xs">
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <span class="font-bold text-sky-500">P1 操作</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">A</span><span class="key-cap">D</span> 移動(拉後擋)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">W</span> 跳 / <span class="key-cap">S</span> 蹲</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">J</span> 輕(4連) / <span class="key-cap">K</span> 重(分支破防)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">L</span> 氣波 / <span class="key-cap">U</span> 奧義</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">Shift</span>/<span class="key-cap">I</span> Booster</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">O</span> 受身</span>
+          <span class="font-bold text-sky-500">P1 鍵盤</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> 移動(拉後擋)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">J</span> 輕 / <span class="key-cap">K</span> 重 / <span class="key-cap">J</span>+<span class="key-cap">K</span> 或 <span class="key-cap">H</span> 投</span>
+          <span class="text-[var(--muted-foreground)]">方向+<span class="key-cap">L</span> 5招必殺 / <span class="key-cap">U</span> 奧義</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">Shift</span>/<span class="key-cap">I</span> Boost / <span class="key-cap">O</span> 受身</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 lg:border-l lg:border-[var(--border)] lg:pl-3">
-          <span class="font-bold text-amber-500">P2 操作 (雙人)</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">←</span><span class="key-cap">→</span> 拉後擋 / <span class="key-cap">↑</span> 跳 / <span class="key-cap">↓</span> 蹲</span>
+          <span class="font-bold text-amber-500">P2 鍵盤 (雙人)</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">↑</span><span class="key-cap">↓</span><span class="key-cap">←</span><span class="key-cap">→</span> 移動</span>
           <span class="text-[var(--muted-foreground)]"><span class="key-cap">1</span>/<span class="key-cap">N</span> 輕</span>
           <span class="text-[var(--muted-foreground)]"><span class="key-cap">2</span>/<span class="key-cap">M</span> 重</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">3</span>/<span class="key-cap">,</span> 波</span>
+          <span class="text-[var(--muted-foreground)]">方向+<span class="key-cap">3</span>/<span class="key-cap">,</span> 必殺</span>
           <span class="text-[var(--muted-foreground)]"><span class="key-cap">4</span>/<span class="key-cap">.</span> 奧義</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">0</span>/<span class="key-cap">/</span> Boost</span>
-          <span class="text-[var(--muted-foreground)]"><span class="key-cap">5</span>/<span class="key-cap">RShift</span> 受身</span>
+          <span class="text-[var(--muted-foreground)]"><span class="key-cap">0</span>/<span class="key-cap">/</span> Boost / <span class="key-cap">5</span> 受身</span>
         </div>
       </div>
     </main>
@@ -307,10 +375,7 @@
     let loadedCount = 0;
     function onAssetLoad() {
       loadedCount++;
-      if (loadedCount === 3) {
-        assetsReady = true;
-        renderPortraits();
-      }
+      if (loadedCount === 3) { assetsReady = true; renderPortraits(); }
     }
     imgs.p1.onload = onAssetLoad;
     imgs.p2.onload = onAssetLoad;
@@ -352,10 +417,8 @@
         o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
         g.gain.setValueAtTime(vol, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        o.connect(g);
-        g.connect(c.destination);
-        o.start(t);
-        o.stop(t + dur + 0.01);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + dur + 0.01);
       }
       function noise(dur, vol = 0.16, filterFreq = 1600, delay = 0) {
         const c = ctx();
@@ -373,9 +436,7 @@
         const g = c.createGain();
         g.gain.setValueAtTime(vol, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        src.connect(flt);
-        flt.connect(g);
-        g.connect(c.destination);
+        src.connect(flt); flt.connect(g); g.connect(c.destination);
         src.start(t);
       }
       return {
@@ -384,29 +445,24 @@
         hitLight() { noise(0.08, 0.17, 1300); tone("square", 250, 82, 0.08, 0.11); },
         hitHeavy() { noise(0.15, 0.24, 860); tone("sawtooth", 195, 50, 0.16, 0.17); tone("triangle", 700, 150, 0.11, 0.12); },
         counter() { tone("sine", 920, 1480, 0.12, 0.15); noise(0.16, 0.24, 1000); },
-        guard(perfect) {
-          tone("sine", perfect ? 1180 : 760, perfect ? 1760 : 520, 0.13, 0.15);
-          noise(0.07, 0.10, 3400);
-        },
+        guard(perfect) { tone("sine", perfect ? 1180 : 760, perfect ? 1760 : 520, 0.13, 0.15); noise(0.07, 0.10, 3400); },
         guardBreak() { noise(0.22, 0.26, 950); tone("sawtooth", 420, 90, 0.22, 0.18); },
+        grab() { tone("square", 180, 420, 0.09, 0.14); noise(0.12, 0.18, 900, 0.05); },
+        shatter() { tone("sine", 1400, 620, 0.16, 0.16); noise(0.14, 0.20, 3200); },
+        phaseStep() { tone("sine", 680, 260, 0.14, 0.12); noise(0.10, 0.10, 3800); },
+        dp() { tone("sawtooth", 240, 980, 0.22, 0.16); noise(0.18, 0.18, 2200); },
+        pillarWarn() { tone("sine", 420, 620, 0.20, 0.10); },
+        pillarBlast() { noise(0.32, 0.26, 900); tone("sawtooth", 160, 520, 0.26, 0.17); },
         beam(lv) { tone("sawtooth", 280 + lv * 60, 880 + lv * 140, 0.24, 0.14 + lv * 0.02); noise(0.20, 0.14, 2400); },
+        laserCanon(lv) { tone("sawtooth", 140, 620 + lv * 100, 0.55, 0.20); noise(0.55, 0.24, 1400); },
         clash() { noise(0.32, 0.28, 1100); tone("sawtooth", 640, 80, 0.30, 0.20); tone("sine", 980, 260, 0.26, 0.15); },
-        ult(lv) {
-          tone("sawtooth", 200, 880 + lv * 120, 0.30, 0.18);
-          tone("sine", 440, 1320 + lv * 160, 0.36, 0.15, 0.05);
-          noise(0.28, 0.18, 1800, 0.12);
-        },
+        ult(lv) { tone("sawtooth", 200, 880 + lv * 120, 0.30, 0.18); tone("sine", 440, 1320 + lv * 160, 0.36, 0.15, 0.05); noise(0.28, 0.18, 1800, 0.12); },
         jump() { tone("sine", 200, 460, 0.10, 0.07); },
         boost() { noise(0.16, 0.15, 2600); tone("sawtooth", 180, 560, 0.15, 0.11); },
         tech() { tone("sine", 520, 1280, 0.14, 0.15); tone("triangle", 820, 1640, 0.10, 0.10, 0.03); },
-        gemPickup(levelUp) {
-          if (levelUp) {
-            tone("triangle", 523, 784, 0.11, 0.16, 0);
-            tone("triangle", 784, 1046, 0.14, 0.16, 0.09);
-            tone("sine", 1046, 1568, 0.22, 0.16, 0.18);
-          } else {
-            tone("sine", 880, 1320, 0.10, 0.12);
-          }
+        gemPickup(lvUp) {
+          if (lvUp) { tone("triangle", 523, 784, 0.11, 0.16, 0); tone("triangle", 784, 1046, 0.14, 0.16, 0.09); tone("sine", 1046, 1568, 0.22, 0.16, 0.18); }
+          else tone("sine", 880, 1320, 0.10, 0.12);
         },
         knockdown() { noise(0.14, 0.18, 420); tone("triangle", 110, 42, 0.15, 0.16); },
         ko() { tone("sawtooth", 140, 38, 0.55, 0.22); noise(0.45, 0.24, 700); tone("sine", 523, 261, 0.45, 0.12, 0.1); },
@@ -414,210 +470,271 @@
       };
     })();
 
-    // === FRAME DATA HELPERS (60fps arcade frame units!) ===
+    // === FRAME DATA CONSTANTS ===
     const F = 1 / 60;
-    const GEM_THRESHOLDS = [0, 3, 6]; // Lv.1 = 0..2, Lv.2 = 3..5, Lv.3 MAX = 6+
+    const GEM_THRESHOLDS = [0, 3, 6];
     const COMBO_SCALING = [1.0, 0.90, 0.80, 0.72, 0.64, 0.56, 0.48, 0.40];
+    function getGemLevel(exp) { return exp >= GEM_THRESHOLDS[2] ? 3 : (exp >= GEM_THRESHOLDS[1] ? 2 : 1); }
 
-    function getGemLevel(exp) {
-      if (exp >= GEM_THRESHOLDS[2]) return 3;
-      if (exp >= GEM_THRESHOLDS[1]) return 2;
-      return 1;
-    }
-
-    // === CHARACTER DEFINITIONS WITH TRUE STARTUP / ACTIVE / RECOVERY FRAME DATA ===
-    // Every move has:
-    //   startupF, activeF, recoveryF (60fps frames) -> authentic whiff punish & block punish!
-    //   hitstunF, blockstunF -> clear frame advantage on hit (+), safe/punishable on block (-)
-    //   routes: { light, heavy, lowHeavy, overhead } -> Pocket Fighter Flash Combo branching tree (ONLY on hit/block, NEVER on whiff!)
-    //   specialCancel: can cancel into L/U on hit (or block for pressure on lights)
-    //   boostCancel: can Boost Cancel on hit (1 per combo)
-    //   launch / knockdown: launches opponent into techable tumble (受身)!
+    // === ASYMMETRIC FIGHTERS WITH HEAVIER, DELIBERATE RECOVERY ===
     const CHARS = {
+      // === 武者巴巴托斯：近戰突進型 (RUSHDOWN MELEE) ===
       azure: {
         id: "azure",
+        role: "melee",
+        roleTag: "近戰型",
         name: "武者巴巴托斯",
         en: "MUSHA BARBATOS",
         atlasKey: "p1",
         portX: 0,
         accent: "#38bdf8",
         accent2: "#a855f7",
-        speed: 286,
-        boostSpeed: 650,
+        speed: 295,
+        boostSpeed: 660,
         jumpVel: -745,
-        maxHp: 1000,
+        maxHp: 1050,
         moves: {
-          // Flash Combo 1: 8F Mid Poke (J) -> +6F on hit, -6F on block (can 1-2 pressure into fc2 or risk mixup)
+          // Normals (Fast melee startup, heavier deliberate recovery!)
           fc1: {
-            anim: "slash1", startupF: 8, activeF: 4, recoveryF: 17,
-            hitstunF: 23, blockstunF: 11, dmg: 44, range: 132, kb: 135, meter: 7, lunge: 95,
+            anim: "slash1", startupF: 8, activeF: 4, recoveryF: 21,
+            hitstunF: 24, blockstunF: 11, dmg: 44, range: 132, kb: 135, meter: 7, lunge: 95,
             level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "輕斬"
           },
-          // Flash Combo 2: 10F Mid Slash (J -> J) -> +4F on hit, -10F on block (NO mash into fc3 on block!)
           fc2: {
-            anim: "slash2", startupF: 10, activeF: 4, recoveryF: 22,
-            hitstunF: 26, blockstunF: 12, dmg: 54, range: 144, kb: 165, meter: 8, lunge: 125,
+            anim: "slash2", startupF: 10, activeF: 4, recoveryF: 27,
+            hitstunF: 27, blockstunF: 12, dmg: 54, range: 144, kb: 165, meter: 8, lunge: 125,
             level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "二連斬"
           },
-          // Flash Combo 3: 11F Rapid Kick (J -> J -> J, hit-confirm only!)
           fc3: {
-            anim: "kick", startupF: 11, activeF: 6, recoveryF: 26,
-            hitstunF: 28, blockstunF: 12, dmg: 60, range: 136, kb: 185, meter: 9, lunge: 135,
+            anim: "kick", startupF: 11, activeF: 6, recoveryF: 30,
+            hitstunF: 29, blockstunF: 12, dmg: 60, range: 138, kb: 185, meter: 9, lunge: 140,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "迅雷連踢"
           },
-          // Flash Combo 4 Finisher: 13F Huge Crescent (J -> J -> J -> J) -> Knockdown, -22F if blocked
           fc4: {
-            anim: "slash3", startupF: 13, activeF: 5, recoveryF: 34,
+            anim: "slash3", startupF: 13, activeF: 5, recoveryF: 40,
             hitstunF: 32, blockstunF: 12, dmg: 86, range: 166, kb: 390, meter: 12, lunge: 170,
             level: "mid", heavy: true, knockdown: true, launchVy: -375, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "月牙破・終結"
           },
-          // Standing Heavy (K): 14F startup, 30F recovery (-17F on block — clear punish opening!)
           midH: {
-            anim: "kick", startupF: 14, activeF: 6, recoveryF: 30,
-            hitstunF: 28, blockstunF: 13, dmg: 78, range: 136, kb: 245, meter: 10, lunge: 130,
+            anim: "kick", startupF: 14, activeF: 6, recoveryF: 36,
+            hitstunF: 28, blockstunF: 13, dmg: 78, range: 136, kb: 245, meter: 10, lunge: 135,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・迅雷亂踢"
           },
-          // Overhead (上段・破蹲防! 19F humanly reactable startup with red glint, -20F on block!)
           fcOH: {
-            anim: "slash2", startupF: 19, activeF: 5, recoveryF: 32,
+            anim: "slash2", startupF: 20, activeF: 5, recoveryF: 38,
             hitstunF: 28, blockstunF: 12, dmg: 80, range: 152, kb: 290, meter: 11, lunge: 165, hop: -245,
             level: "high", heavy: true, knockdown: true, launchVy: -305, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・破防兜割"
           },
-          // Air Attack (Jump + J/K -> Overhead 上段!)
           airAtk: {
-            anim: "slash1", startupF: 8, activeF: 8, recoveryF: 14,
-            hitstunF: 24, blockstunF: 14, dmg: 60, range: 138, kb: 170, meter: 8, lunge: 70,
+            anim: "slash1", startupF: 8, activeF: 8, recoveryF: 16,
+            hitstunF: 24, blockstunF: 14, dmg: 60, range: 140, kb: 170, meter: 8, lunge: 75,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・跳躍斬"
           },
-          // Low Light (Down + J -> 9F fast low poke, -8F on block)
           lowL: {
-            anim: "slash3", startupF: 9, activeF: 4, recoveryF: 18,
-            hitstunF: 22, blockstunF: 10, dmg: 42, range: 136, kb: 125, meter: 6, lunge: 85,
+            anim: "slash3", startupF: 9, activeF: 4, recoveryF: 22,
+            hitstunF: 23, blockstunF: 10, dmg: 42, range: 136, kb: 125, meter: 6, lunge: 85,
             level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・低掃斬"
           },
-          // Low Heavy Sweep (Down + K -> 15F startup with green glint, 34F recovery, -22F on block!)
           lowH: {
-            anim: "slash3", startupF: 15, activeF: 5, recoveryF: 34,
+            anim: "slash3", startupF: 16, activeF: 5, recoveryF: 40,
             hitstunF: 30, blockstunF: 12, dmg: 74, range: 160, kb: 295, meter: 10, lunge: 135,
             level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -280, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・足拂月牙"
           },
           fcLow: {
-            anim: "slash3", startupF: 14, activeF: 5, recoveryF: 33,
+            anim: "slash3", startupF: 15, activeF: 5, recoveryF: 39,
             hitstunF: 30, blockstunF: 12, dmg: 76, range: 162, kb: 310, meter: 10, lunge: 145,
             level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支掃腿"
           },
-          // Special Beam (L — 16F startup, 32F recovery so close-range spam is punishable!)
-          special: {
-            anim: "palm", startupF: 16, activeF: 5, recoveryF: 32,
-            hitstunF: 26, blockstunF: 13, dmg: 68, range: 125, kb: 260, meter: -25, lunge: 35,
-            level: "mid", heavy: true, knockdown: false, specialCancel: false, superCancel: true, boostCancel: false, gemDrop: 1,
-            proj: { speed: 600, dmg: 76, color: "#38bdf8", core: "#e0f2fe", r: 28, style: "sonic" },
-            routes: {}, label: "蒼穹衝擊波"
+          // === BARBATOS 5 UNIQUE MELEE SPECIALS (Direction + L, cost 15 meter) ===
+          // 1) Neutral L: 蒼穹震波掌 (Close-Mid Shockwave Palm that SHATTERS projectiles!)
+          specNeutral: {
+            anim: "palm", startupF: 12, activeF: 8, recoveryF: 34,
+            hitstunF: 28, blockstunF: 14, dmg: 76, range: 175, kb: 320, meter: -15, lunge: 55,
+            level: "mid", heavy: true, knockdown: false, specialKind: "shatterPalm", superCancel: true, gemDrop: 1,
+            routes: {}, label: "蒼穹震波掌"
           },
-          // Ultimate Super (U / Space — 18F startup, 38F recovery!)
+          // 2) Forward + L: 迅影居合突進 (High-speed iai lunge slash; Lv.3 hits twice!)
+          specFwd: {
+            anim: "slash3", startupF: 13, activeF: 9, recoveryF: 38,
+            hitstunF: 30, blockstunF: 12, dmg: 86, range: 168, kb: 330, meter: -15, lunge: 560,
+            level: "mid", heavy: true, knockdown: true, launchVy: -310, specialKind: "iaiDash", superCancel: true, gemDrop: 2,
+            routes: {}, label: "迅影居合突進"
+          },
+          // 3) Down + L: 武者升龍斬 (Anti-Air Invincible DP! Huge recovery if whiffed/blocked!)
+          specDown: {
+            anim: "ult", startupF: 8, activeF: 12, recoveryF: 44,
+            hitstunF: 32, blockstunF: 12, dmg: 92, range: 145, kb: 270, meter: -18, lunge: 165, hop: -540,
+            level: "mid", heavy: true, knockdown: true, launchVy: -460, specialKind: "dpSlash", superCancel: true, gemDrop: 2,
+            routes: {}, label: "武者升龍斬"
+          },
+          // 4) Back + L: 殘影幻步 (Projectile-invulnerable forward phase step through fireballs!)
+          specBack: {
+            anim: "run", startupF: 5, activeF: 12, recoveryF: 22,
+            hitstunF: 0, blockstunF: 0, dmg: 0, range: 0, kb: 0, meter: -15, lunge: 540,
+            level: "mid", heavy: false, specialKind: "phaseStep", gemDrop: 0,
+            routes: {}, label: "殘影幻步"
+          },
+          // 5) Air + L: 急降斷空斬 (Fast diagonal dive slash from air!)
+          specAir: {
+            anim: "slash2", startupF: 9, activeF: 16, recoveryF: 34,
+            hitstunF: 28, blockstunF: 12, dmg: 82, range: 148, kb: 290, meter: -15, lunge: 390,
+            level: "high", heavy: true, knockdown: true, launchVy: -270, specialKind: "diveSlash", gemDrop: 2,
+            routes: {}, label: "急降斷空斬"
+          },
+          // Close Throw (J+K or H — Unblockable grab vs turtles, big whiff recovery!)
+          throwMove: {
+            anim: "palm", startupF: 9, activeF: 5, recoveryF: 34,
+            hitstunF: 32, blockstunF: 0, dmg: 90, range: 102, kb: 430, meter: 8, lunge: 40,
+            level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -360, gemDrop: 2,
+            routes: {}, label: "阿賴耶識摔投"
+          },
+          // Ultimate (U — Melee Overdrive Plasma Sky-Cleave!)
           ult: {
-            anim: "ult", startupF: 18, activeF: 14, recoveryF: 38,
-            hitstunF: 36, blockstunF: 16, dmg: 112, range: 220, kb: 490, meter: -100, lunge: 225,
-            level: "mid", heavy: true, isUlt: true, knockdown: true, launchVy: -440, gemDrop: 3,
+            anim: "ult", startupF: 18, activeF: 14, recoveryF: 44,
+            hitstunF: 36, blockstunF: 16, dmg: 120, range: 230, kb: 500, meter: -100, lunge: 275,
+            level: "mid", heavy: true, isUlt: true, ultKind: "meleeCleave", knockdown: true, launchVy: -450, gemDrop: 3,
             routes: {}, label: "奧義・武者破空斬"
           }
         }
       },
+
+      // === 天翔龍孔明：遠戰彈幕型 (LONG-RANGE ZONER / ARTILLERY) ===
       golden: {
         id: "golden",
+        role: "zoner",
+        roleTag: "遠戰型",
         name: "天翔龍孔明",
         en: "TENSHORYU KONGMING",
         atlasKey: "p2",
         portX: 160,
         accent: "#f59e0b",
         accent2: "#ef4444",
-        speed: 274,
-        boostSpeed: 665,
-        jumpVel: -760,
-        maxHp: 1040,
+        speed: 266,
+        boostSpeed: 645,
+        jumpVel: -765,
+        maxHp: 960,
         moves: {
+          // Normals (Slightly slower startup up close than Barbatos, longer spacing pushback!)
           fc1: {
-            anim: "slash1", startupF: 9, activeF: 4, recoveryF: 17,
-            hitstunF: 23, blockstunF: 11, dmg: 48, range: 136, kb: 140, meter: 7, lunge: 105,
+            anim: "slash1", startupF: 10, activeF: 4, recoveryF: 22,
+            hitstunF: 23, blockstunF: 11, dmg: 46, range: 142, kb: 175, meter: 7, lunge: 90,
             level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "龍牙斬"
           },
           fc2: {
-            anim: "slash2", startupF: 11, activeF: 4, recoveryF: 22,
-            hitstunF: 26, blockstunF: 12, dmg: 58, range: 148, kb: 170, meter: 8, lunge: 135,
+            anim: "slash2", startupF: 12, activeF: 4, recoveryF: 28,
+            hitstunF: 26, blockstunF: 12, dmg: 56, range: 152, kb: 210, meter: 8, lunge: 115,
             level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "炎龍連牙"
           },
           fc3: {
-            anim: "slash1", startupF: 11, activeF: 5, recoveryF: 26,
-            hitstunF: 28, blockstunF: 12, dmg: 64, range: 150, kb: 195, meter: 9, lunge: 145,
+            anim: "slash1", startupF: 12, activeF: 5, recoveryF: 31,
+            hitstunF: 28, blockstunF: 12, dmg: 60, range: 156, kb: 250, meter: 9, lunge: 120,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "龍翼亂舞"
           },
           fc4: {
-            anim: "special", startupF: 14, activeF: 6, recoveryF: 34,
-            hitstunF: 32, blockstunF: 12, dmg: 90, range: 168, kb: 410, meter: 12, lunge: 180,
-            level: "mid", heavy: true, knockdown: true, launchVy: -385, specialCancel: true, boostCancel: true, gemDrop: 2,
-            routes: {}, label: "炎龍破・終結"
+            anim: "special", startupF: 14, activeF: 6, recoveryF: 40,
+            hitstunF: 32, blockstunF: 12, dmg: 84, range: 172, kb: 480, meter: 12, lunge: 140,
+            level: "mid", heavy: true, knockdown: true, launchVy: -365, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: {}, label: "炎龍推離・終結"
           },
           midH: {
-            anim: "slash2", startupF: 15, activeF: 6, recoveryF: 31,
-            hitstunF: 28, blockstunF: 13, dmg: 82, range: 154, kb: 260, meter: 10, lunge: 160,
+            anim: "slash2", startupF: 16, activeF: 6, recoveryF: 37,
+            hitstunF: 28, blockstunF: 13, dmg: 78, range: 160, kb: 310, meter: 10, lunge: 130,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・炎龍破"
           },
           fcOH: {
-            anim: "slash2", startupF: 19, activeF: 5, recoveryF: 32,
-            hitstunF: 28, blockstunF: 12, dmg: 84, range: 154, kb: 300, meter: 11, lunge: 170, hop: -255,
+            anim: "slash2", startupF: 20, activeF: 5, recoveryF: 39,
+            hitstunF: 28, blockstunF: 12, dmg: 80, range: 156, kb: 320, meter: 11, lunge: 150, hop: -250,
             level: "high", heavy: true, knockdown: true, launchVy: -310, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・翔龍壓斬"
           },
           airAtk: {
-            anim: "slash1", startupF: 8, activeF: 8, recoveryF: 14,
-            hitstunF: 24, blockstunF: 14, dmg: 64, range: 140, kb: 175, meter: 8, lunge: 75,
+            anim: "slash1", startupF: 9, activeF: 8, recoveryF: 16,
+            hitstunF: 24, blockstunF: 14, dmg: 60, range: 144, kb: 200, meter: 8, lunge: 70,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・飛翼斬"
           },
           lowL: {
-            anim: "slash1", startupF: 9, activeF: 4, recoveryF: 18,
-            hitstunF: 22, blockstunF: 10, dmg: 46, range: 138, kb: 130, meter: 6, lunge: 90,
+            anim: "slash1", startupF: 10, activeF: 4, recoveryF: 22,
+            hitstunF: 22, blockstunF: 10, dmg: 44, range: 142, kb: 160, meter: 6, lunge: 80,
             level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・地龍斬"
           },
           lowH: {
-            anim: "slash2", startupF: 15, activeF: 5, recoveryF: 34,
-            hitstunF: 30, blockstunF: 12, dmg: 78, range: 162, kb: 300, meter: 10, lunge: 145,
+            anim: "slash2", startupF: 16, activeF: 5, recoveryF: 40,
+            hitstunF: 30, blockstunF: 12, dmg: 74, range: 164, kb: 340, meter: 10, lunge: 130,
             level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -285, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・炎龍掃尾"
           },
           fcLow: {
-            anim: "slash2", startupF: 14, activeF: 5, recoveryF: 33,
-            hitstunF: 30, blockstunF: 12, dmg: 80, range: 164, kb: 320, meter: 10, lunge: 150,
-            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -300, specialCancel: true, boostCancel: true, gemDrop: 2,
+            anim: "slash2", startupF: 15, activeF: 5, recoveryF: 39,
+            hitstunF: 30, blockstunF: 12, dmg: 76, range: 166, kb: 350, meter: 10, lunge: 135,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支龍尾"
           },
-          special: {
-            anim: "special", startupF: 17, activeF: 5, recoveryF: 33,
-            hitstunF: 26, blockstunF: 13, dmg: 72, range: 148, kb: 270, meter: -25, lunge: 60,
-            level: "mid", heavy: true, knockdown: false, specialCancel: false, superCancel: true, boostCancel: false, gemDrop: 1,
-            proj: { speed: 565, dmg: 82, color: "#f97316", core: "#fef08a", r: 30, style: "flame" },
+          // === KONGMING 5 UNIQUE ZONER SPECIALS (Direction + L, cost 15 meter) ===
+          // 1) Neutral L: 天翔龍烈焰波 (Horizontal Dragon Crescent Wave, Lv.1->3 multi-hit!)
+          specNeutral: {
+            anim: "special", startupF: 16, activeF: 5, recoveryF: 38,
+            hitstunF: 26, blockstunF: 13, dmg: 68, range: 135, kb: 270, meter: -15, lunge: 40,
+            level: "mid", heavy: true, specialKind: "dragonWave", superCancel: true, gemDrop: 1,
+            proj: { speed: 560, dmg: 78, color: "#f97316", core: "#fef08a", r: 29, style: "flame" },
             routes: {}, label: "天翔龍烈焰波"
           },
+          // 2) Forward + L: 龍牙連射彈 (Rapid multi-shot volley — Lv.1 2 shots, Lv.2 3 shots, Lv.3 3-way fan!)
+          specFwd: {
+            anim: "slash2", startupF: 15, activeF: 12, recoveryF: 40,
+            hitstunF: 22, blockstunF: 12, dmg: 46, range: 120, kb: 200, meter: -15, lunge: 25,
+            level: "mid", heavy: true, specialKind: "rapidVolley", superCancel: true, gemDrop: 1,
+            routes: {}, label: "龍牙連射彈"
+          },
+          // 3) Down + L: 炎龍衝天柱 (Delayed ground Flame Pillar beneath opponent!)
+          specDown: {
+            anim: "guard", startupF: 18, activeF: 6, recoveryF: 40,
+            hitstunF: 28, blockstunF: 12, dmg: 0, range: 0, kb: 0, meter: -18, lunge: 0,
+            level: "mid", heavy: true, specialKind: "flamePillar", superCancel: true, gemDrop: 0,
+            routes: {}, label: "炎龍衝天柱"
+          },
+          // 4) Back + L: 翼陣退步砲 (Anti-pressure escape! Backflips away & fires covering bolt!)
+          specBack: {
+            anim: "jump", startupF: 10, activeF: 7, recoveryF: 36,
+            hitstunF: 26, blockstunF: 12, dmg: 58, range: 145, kb: 360, meter: -18, lunge: -360, hop: -340,
+            level: "mid", heavy: true, specialKind: "wingRetreat", gemDrop: 1,
+            routes: {}, label: "翼陣退步砲"
+          },
+          // 5) Air + L: 天翔斜射龍彈 (Mid-air hover diagonal 45° downward fireball!)
+          specAir: {
+            anim: "special", startupF: 11, activeF: 6, recoveryF: 28,
+            hitstunF: 24, blockstunF: 12, dmg: 0, range: 0, kb: 0, meter: -15, lunge: -90,
+            level: "high", heavy: true, specialKind: "airShot", gemDrop: 0,
+            routes: {}, label: "天翔斜射龍彈"
+          },
+          // Close Throw: 翼擊推離投 (Pushes rushdown attacker far away across arena!)
+          throwMove: {
+            anim: "guard", startupF: 10, activeF: 5, recoveryF: 35,
+            hitstunF: 32, blockstunF: 0, dmg: 82, range: 104, kb: 590, meter: 8, lunge: 30,
+            level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -350, gemDrop: 2,
+            routes: {}, label: "翼擊推離投"
+          },
+          // Ultimate (U — Full-Screen Piercing Golden Dragon Beam Cannon!)
           ult: {
-            anim: "ult", startupF: 18, activeF: 14, recoveryF: 38,
-            hitstunF: 36, blockstunF: 16, dmg: 118, range: 230, kb: 510, meter: -100, lunge: 235,
-            level: "mid", heavy: true, isUlt: true, knockdown: true, launchVy: -450, gemDrop: 3,
-            routes: {}, label: "奧義・龍神焚天斬"
+            anim: "ult", startupF: 20, activeF: 22, recoveryF: 46,
+            hitstunF: 38, blockstunF: 18, dmg: 126, range: 960, kb: 540, meter: -100, lunge: -20,
+            level: "mid", heavy: true, isUlt: true, ultKind: "dragonCannon", knockdown: true, launchVy: -420, gemDrop: 3,
+            routes: {}, label: "奧義・龍神焚天炮"
           }
         }
       }
@@ -628,15 +745,18 @@
     const GROUND_Y = 468;
     const STAGE_MIN_X = 72, STAGE_MAX_X = 888;
     const GRAVITY = 1980;
-    const INPUT_BUFFER_MS = 120; // Capcom-style 7-frame input buffer!
+    const INPUT_BUFFER_MS = 125;
 
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
 
     const config = { mode: "cpu", diff: "normal", p1Char: "azure", p2Char: "golden" };
     const keys = {};
-    const inputBuf = { 0: {}, 1: {} }; // side -> { actionName: expireTimestampMs }
+    const inputBuf = { 0: {}, 1: {} };
     const lastTap = { p1L: 0, p1R: 0, p2L: 0, p2R: 0 };
+
+    // Virtual Touch Joystick State (drives P1 directions seamlessly alongside keyboard!)
+    const joy = { active: false, left: false, right: false, up: false, down: false, prevUp: false, pointerId: null, lastFwdFlick: 0, prevFwd: false };
 
     const state = {
       phase: "menu",
@@ -650,17 +770,15 @@
       banner: null,
       fighters: [],
       projectiles: [],
-      gems: [],         // Pocket Fighter collectible Power Cores!
+      hazards: [],      // Kongming Flame Pillars & Dragon Cannon Beams!
+      gems: [],
       particles: [],
       afterimages: [],
       popups: [],
       embers: Array.from({ length: 34 }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 18,
-        vy: -14 - Math.random() * 26,
-        r: 1.2 + Math.random() * 2.2,
-        a: 0.2 + Math.random() * 0.65,
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 18, vy: -14 - Math.random() * 26,
+        r: 1.2 + Math.random() * 2.2, a: 0.2 + Math.random() * 0.65,
         hue: Math.random() > 0.5 ? 35 : 200
       })),
       camX: W / 2,
@@ -678,39 +796,38 @@
         facing: side === 0 ? 1 : -1,
         hp: def.maxHp,
         displayHp: def.maxHp,
-        meter: config.mode === "train" ? 100 : 25,
+        meter: config.mode === "train" ? 100 : 30,
         boost: 100,
         boostRegenWait: 0,
         boosting: false,
         boostTimer: 0,
         boostCancelsUsed: 0,
-        // Pocket Fighter Gem Levels persist across rounds in the same match!
         beamExp: keepGems ? keepGems.beamExp : 0,
         ultExp: keepGems ? keepGems.ultExp : 0,
         wins: keepGems ? keepGems.wins : 0,
-        // States: idle | run | crouch | jump | guard | guard_crouch | blockstun | boost | attack | hit | tumble | knockdown | tech | ko
         state: "idle",
         anim: "idle",
         animT: 0,
         stateT: 0,
         moveKey: null,
         moveData: null,
-        movePhase: "none", // startup | active | recovery
-        moveContact: null, // null | "hit" | "block"
+        movePhase: "none",
+        moveContact: null,
         extraRecoveryT: 0,
+        projInvuln: 0,     // Projectile-only invulnerability (Barbatos Phase Step!)
         ultHitsLeft: 0,
         ultNextHitT: 0,
+        specialStepDone: 0,
         projFired: false,
         holdingBack: false,
         holdingCrouch: false,
         backStartTime: 0,
         guardFlashT: 0,
-        techWindowT: 0,    // >0 when airborne tumble can be teched (受身)!
+        techWindowT: 0,
         invuln: 0,
         comboCount: 0,
         comboTimer: 0,
-        comboStyle: "",
-        aiCooldown: 0.35,
+        aiCooldown: 0.42,
         aiGoal: "approach",
         aiGoalT: 0
       };
@@ -725,6 +842,7 @@
         createFighter(1, config.p2Char, mirror, keep1)
       ];
       state.projectiles = [];
+      state.hazards = [];
       state.gems = [];
       state.particles = [];
       state.afterimages = [];
@@ -752,30 +870,19 @@
       state.matchStats = { p1MaxCombo: 0, p2MaxCombo: 0, p1Dmg: 0, p2Dmg: 0 };
       document.getElementById("overlay-menu").classList.add("hidden");
       document.getElementById("overlay-result").classList.add("hidden");
+      document.getElementById("overlay-movelist").classList.add("hidden");
       resetRound();
     }
 
-    // === INPUT BUFFERING SYSTEM ===
-    function pushBuffer(side, action) {
-      inputBuf[side][action] = performance.now() + INPUT_BUFFER_MS;
-    }
-    function hasBuffered(side, action) {
-      return (inputBuf[side][action] || 0) > performance.now();
-    }
-    function consumeBuffer(side, action) {
-      inputBuf[side][action] = 0;
-    }
+    // === INPUT BUFFERING ===
+    function pushBuffer(side, action) { inputBuf[side][action] = performance.now() + INPUT_BUFFER_MS; }
+    function hasBuffered(side, action) { return (inputBuf[side][action] || 0) > performance.now(); }
+    function consumeBuffer(side, action) { inputBuf[side][action] = 0; }
 
     const P1_MAP = {
-      KeyW: "up",
-      KeyJ: "light",
-      KeyK: "heavy",
-      KeyL: "special",
-      KeyU: "ult",
-      Space: "ult",
-      ShiftLeft: "boost",
-      KeyI: "boost",
-      KeyO: "tech"
+      KeyW: "up", KeyJ: "light", KeyK: "heavy", KeyL: "special",
+      KeyU: "ult", Space: "ult", ShiftLeft: "boost", KeyI: "boost",
+      KeyO: "tech", KeyH: "throw"
     };
     const P2_MAP = {
       ArrowUp: "up",
@@ -784,7 +891,8 @@
       Digit3: "special", Numpad3: "special", Comma: "special",
       Digit4: "ult", Numpad4: "ult", Period: "ult",
       Digit0: "boost", Numpad0: "boost", Slash: "boost",
-      Digit5: "tech", Numpad5: "tech", ShiftRight: "tech"
+      Digit5: "tech", Numpad5: "tech", ShiftRight: "tech",
+      Digit6: "throw", Numpad6: "throw"
     };
 
     function handleKeyDown(code) {
@@ -793,7 +901,15 @@
         if (P1_MAP[code]) pushBuffer(0, P1_MAP[code]);
         if (config.mode === "pvp" && P2_MAP[code]) pushBuffer(1, P2_MAP[code]);
 
-        // Double-tap forward triggers Forward Booster!
+        // Simultaneous J+K triggers Throw!
+        if ((code === "KeyJ" && keys.KeyK) || (code === "KeyK" && keys.KeyJ)) pushBuffer(0, "throw");
+        if (config.mode === "pvp") {
+          const p2L = keys.Digit1 || keys.Numpad1 || keys.KeyN;
+          const p2H = keys.Digit2 || keys.Numpad2 || keys.KeyM;
+          if ((P2_MAP[code] === "light" && p2H) || (P2_MAP[code] === "heavy" && p2L)) pushBuffer(1, "throw");
+        }
+
+        // Double-tap forward triggers Forward Booster
         const f0 = state.fighters[0];
         if (f0) {
           if (code === "KeyD") { if (now - lastTap.p1R < 230 && f0.facing === 1) pushBuffer(0, "boost"); lastTap.p1R = now; }
@@ -814,16 +930,89 @@
       handleKeyDown(e.code);
     });
     window.addEventListener("keyup", e => handleKeyUp(e.code));
-    window.addEventListener("blur", () => { Object.keys(keys).forEach(k => keys[k] = false); });
+    window.addEventListener("blur", () => { Object.keys(keys).forEach(k => keys[k] = false); resetJoystick(); });
 
-    // Dedicated Touch Control Deck BELOW canvas
+    // === 8-WAY TOUCH VIRTUAL JOYSTICK (BELOW CANVAS) ===
     const touchEl = document.getElementById("touch-controls");
+    const joyZone = document.getElementById("touch-joystick");
+    const joyKnob = document.getElementById("joy-knob");
+    const joyReadout = document.getElementById("joy-readout");
+
     if ("ontouchstart" in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
       touchEl.classList.remove("hidden");
     }
     document.getElementById("btn-touch-toggle").addEventListener("click", () => {
       touchEl.classList.toggle("hidden");
     });
+
+    function resetJoystick() {
+      joy.active = false;
+      joy.left = joy.right = joy.up = joy.down = false;
+      joy.prevUp = false;
+      joy.prevFwd = false;
+      joy.pointerId = null;
+      joyKnob.style.transform = "translate(0px, 0px)";
+      joyReadout.textContent = "拖動搖桿・拉後自動擋";
+    }
+
+    function updateJoystickFromClient(clientX, clientY) {
+      const rect = joyZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = rect.width * 0.34;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+      joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+
+      const dead = 12;
+      joy.left = dx < -dead;
+      joy.right = dx > dead;
+      joy.up = dy < -18;
+      joy.down = dy > 16;
+
+      // Edge-trigger Jump buffer when pushing Up on joystick!
+      if (joy.up && !joy.prevUp) pushBuffer(0, "up");
+      joy.prevUp = joy.up;
+
+      // Double-flick forward on joystick triggers Booster!
+      const f0 = state.fighters[0];
+      if (f0) {
+        const fwd = (f0.facing === 1 && joy.right) || (f0.facing === -1 && joy.left);
+        if (fwd && !joy.prevFwd) {
+          const now = performance.now();
+          if (now - joy.lastFwdFlick < 260) pushBuffer(0, "boost");
+          joy.lastFwdFlick = now;
+        }
+        joy.prevFwd = fwd;
+      }
+
+      // Live directional label feedback
+      const parts = [];
+      if (joy.up) parts.push("跳");
+      else if (joy.down) parts.push("蹲");
+      if (joy.left) parts.push("左");
+      else if (joy.right) parts.push("右");
+      joyReadout.textContent = parts.length ? `方向：${parts.join(" + ")}` : "中立";
+    }
+
+    joyZone.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      joy.active = true;
+      joy.pointerId = e.pointerId;
+      try { joyZone.setPointerCapture(e.pointerId); } catch (_) {}
+      updateJoystickFromClient(e.clientX, e.clientY);
+    });
+    joyZone.addEventListener("pointermove", e => {
+      if (!joy.active || e.pointerId !== joy.pointerId) return;
+      e.preventDefault();
+      updateJoystickFromClient(e.clientX, e.clientY);
+    });
+    joyZone.addEventListener("pointerup", e => { if (e.pointerId === joy.pointerId) resetJoystick(); });
+    joyZone.addEventListener("pointercancel", e => { if (e.pointerId === joy.pointerId) resetJoystick(); });
+
+    // Action Buttons in Below-Canvas Control Deck
     touchEl.querySelectorAll("[data-key]").forEach(btn => {
       const code = btn.dataset.key;
       const down = e => { e.preventDefault(); btn.classList.add("active"); handleKeyDown(code); };
@@ -869,23 +1058,17 @@
       state.popups.push({ x, y, vy: -74, text, color, scale, life: 0.82, maxLife: 0.82 });
     }
 
-    // Pocket Fighter Power Gem Drop!
     function spawnPowerGems(x, y, count, launchDir) {
       if (state.gems.length >= 12) return;
       for (let i = 0; i < count; i++) {
-        const kind = Math.random() < 0.54 ? "beam" : "ult"; // blue = Beam Lv, gold = Ult Lv
+        const kind = Math.random() < 0.54 ? "beam" : "ult";
         const big = count >= 2 && i === 0 && Math.random() < 0.45;
         state.gems.push({
-          kind,
-          value: big ? 2 : 1,
-          r: big ? 13 : 9.5,
-          x: x + (Math.random() - 0.5) * 26,
-          y: y - 16,
+          kind, value: big ? 2 : 1, r: big ? 13 : 9.5,
+          x: x + (Math.random() - 0.5) * 26, y: y - 16,
           vx: launchDir * (90 + Math.random() * 170) + (Math.random() - 0.5) * 160,
           vy: -310 - Math.random() * 190,
-          life: 8.5,
-          spin: Math.random() * Math.PI * 2,
-          bounces: 0
+          life: 8.5, spin: Math.random() * Math.PI * 2, bounces: 0
         });
       }
     }
@@ -901,39 +1084,30 @@
 
         if (g.y >= GROUND_Y - g.r) {
           g.y = GROUND_Y - g.r;
-          if (Math.abs(g.vy) > 130 && g.bounces < 2) {
-            g.vy = -g.vy * 0.46;
-            g.vx *= 0.65;
-            g.bounces++;
-          } else {
-            g.vy = 0;
-            g.vx *= 0.75;
-          }
+          if (Math.abs(g.vy) > 130 && g.bounces < 2) { g.vy = -g.vy * 0.46; g.vx *= 0.65; g.bounces++; }
+          else { g.vy = 0; g.vx *= 0.75; }
         }
         if (g.x < STAGE_MIN_X + 16) { g.x = STAGE_MIN_X + 16; g.vx = Math.abs(g.vx) * 0.6; }
         if (g.x > STAGE_MAX_X - 16) { g.x = STAGE_MAX_X - 16; g.vx = -Math.abs(g.vx) * 0.6; }
 
-        // Check pickup by either fighter (even stealing opponent's gems!)
         let picked = false;
         for (const f of state.fighters) {
-          if (f.state === "ko" || f.state === "tumble" || f.state === "knockdown") continue;
+          if (["ko", "tumble", "knockdown"].includes(f.state)) continue;
           if (Math.abs(f.x - g.x) < 52 && Math.abs((f.y - 46) - g.y) < 62) {
             const oldLv = getGemLevel(g.kind === "beam" ? f.beamExp : f.ultExp);
             if (g.kind === "beam") f.beamExp = Math.min(GEM_THRESHOLDS[2], f.beamExp + g.value);
             else f.ultExp = Math.min(GEM_THRESHOLDS[2], f.ultExp + g.value);
             const newLv = getGemLevel(g.kind === "beam" ? f.beamExp : f.ultExp);
             const leveledUp = newLv > oldLv;
-
             f.meter = Math.min(100, f.meter + (g.value * 4));
             SFX.gemPickup(leveledUp);
             const col = g.kind === "beam" ? "#38bdf8" : "#facc15";
             spawnSparks(g.x, g.y, col, leveledUp ? 20 : 10, leveledUp ? 300 : 180, leveledUp ? 4.5 : 3);
             if (leveledUp) {
               spawnRing(f.x, f.y - 72, col, 110);
-              const label = g.kind === "beam" ? `氣波 LV.${newLv}${newLv === 3 ? " MAX!" : "!"}` : `奧義 LV.${newLv}${newLv === 3 ? " MAX!" : "!"}`;
-              spawnPopup(f.x, f.y - 130, label, col, 1.18);
+              spawnPopup(f.x, f.y - 130, g.kind === "beam" ? `必殺 LV.${newLv}${newLv === 3 ? " MAX!" : "!"}` : `奧義 LV.${newLv}${newLv === 3 ? " MAX!" : "!"}`, col, 1.18);
             } else {
-              spawnPopup(g.x, g.y - 18, g.kind === "beam" ? `+氣波核心` : `+奧義核心`, col, 0.82);
+              spawnPopup(g.x, g.y - 18, g.kind === "beam" ? "+必殺核心" : "+奧義核心", col, 0.82);
             }
             state.gems.splice(i, 1);
             picked = true;
@@ -950,18 +1124,12 @@
       if (!f || state.phase !== "fight" || ["ko", "hit", "tumble", "knockdown", "blockstun"].includes(f.state)) return false;
       const cost = 24;
       if (f.boost < cost) return false;
-
-      // Boost Cancel ONLY on confirmed hit (max 1 per combo, prevents infinite!)
       let isCancel = false;
       if (f.state === "attack") {
-        if (!f.moveData || !f.moveData.boostCancel || f.moveContact !== "hit" || f.boostCancelsUsed >= 1) {
-          return false;
-        }
+        if (!f.moveData || !f.moveData.boostCancel || f.moveContact !== "hit" || f.boostCancelsUsed >= 1) return false;
         isCancel = true;
         f.boostCancelsUsed++;
-      } else if (f.boosting && f.boostTimer > 0.10) {
-        return false;
-      }
+      } else if (f.boosting && f.boostTimer > 0.10) return false;
 
       f.boost = Math.max(0, f.boost - cost);
       f.boostRegenWait = 0.58;
@@ -990,7 +1158,6 @@
       f.stateT = 0.24;
       f.invuln = 0.36;
       f.techWindowT = 0;
-      // Directional tech roll (backflip default, or forward/back according to direction!)
       const dir = moveDir !== 0 ? moveDir : -f.facing;
       f.vx = dir * 390;
       f.vy = -340;
@@ -999,6 +1166,14 @@
       spawnSparks(f.x, f.y - 55, "#e879f9", 16, 260, 4);
       spawnPopup(f.x, f.y - 115, "受身成功! TECH", "#e879f9", 1.08);
       return true;
+    }
+
+    function pickDirectionalSpecial(onGround, holdingForward, holdingBack, holdingDown) {
+      if (!onGround) return "specAir";
+      if (holdingDown) return "specDown";
+      if (holdingForward) return "specFwd";
+      if (holdingBack) return "specBack";
+      return "specNeutral";
     }
 
     function startAttack(f, moveKey, cancelBadge = null) {
@@ -1019,45 +1194,71 @@
       f.animT = 0;
       f.stateT = 0;
       f.projFired = false;
+      f.specialStepDone = 0;
       f.vx = f.facing * mv.lunge;
-      if (mv.hop && f.y >= GROUND_Y - 1) {
+
+      if (mv.hop && (f.y >= GROUND_Y - 1 || mv.specialKind === "dpSlash" || mv.specialKind === "wingRetreat")) {
         f.vy = mv.hop;
-        f.y -= 2;
+        if (f.y >= GROUND_Y - 1) f.y -= 2;
       }
 
-      if (mv.isUlt) {
+      const specLv = getGemLevel(f.beamExp);
+
+      // Special startup properties!
+      if (mv.specialKind === "dpSlash") {
+        f.invuln = 0.16; // Classic invincible anti-air DP startup!
+        SFX.dp();
+        spawnRing(f.x, f.y - 60, "#38bdf8", 85);
+      } else if (mv.specialKind === "phaseStep") {
+        f.projInvuln = 0.34; // Passes straight through fireballs!
+        SFX.phaseStep();
+        spawnRing(f.x, f.y - 65, "#a855f7", 75);
+        spawnPopup(f.x, f.y - 115, "殘影穿波!", "#c084fc", 0.92);
+      } else if (mv.specialKind === "diveSlash") {
+        f.vy = 620; // Fast dive downward!
+        SFX.swing();
+      } else if (mv.specialKind === "airShot") {
+        f.vy = -120; // Brief aerial hover!
+        SFX.beam(specLv);
+      } else if (mv.specialKind === "flamePillar") {
+        SFX.pillarWarn();
+      } else if (mv.specialKind === "wingRetreat") {
+        SFX.dp();
+      } else if (mv.isThrow) {
+        SFX.swing();
+      } else if (mv.isUlt) {
         const ultLv = getGemLevel(f.ultExp);
-        f.invuln = 0.44;
-        f.ultHitsLeft = ultLv + 1; // Lv.1=2 hits, Lv.2=3 hits, Lv.3=4 hits!
+        f.invuln = 0.46;
+        f.ultHitsLeft = ultLv + 1;
         f.ultNextHitT = mv.startupF * F;
         state.hitStop = 0.36;
-        state.shake = 10 + ultLv * 3;
+        state.shake = 11 + ultLv * 3;
         state.cutIn = {
-          side: f.side,
-          charId: f.charId,
+          side: f.side, charId: f.charId,
           label: `${mv.label} LV.${ultLv}`,
           accent: ultLv === 3 ? "#facc15" : f.def.accent,
-          timer: 0.72,
-          maxTimer: 0.72
+          timer: 0.72, maxTimer: 0.72
         };
-        SFX.ult(ultLv);
+        if (mv.ultKind === "dragonCannon") SFX.laserCanon(ultLv);
+        else SFX.ult(ultLv);
         spawnRing(f.x, f.y - 75, ultLv === 3 ? "#facc15" : f.def.accent, 150 + ultLv * 35);
-      } else if (mv.proj) {
-        SFX.beam(getGemLevel(f.beamExp));
+      } else if (mv.proj || mv.specialKind === "rapidVolley") {
+        SFX.beam(specLv);
       } else {
         SFX.swing();
       }
+
       if (cancelBadge) spawnPopup(f.x, f.y - 122, cancelBadge, "#facc15", 0.95);
       return true;
     }
 
-    function getMoveTotalDur(mv) {
-      return (mv.startupF + mv.activeF + mv.recoveryF) * F;
-    }
+    function getMoveTotalDur(mv) { return (mv.startupF + mv.activeF + mv.recoveryF) * F; }
 
     function readHumanInput(side) {
       const held = side === 0 ? {
-        left: !!keys.KeyA, right: !!keys.KeyD, down: !!keys.KeyS,
+        left: !!(keys.KeyA || joy.left),
+        right: !!(keys.KeyD || joy.right),
+        down: !!(keys.KeyS || joy.down),
         boostHold: !!(keys.ShiftLeft || keys.KeyI)
       } : {
         left: !!keys.ArrowLeft, right: !!keys.ArrowRight, down: !!keys.ArrowDown,
@@ -1071,13 +1272,15 @@
         special: hasBuffered(side, "special"),
         ult: hasBuffered(side, "ult"),
         boost: hasBuffered(side, "boost"),
-        tech: hasBuffered(side, "tech")
+        tech: hasBuffered(side, "tech"),
+        throwBtn: hasBuffered(side, "throw")
       };
     }
 
     function isUnderThreat(f, opp) {
       const dist = Math.abs(opp.x - f.x);
       if (opp.state === "attack" && opp.movePhase !== "recovery" && dist < 245) return true;
+      if (state.hazards.some(h => h.owner !== f.side && h.kind === "cannon")) return true;
       return state.projectiles.some(p => {
         if (p.owner === f.side) return false;
         const toward = (p.vx > 0 && p.x < f.x + 30) || (p.vx < 0 && p.x > f.x - 30);
@@ -1085,28 +1288,41 @@
       });
     }
 
+    // === ARCHETYPE-AWARE AI (Barbatos Rushdown vs Kongming Zoner!) ===
     function readAIInput(f, opp, dt) {
-      const inp = { left: false, right: false, up: false, down: false, boost: false, boostHold: false, light: false, heavy: false, special: false, ult: false, tech: false };
-      if (config.mode === "train") {
-        // Training dummy auto-techs occasionally? No, keep dummy still so player can test combos & gems easily!
-        return inp;
-      }
+      const inp = { left: false, right: false, up: false, down: false, boost: false, boostHold: false, light: false, heavy: false, special: false, ult: false, tech: false, throwBtn: false };
+      if (config.mode === "train") return inp;
 
       const dx = opp.x - f.x;
       const dist = Math.abs(dx);
       const towards = dx >= 0 ? "right" : "left";
       const away = dx >= 0 ? "left" : "right";
+      const isZoner = f.def.role === "zoner";
 
       const dp = {
-        easy:   { react: 0.68, guardChance: 0.44, mixupRead: 0.35, aggro: 0.40, techChance: 0.20, gemSeek: 0.30 },
-        normal: { react: 0.44, guardChance: 0.68, mixupRead: 0.62, aggro: 0.60, techChance: 0.55, gemSeek: 0.65 },
-        hard:   { react: 0.25, guardChance: 0.85, mixupRead: 0.84, aggro: 0.80, techChance: 0.85, gemSeek: 0.90 }
+        easy:   { react: 0.68, guardChance: 0.45, mixupRead: 0.35, aggro: 0.42, techChance: 0.22, gemSeek: 0.30 },
+        normal: { react: 0.44, guardChance: 0.68, mixupRead: 0.62, aggro: 0.62, techChance: 0.55, gemSeek: 0.65 },
+        hard:   { react: 0.25, guardChance: 0.85, mixupRead: 0.84, aggro: 0.82, techChance: 0.85, gemSeek: 0.90 }
       }[config.diff];
 
-      // Tech recovery (受身) when launched!
+      // Tech recovery
       if (f.state === "tumble" && f.techWindowT > 0 && f.vy > 40 && Math.random() < dp.techChance * dt * 12) {
-        inp.tech = true;
-        inp[away] = true;
+        inp.tech = true; inp[away] = true; return inp;
+      }
+
+      // Dodge ground flame pillar traps!
+      const pillarDanger = state.hazards.find(h => h.kind === "pillar" && h.owner !== f.side && Math.abs(h.x - f.x) < h.r + 30);
+      if (pillarDanger) {
+        inp[pillarDanger.x >= f.x ? "left" : "right"] = true;
+        if (Math.random() < 0.08) inp.boost = true;
+        return inp;
+      }
+
+      // Barbatos Anti-Projectile reactions (Phase Step or Shatter Palm!)
+      const nearProj = state.projectiles.find(p => p.owner !== f.side && Math.abs(p.x - f.x) < 165);
+      if (!isZoner && nearProj && f.meter >= 15 && Math.random() < dp.guardChance * 0.5) {
+        if (Math.random() < 0.55) { inp[away] = true; inp.special = true; } // 後+L Phase Step through fireball!
+        else { inp.special = true; } // 中立 L Shatter Palm!
         return inp;
       }
 
@@ -1121,28 +1337,32 @@
         return inp;
       }
 
-      // Pocket Fighter AI: chase nearby dropped Power Gems!
+      // Chase nearby Power Gems
       if (state.gems.length > 0 && dist > 165 && Math.random() < dp.gemSeek) {
         const nearest = state.gems.reduce((best, g) => Math.abs(g.x - f.x) < Math.abs(best.x - f.x) ? g : best, state.gems[0]);
-        if (Math.abs(nearest.x - f.x) < 250) {
-          inp[nearest.x >= f.x ? "right" : "left"] = true;
-          return inp;
-        }
+        if (Math.abs(nearest.x - f.x) < 245) { inp[nearest.x >= f.x ? "right" : "left"] = true; return inp; }
       }
 
+      // Archetype spacing goals
       f.aiGoalT -= dt;
       if (f.aiGoalT <= 0) {
         const r = Math.random();
-        if (dist > 260) f.aiGoal = r < 0.72 ? "approach" : "zone";
-        else if (dist > 148) f.aiGoal = r < dp.aggro ? "approach" : "space";
-        else f.aiGoal = r < 0.52 ? "brawl" : "retreat";
-        f.aiGoalT = 0.36 + Math.random() * 0.48;
+        if (isZoner) {
+          if (dist < 220) f.aiGoal = r < 0.72 ? "retreat" : "brawl";
+          else if (dist > 460) f.aiGoal = "approach";
+          else f.aiGoal = "zone";
+        } else {
+          if (dist > 220) f.aiGoal = "approach";
+          else if (dist > 135) f.aiGoal = r < dp.aggro ? "approach" : "space";
+          else f.aiGoal = r < 0.65 ? "brawl" : "retreat";
+        }
+        f.aiGoalT = 0.36 + Math.random() * 0.44;
       }
 
       if (f.aiGoal === "approach") {
         inp[towards] = true;
-        if (dist > 250 && f.boost >= 45 && Math.random() < 0.025) inp.boost = true;
-      } else if (f.aiGoal === "retreat" || (f.aiGoal === "space" && dist < 185)) {
+        if (!isZoner && dist > 250 && f.boost >= 45 && Math.random() < 0.03) inp.boost = true;
+      } else if (f.aiGoal === "retreat" || (f.aiGoal === "space" && dist < 180)) {
         inp[away] = true;
       }
 
@@ -1155,29 +1375,63 @@
           else if (f.moveData.routes.heavy && r < 0.26) { inp.heavy = true; f.aiCooldown = 0.24; }
           else if (f.moveData.routes.lowHeavy && r < 0.48) { inp.down = true; inp.heavy = true; f.aiCooldown = 0.24; }
           else if (f.moveData.routes.light && r < dp.aggro) { inp.light = true; f.aiCooldown = 0.20; }
-          else if (f.meter >= 25 && r < 0.70) { inp.special = true; f.aiCooldown = 0.50; }
+          else if (f.meter >= 15 && r < 0.70) { inp.special = true; f.aiCooldown = 0.52; }
           return inp;
         }
-        // Punish opponent heavy/whiff recovery!
-        const oppWhiffing = opp.state === "attack" && opp.movePhase === "recovery" && opp.moveContact !== "hit" && dist < 160;
-        if (oppWhiffing) {
-          inp.light = true;
-          f.aiCooldown = 0.22;
-          return inp;
-        }
-        if (f.meter >= 100 && dist < 210 && Math.random() < 0.45) {
-          inp.ult = true;
+
+        // Barbatos Anti-Air DP when opponent jumps in!
+        if (!isZoner && opp.y < GROUND_Y - 75 && dist < 155 && f.meter >= 18 && Math.random() < dp.aggro * 0.65) {
+          inp.down = true; inp.special = true;
           f.aiCooldown = dp.react + 0.45;
-        } else if (dist < 142) {
+          return inp;
+        }
+
+        // Punish opponent recovery!
+        const oppWhiffing = opp.state === "attack" && opp.movePhase === "recovery" && opp.moveContact !== "hit";
+        if (oppWhiffing && dist < 165) {
+          inp.light = true; f.aiCooldown = 0.22; return inp;
+        }
+        if (!isZoner && oppWhiffing && dist >= 165 && dist < 330 && f.meter >= 15) {
+          inp[towards] = true; inp.special = true; f.aiCooldown = 0.45; return inp; // Iai Dash Punish!
+        }
+
+        // Ult usage
+        if (f.meter >= 100 && ((isZoner && dist > 180) || (!isZoner && dist < 215)) && Math.random() < 0.46) {
+          inp.ult = true; f.aiCooldown = dp.react + 0.5; return inp;
+        }
+
+        // ZONER (Kongming) Gameplan
+        if (isZoner) {
+          if (dist < 135) {
+            const r = Math.random();
+            if (f.meter >= 18 && r < 0.42) { inp[away] = true; inp.special = true; f.aiCooldown = dp.react + 0.45; } // Wing Retreat!
+            else if (r < 0.62 && (opp.state === "guard" || opp.state === "guard_crouch")) { inp.throwBtn = true; f.aiCooldown = dp.react + 0.35; }
+            else { inp.light = true; f.aiCooldown = dp.react + 0.25; }
+          } else if (f.meter >= 18) {
+            const r = Math.random();
+            if (r < 0.34) { inp.special = true; f.aiCooldown = dp.react + 0.65; }                         // Crescent Wave
+            else if (r < 0.62) { inp[towards] = true; inp.special = true; f.aiCooldown = dp.react + 0.72; } // Rapid Volley
+            else if (r < 0.85) { inp.down = true; inp.special = true; f.aiCooldown = dp.react + 0.80; }     // Flame Pillar!
+            else { inp.up = true; f.aiCooldown = dp.react + 0.35; }
+          } else {
+            f.aiCooldown = dp.react;
+          }
+          return inp;
+        }
+
+        // MELEE RUSHDOWN (Barbatos) Gameplan
+        if (dist < 138) {
           const r = Math.random();
-          if (r < 0.42) { inp.light = true; f.aiCooldown = dp.react + 0.22; }
+          if ((opp.state === "guard" || opp.state === "guard_crouch" || opp.state === "blockstun") && dist < 100 && r < 0.34) {
+            inp.throwBtn = true; f.aiCooldown = dp.react + 0.35;
+          } else if (r < 0.42) { inp.light = true; f.aiCooldown = dp.react + 0.22; }
           else if (r < 0.64) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.24; }
-          else if (r < 0.80) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
+          else if (r < 0.82) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
           else { inp.heavy = true; f.aiCooldown = dp.react + 0.34; }
-        } else if (dist >= 200 && dist < 440 && f.meter >= 25 && Math.random() < 0.42) {
-          inp.special = true;
-          f.aiCooldown = dp.react + 0.70;
-        } else if (dist < 220 && Math.random() < 0.12) {
+        } else if (dist >= 150 && dist < 340 && f.meter >= 15 && Math.random() < 0.45) {
+          inp[towards] = true; inp.special = true; // Iai Dash!
+          f.aiCooldown = dp.react + 0.55;
+        } else if (dist < 240 && Math.random() < 0.16) {
           inp.up = true; inp[towards] = true;
           f.aiCooldown = dp.react + 0.35;
         } else {
@@ -1190,9 +1444,13 @@
     function applyHit(attacker, defender, opts) {
       if (defender.state === "ko" || defender.invuln > 0 || defender.state === "knockdown") return null;
 
-      const { dmg, kb, hitstunF, blockstunF, heavy, isUlt, level, hitX, hitY, knockdown, launchVy, gemDrop = 1 } = opts;
+      const { dmg, kb, hitstunF, blockstunF, heavy, isUlt, isThrow, level, hitX, hitY, knockdown, launchVy, gemDrop = 1 } = opts;
 
-      // KOF Hold-Back Auto-Guard Evaluation
+      // Throws CANNOT be blocked by standing/crouching guard (only whiff on airborne/jumping opponents!)
+      if (isThrow) {
+        if (defender.y < GROUND_Y - 12) return null;
+      }
+
       const onGround = defender.y >= GROUND_Y - 2;
       const canGuardState = ["idle", "run", "crouch", "guard", "guard_crouch", "blockstun"].includes(defender.state);
       const tryingGuard = onGround && canGuardState && defender.holdingBack;
@@ -1201,7 +1459,7 @@
 
       let blocked = false;
       let guardBrokenBy = null;
-      if (tryingGuard && !isUlt) {
+      if (tryingGuard && !isUlt && !isThrow) {
         if (level === "high") {
           if (isStandGuard) blocked = true;
           else guardBrokenBy = "上段破蹲防!";
@@ -1212,6 +1470,7 @@
           blocked = true;
         }
       }
+      if (tryingGuard && isThrow) guardBrokenBy = "破防摔投!";
 
       const now = performance.now();
       const perfectGuard = blocked && (now - defender.backStartTime < 230);
@@ -1220,15 +1479,13 @@
         const chip = perfectGuard ? 0 : Math.max(2, Math.round(dmg * 0.12));
         defender.hp = Math.max(1, defender.hp - chip);
         defender.state = "blockstun";
-        // Just Guard recovers MUCH faster & staggers attacker (+12F extra recovery!) for a real reversal turn!
         defender.stateT = (perfectGuard ? Math.max(4, blockstunF - 7) : blockstunF) * F;
         defender.anim = "guard";
         defender.guardFlashT = Math.max(0.24, defender.stateT);
-        // Stronger block pushback breaks point-blank mash loops & resets neutral spacing!
         defender.vx = attacker.facing * Math.max(200, kb * (perfectGuard ? 0.35 : 0.88));
         if (attacker.state === "attack") {
-          attacker.vx = -attacker.facing * (perfectGuard ? 185 : 95);
-          if (perfectGuard) attacker.extraRecoveryT += 12 * F;
+          attacker.vx = -attacker.facing * (perfectGuard ? 190 : 95);
+          if (perfectGuard) attacker.extraRecoveryT += 14 * F;
         }
         defender.meter = Math.min(100, defender.meter + (perfectGuard ? 18 : 6));
         if (perfectGuard) defender.boost = Math.min(100, defender.boost + 28);
@@ -1243,18 +1500,15 @@
         return "block";
       }
 
-      // Check COUNTER (hit during opponent startup!) or PUNISH (hit during opponent whiff/unsafe recovery!)
-      const isCounter = defender.state === "attack" && defender.movePhase === "startup";
-      const isPunish = defender.state === "attack" && defender.movePhase === "recovery";
+      const isCounter = !isThrow && defender.state === "attack" && defender.movePhase === "startup";
+      const isPunish = !isThrow && defender.state === "attack" && defender.movePhase === "recovery";
 
-      // Reset attacker's combo if defender wasn't already stunned
       const continuingCombo = ["hit", "tumble"].includes(defender.state);
       if (!continuingCombo) {
         attacker.comboCount = 0;
         attacker.boostCancelsUsed = 0;
       }
 
-      // Combo Damage Scaling (Pocket Fighter / Capcom feel!)
       const scaleIdx = Math.min(COMBO_SCALING.length - 1, attacker.comboCount);
       const scaleMult = isUlt ? Math.max(0.60, COMBO_SCALING[scaleIdx]) : COMBO_SCALING[scaleIdx];
       const bonusMult = (isCounter || isPunish) ? 1.18 : 1.0;
@@ -1282,7 +1536,6 @@
       if (!isUlt) attacker.meter = Math.min(100, attacker.meter + (heavy ? 9 : 6));
       defender.meter = Math.min(100, defender.meter + (heavy ? 9 : 5));
 
-      // Launch into techable tumble (受身!) vs grounded hitstun!
       const alreadyAir = defender.y < GROUND_Y - 6;
       if (knockdown || alreadyAir) {
         defender.state = "tumble";
@@ -1301,34 +1554,30 @@
         defender.vx = attacker.facing * kb;
       }
 
-      // Drop Pocket Fighter Power Gems!
       const totalGems = gemDrop + (isCounter || isPunish || guardBrokenBy ? 1 : 0);
-      if (totalGems > 0) {
-        spawnPowerGems(hitX, hitY, Math.min(3, totalGems), attacker.facing);
-      }
+      if (totalGems > 0) spawnPowerGems(hitX, hitY, Math.min(3, totalGems), attacker.facing);
 
-      // Meatier, deliberate hitstop for clear arcade readability!
-      state.hitStop = isUlt ? 0.16 : ((isCounter || isPunish || guardBrokenBy) ? 0.145 : (heavy ? 0.11 : 0.072));
-      state.shake = isUlt ? 16 : (heavy || isCounter || isPunish ? 9.5 : 4.5);
+      state.hitStop = isUlt ? 0.16 : ((isCounter || isPunish || guardBrokenBy || isThrow) ? 0.145 : (heavy ? 0.11 : 0.072));
+      state.shake = isUlt ? 16 : (heavy || isCounter || isPunish || isThrow ? 9.5 : 4.5);
 
-      if (guardBrokenBy) SFX.guardBreak();
+      if (isThrow) SFX.grab();
+      else if (guardBrokenBy) SFX.guardBreak();
       else if (isCounter) SFX.counter();
       else if (heavy || isUlt) SFX.hitHeavy();
       else SFX.hitLight();
 
-      const levelColor = level === "high" ? "#f43f5e" : (level === "low" ? "#10b981" : attacker.def.accent);
+      const levelColor = isThrow ? "#fb923c" : (level === "high" ? "#f43f5e" : (level === "low" ? "#10b981" : attacker.def.accent));
       spawnSparks(hitX, hitY, levelColor, isUlt ? 32 : (heavy ? 20 : 12), isUlt ? 500 : 330, isUlt ? 5.5 : 4);
       spawnSparks(hitX, hitY, "#ffffff", isUlt ? 14 : 7, 260, 3);
-      if (heavy || isUlt || isCounter || guardBrokenBy) spawnRing(hitX, hitY, isCounter ? "#facc15" : levelColor, isUlt ? 145 : 86);
+      if (heavy || isUlt || isCounter || guardBrokenBy || isThrow) spawnRing(hitX, hitY, isCounter ? "#facc15" : levelColor, isUlt ? 145 : 88);
 
-      const levelTag = level === "high" ? "上" : (level === "low" ? "下" : "中");
+      const levelTag = isThrow ? "投" : (level === "high" ? "上" : (level === "low" ? "下" : "中"));
       spawnPopup(hitX + (Math.random() - 0.5) * 16, hitY - 24, `${levelTag} -${finalDmg}`, isUlt ? "#facc15" : (guardBrokenBy ? "#fb7185" : (heavy ? "#fb923c" : "#f8fafc")), isUlt ? 1.32 : (heavy ? 1.08 : 0.92));
 
-      if (guardBrokenBy) spawnPopup(defender.x, defender.y - 126, guardBrokenBy, "#f43f5e", 1.06);
+      if (guardBrokenBy) spawnPopup(defender.x, defender.y - 126, guardBrokenBy, "#f43f5e", 1.08);
       else if (isCounter) spawnPopup(defender.x, defender.y - 126, "COUNTER!", "#facc15", 1.12);
       else if (isPunish) spawnPopup(defender.x, defender.y - 126, "PUNISH!", "#fb923c", 1.08);
 
-      // Check K.O.
       if (defender.hp <= 0) {
         if (config.mode === "train") {
           defender.hp = defender.def.maxHp;
@@ -1365,6 +1614,7 @@
       }
 
       if (f.invuln > 0) f.invuln = Math.max(0, f.invuln - dt);
+      if (f.projInvuln > 0) f.projInvuln = Math.max(0, f.projInvuln - dt);
       if (f.guardFlashT > 0) f.guardFlashT = Math.max(0, f.guardFlashT - dt);
       if (f.comboTimer > 0) {
         f.comboTimer -= dt;
@@ -1375,7 +1625,7 @@
       const isHuman = f.side === 0 || config.mode === "pvp";
       const inp = canControl
         ? (isHuman ? readHumanInput(f.side) : readAIInput(f, opp, dt))
-        : { left: false, right: false, up: false, down: false, boost: false, boostHold: false, light: false, heavy: false, special: false, ult: false, tech: false };
+        : { left: false, right: false, up: false, down: false, boost: false, boostHold: false, light: false, heavy: false, special: false, ult: false, tech: false, throwBtn: false };
 
       if (["idle", "run", "crouch", "guard", "guard_crouch"].includes(f.state)) {
         f.facing = opp.x >= f.x ? 1 : -1;
@@ -1388,16 +1638,12 @@
       f.holdingBack = nowHoldingBack;
       f.holdingCrouch = inp.down;
       const onGround = f.y >= GROUND_Y - 1;
-
-      // Helper to consume human buffered key cleanly
       const use = action => { if (isHuman) consumeBuffer(f.side, action); };
 
-      // === STATE MACHINE ===
       if (f.state === "ko") {
         f.anim = "hit";
         f.vx *= Math.pow(0.08, dt);
       } else if (f.state === "tumble") {
-        // Airborne launch tumble — player can press 受身鍵 (Tech) to Ukemi!
         f.techWindowT = Math.max(0, f.techWindowT - dt);
         if ((inp.tech || inp.up) && f.vy > -120 && triggerTechRecovery(f, moveDir)) {
           use("tech"); use("up");
@@ -1406,41 +1652,26 @@
         f.stateT -= dt;
         f.vx *= Math.pow(0.01, dt);
         if (f.stateT <= 0) {
-          f.state = "idle";
-          f.anim = "idle";
-          f.invuln = 0.36; // Wakeup invulnerability prevents infinite traps!
+          f.state = "idle"; f.anim = "idle"; f.invuln = 0.36;
           spawnRing(f.x, f.y - 50, "#94a3b8", 60);
         }
       } else if (f.state === "tech") {
         f.stateT -= dt;
-        if (f.stateT <= 0 && onGround) {
-          f.state = "idle";
-          f.anim = "idle";
-        }
+        if (f.stateT <= 0 && onGround) { f.state = "idle"; f.anim = "idle"; }
       } else if (f.state === "blockstun") {
         f.stateT -= dt;
         f.vx *= Math.pow(0.04, dt);
-        if (f.stateT <= 0) {
-          f.state = inp.down ? "crouch" : "idle";
-          f.anim = inp.down ? "guard" : "idle";
-        }
+        if (f.stateT <= 0) { f.state = inp.down ? "crouch" : "idle"; f.anim = inp.down ? "guard" : "idle"; }
       } else if (f.state === "hit") {
         f.stateT -= dt;
         f.vx *= Math.pow(0.04, dt);
-        if (f.stateT <= 0 && onGround) {
-          f.state = "idle";
-          f.anim = "idle";
-        }
+        if (f.stateT <= 0 && onGround) { f.state = "idle"; f.anim = "idle"; }
       } else if (f.state === "boost") {
         f.boostTimer -= dt;
         f.vx = f.facing * f.def.boostSpeed;
         spawnBoostFlame(f);
         if (Math.random() < 0.8) {
-          state.afterimages.push({
-            charId: f.charId, anim: f.anim, animT: f.animT,
-            x: f.x, y: f.y, facing: f.facing, color: "#34d399",
-            life: 0.18, maxLife: 0.18
-          });
+          state.afterimages.push({ charId: f.charId, anim: f.anim, animT: f.animT, x: f.x, y: f.y, facing: f.facing, color: "#34d399", life: 0.18, maxLife: 0.18 });
         }
         if (inp.boostHold && f.boost > 0 && f.boostTimer <= 0.05) {
           f.boost = Math.max(0, f.boost - 65 * dt);
@@ -1448,67 +1679,140 @@
           f.boostTimer = 0.06;
         }
         if (inp.ult && f.meter >= 100) { use("ult"); startAttack(f, "ult"); }
-        else if (inp.special && f.meter >= 25) { use("special"); startAttack(f, "special"); }
+        else if (inp.special) {
+          const spKey = pickDirectionalSpecial(onGround, holdingForward, nowHoldingBack, inp.down);
+          if (f.meter >= -(f.def.moves[spKey].meter || 0)) { use("special"); startAttack(f, spKey); }
+        } else if (inp.throwBtn && onGround) { use("throw"); use("light"); use("heavy"); startAttack(f, "throwMove"); }
         else if (inp.heavy) { use("heavy"); startAttack(f, !onGround ? "airAtk" : (inp.down ? "lowH" : (holdingForward ? "fcOH" : "midH"))); }
         else if (inp.light) { use("light"); startAttack(f, !onGround ? "airAtk" : (inp.down ? "lowL" : "fc1")); }
         else if (inp.up && onGround) {
-          use("up");
-          f.boosting = false;
-          f.vy = f.def.jumpVel * 1.07;
-          f.vx = f.facing * f.def.speed * 1.42;
-          f.y -= 2;
-          f.state = "jump";
-          f.anim = "jump";
-          SFX.jump();
+          use("up"); f.boosting = false; f.vy = f.def.jumpVel * 1.07; f.vx = f.facing * f.def.speed * 1.42; f.y -= 2; f.state = "jump"; f.anim = "jump"; SFX.jump();
         } else if (f.boostTimer <= 0 || nowHoldingBack) {
-          f.boosting = false;
-          f.state = onGround ? "idle" : "jump";
-          f.anim = f.state;
-          f.vx *= 0.45;
+          f.boosting = false; f.state = onGround ? "idle" : "jump"; f.anim = f.state; f.vx *= 0.45;
         }
       } else if (f.state === "attack") {
         f.stateT += dt;
-        f.vx *= Math.pow(0.025, dt);
         const mv = f.moveData;
+        const specLv = getGemLevel(f.beamExp);
         const startupT = mv.startupF * F;
         const activeEndT = (mv.startupF + mv.activeF) * F;
         const totalT = getMoveTotalDur(mv) + f.extraRecoveryT;
 
-        // Update authentic 3-phase frame state: startup -> active -> recovery!
+        // Horizontal drag (keep high velocity during Iai Dash, Phase Step, Dive Slash, Wing Retreat)
+        const lowDrag = ["iaiDash", "phaseStep", "diveSlash", "wingRetreat"].includes(mv.specialKind) && f.stateT < activeEndT;
+        f.vx *= Math.pow(lowDrag ? 0.35 : 0.025, dt);
+
         if (f.stateT < startupT) f.movePhase = "startup";
         else if (f.stateT < activeEndT) f.movePhase = "active";
         else f.movePhase = "recovery";
 
-        // Fire Projectile at Active start (scaled by Pocket Fighter Blue Gem Lv.1 / Lv.2 / Lv.3!)
-        if (mv.proj && !f.projFired && f.stateT >= startupT) {
-          f.projFired = true;
-          const lv = getGemLevel(f.beamExp);
-          state.projectiles.push({
-            owner: f.side,
-            x: f.x + f.facing * 72,
-            y: f.y - 68,
-            vx: f.facing * (mv.proj.speed + (lv - 1) * 70),
-            facing: f.facing,
-            dmg: Math.round(mv.proj.dmg * (1 + (lv - 1) * 0.28)),
-            hitsLeft: lv, // Lv.1=1 hit, Lv.2=2 hits, Lv.3=3 hits!
-            hitCool: 0,
-            lv,
-            color: mv.proj.color,
-            core: mv.proj.core,
-            r: mv.proj.r + (lv - 1) * 11,
-            style: mv.proj.style,
-            life: 1.55
-          });
+        // Afterimages for fast Barbatos specials
+        if (["iaiDash", "phaseStep", "dpSlash", "diveSlash"].includes(mv.specialKind) && f.movePhase !== "recovery" && Math.random() < 0.75) {
+          state.afterimages.push({ charId: f.charId, anim: f.anim, animT: f.animT, x: f.x, y: f.y, facing: f.facing, color: f.def.accent, life: 0.16, maxLife: 0.16 });
+        }
+
+        // === SPECIAL MOVE BEHAVIORS ON ACTIVE START ===
+        if (f.stateT >= startupT && !f.projFired) {
+          if (mv.specialKind === "shatterPalm") {
+            // Barbatos Neutral L: Shatter nearby enemy projectiles!
+            f.projFired = true;
+            const shatterR = 165 + (specLv - 1) * 35;
+            spawnRing(f.x + f.facing * 52, f.y - 68, "#38bdf8", shatterR * 0.75);
+            for (let pi = state.projectiles.length - 1; pi >= 0; pi--) {
+              const p = state.projectiles[pi];
+              if (p.owner !== f.side && Math.abs(p.x - (f.x + f.facing * 55)) < shatterR && Math.abs(p.y - (f.y - 68)) < 120) {
+                SFX.shatter();
+                spawnSparks(p.x, p.y, "#38bdf8", 18, 360, 4.5);
+                spawnPopup(p.x, p.y - 26, "彈幕震碎!", "#38bdf8", 1.05);
+                f.meter = Math.min(100, f.meter + 10);
+                state.projectiles.splice(pi, 1);
+              }
+            }
+          } else if (mv.specialKind === "dragonWave") {
+            f.projFired = true;
+            state.projectiles.push({
+              owner: f.side, x: f.x + f.facing * 74, y: f.y - 68,
+              vx: f.facing * (mv.proj.speed + (specLv - 1) * 65), vy: 0, facing: f.facing,
+              dmg: Math.round(mv.proj.dmg * (1 + (specLv - 1) * 0.25)),
+              hitsLeft: specLv, hitCool: 0, lv: specLv,
+              color: mv.proj.color, core: mv.proj.core, r: mv.proj.r + (specLv - 1) * 10, style: "flame", life: 1.65
+            });
+          } else if (mv.specialKind === "flamePillar") {
+            // Kongming Down+L: Ground Flame Pillar Trap under opponent!
+            f.projFired = true;
+            const targetX = Math.max(STAGE_MIN_X + 30, Math.min(STAGE_MAX_X - 30, opp.x + opp.vx * 0.16));
+            state.hazards.push({
+              kind: "pillar", owner: f.side, x: targetX, y: GROUND_Y,
+              r: 44 + (specLv - 1) * 14, h: 250 + (specLv - 1) * 35,
+              warnT: 0.44, activeT: 0.34, dmg: 76 + (specLv - 1) * 20, lv: specLv, hitDone: false
+            });
+          } else if (mv.specialKind === "wingRetreat") {
+            // Kongming Back+L: Fires covering flame bolt while backflipping!
+            f.projFired = true;
+            state.projectiles.push({
+              owner: f.side, x: f.x + f.facing * 52, y: f.y - 72,
+              vx: f.facing * 520, vy: 110, facing: f.facing,
+              dmg: 54 + (specLv - 1) * 14, hitsLeft: 1, hitCool: 0, lv: specLv,
+              color: "#f97316", core: "#fef08a", r: 22, style: "bolt", life: 1.1
+            });
+          } else if (mv.specialKind === "airShot") {
+            // Kongming Air+L: Diagonal 45° downward dragon fireball!
+            f.projFired = true;
+            state.projectiles.push({
+              owner: f.side, x: f.x + f.facing * 54, y: f.y - 54,
+              vx: f.facing * (450 + (specLv - 1) * 45), vy: 390, facing: f.facing,
+              dmg: 68 + (specLv - 1) * 18, hitsLeft: specLv >= 3 ? 2 : 1, hitCool: 0, lv: specLv,
+              color: "#f97316", core: "#fef08a", r: 25 + (specLv - 1) * 6, style: "flame", life: 1.2
+            });
+          } else if (mv.isUlt && mv.ultKind === "dragonCannon") {
+            // Kongming Ult: Full-screen piercing Golden Dragon Beam Cannon!
+            f.projFired = true;
+            const ultLv = getGemLevel(f.ultExp);
+            state.hazards.push({
+              kind: "cannon", owner: f.side, x: f.x + f.facing * 68, y: f.y - 76,
+              facing: f.facing, h: 66 + (ultLv - 1) * 24,
+              activeT: 0.48, maxT: 0.48, hitsLeft: ultLv + 2, nextHitT: 0,
+              dmg: Math.round((mv.dmg * (1 + (ultLv - 1) * 0.22)) / (ultLv + 1.1)), lv: ultLv
+            });
+            state.shake = 18;
+          }
+        }
+
+        // Kongming Forward+L: Multi-shot Rapid Fireball Volley during active frames!
+        if (mv.specialKind === "rapidVolley" && f.movePhase === "active") {
+          const totalShots = specLv === 1 ? 2 : 3;
+          const interval = (mv.activeF * F) / totalShots;
+          if (f.specialStepDone < totalShots && f.stateT >= startupT + f.specialStepDone * interval) {
+            const shotIdx = f.specialStepDone;
+            f.specialStepDone++;
+            SFX.beam(1);
+            // Lv.3 spreads a 3-way fan!
+            const vy = specLv === 3 ? (shotIdx === 0 ? -95 : (shotIdx === 2 ? 70 : 0)) : 0;
+            state.projectiles.push({
+              owner: f.side, x: f.x + f.facing * 66, y: f.y - 68 + (shotIdx - 1) * 12,
+              vx: f.facing * (590 + specLv * 35), vy, facing: f.facing,
+              dmg: 42 + (specLv - 1) * 8, hitsLeft: 1, hitCool: 0, lv: specLv,
+              color: "#fb923c", core: "#fef08a", r: 19 + specLv * 2, style: "bolt", life: 1.35
+            });
+          }
+        }
+
+        // Barbatos Forward+L Lv.3 bonus 2nd hit during active!
+        if (mv.specialKind === "iaiDash" && specLv === 3 && f.movePhase === "active" && f.moveContact === "hit" && f.specialStepDone === 0 && f.stateT >= startupT + 5 * F) {
+          f.specialStepDone = 1;
+          f.moveContact = null; // allow 2nd cross slash hit!
+          f.vx = f.facing * 240;
+          SFX.swing();
         }
 
         // Melee Hitbox during Active Frames!
-        if (f.movePhase === "active") {
+        if (f.movePhase === "active" && mv.dmg > 0 && mv.ultKind !== "dragonCannon") {
           const dx = (opp.x - f.x) * f.facing;
           const dy = Math.abs(opp.y - f.y);
-          const inRange = dx > -28 && dx < mv.range && dy < 118;
+          const extraR = (mv.specialKind === "shatterPalm" || mv.specialKind === "iaiDash") ? (specLv - 1) * 24 : 0;
+          const inRange = dx > -30 && dx < mv.range + extraR && dy < (mv.specialKind === "dpSlash" ? 175 : 122);
 
           if (mv.isUlt) {
-            // Multi-hit Ultimate scaled by Gold Gem Lv.1 / Lv.2 / Lv.3!
             if (f.ultHitsLeft > 0 && f.stateT >= f.ultNextHitT && inRange) {
               const ultLv = getGemLevel(f.ultExp);
               const isLast = f.ultHitsLeft === 1;
@@ -1516,18 +1820,9 @@
               const hx = (f.x + opp.x) / 2 + f.facing * 20;
               const hy = Math.min(f.y, opp.y) - 76;
               const res = applyHit(f, opp, {
-                dmg: perHitDmg,
-                kb: isLast ? mv.kb : 90,
-                hitstunF: 26,
-                blockstunF: mv.blockstunF,
-                heavy: true,
-                isUlt: true,
-                level: "mid",
-                hitX: hx,
-                hitY: hy,
-                knockdown: isLast,
-                launchVy: -420 - ultLv * 30,
-                gemDrop: isLast ? mv.gemDrop : 0
+                dmg: perHitDmg, kb: isLast ? mv.kb : 90, hitstunF: 26, blockstunF: mv.blockstunF,
+                heavy: true, isUlt: true, level: "mid", hitX: hx, hitY: hy,
+                knockdown: isLast, launchVy: -420 - ultLv * 30, gemDrop: isLast ? mv.gemDrop : 0
               });
               if (res) f.moveContact = res;
               f.ultHitsLeft--;
@@ -1536,53 +1831,41 @@
           } else if (!f.moveContact && inRange) {
             const hx = (f.x + opp.x) / 2 + f.facing * 18;
             const hy = mv.level === "low" ? opp.y - 28 : (mv.level === "high" ? opp.y - 102 : Math.min(f.y, opp.y) - 72);
+            const scaledSpecialDmg = mv.specialKind ? Math.round(mv.dmg * (1 + (specLv - 1) * 0.16)) : mv.dmg;
             const res = applyHit(f, opp, {
-              dmg: mv.dmg, kb: mv.kb, hitstunF: mv.hitstunF, blockstunF: mv.blockstunF,
-              heavy: mv.heavy, isUlt: false, level: mv.level, hitX: hx, hitY: hy,
+              dmg: scaledSpecialDmg, kb: mv.kb, hitstunF: mv.hitstunF, blockstunF: mv.blockstunF,
+              heavy: mv.heavy, isUlt: false, isThrow: !!mv.isThrow, level: mv.level, hitX: hx, hitY: hy,
               knockdown: !!mv.knockdown, launchVy: mv.launchVy, gemDrop: mv.gemDrop || 1
             });
             if (res) f.moveContact = res;
           }
         }
 
-        // === CANCEL WINDOWS (ONLY ON CONTACT — WHIFF & JUST-GUARDED ATTACKS MUST EAT FULL RECOVERY!) ===
+        // === CANCEL WINDOWS (STRICT: NO WHIFF CANCEL, NO JUST-GUARDED CANCEL, NO BLOCK MASH!) ===
         const hasContact = f.moveContact === "hit" || f.moveContact === "block";
         const onHit = f.moveContact === "hit";
         if (hasContact && f.extraRecoveryT <= 0 && f.stateT >= startupT + 2 * F) {
-          // 1) Super Cancel (into Ult)
           if (inp.ult && f.meter >= 100 && (mv.specialCancel || mv.superCancel) && onHit) {
-            use("ult");
-            startAttack(f, "ult", "SUPER CANCEL!");
-            return;
+            use("ult"); startAttack(f, "ult", "SUPER CANCEL!"); return;
           }
-          // 2) Boost Cancel (only on hit, 1 per combo!)
           if (inp.boost && onHit && mv.boostCancel && triggerBooster(f)) {
-            use("boost");
-            return;
+            use("boost"); return;
           }
-          // 3) Special Cancel (into Beam L)
-          if (inp.special && f.meter >= 25 && mv.specialCancel && onHit) {
-            use("special");
-            startAttack(f, "special", "SPECIAL CANCEL!");
-            return;
+          if (inp.special && mv.specialCancel && onHit) {
+            const spKey = pickDirectionalSpecial(onGround, holdingForward, nowHoldingBack, inp.down);
+            if (f.meter >= -(f.def.moves[spKey].meter || 0)) {
+              use("special"); startAttack(f, spKey, "SPECIAL CANCEL!"); return;
+            }
           }
-          // 4) Pocket Fighter Flash Combo Branching!
-          // On Hit: full combo tree. On Block: only 1-step poke (blockChain) or risky reactable Overhead/Low mixup!
           if (mv.routes) {
             if (inp.heavy && inp.down && mv.routes.lowHeavy && (onHit || mv.blockChain || f.moveKey === "fc2")) {
-              use("heavy");
-              startAttack(f, mv.routes.lowHeavy, "FLASH LOW!");
-              return;
+              use("heavy"); startAttack(f, mv.routes.lowHeavy, "FLASH LOW!"); return;
             }
             if (inp.heavy && mv.routes.heavy && (onHit || mv.blockChain || f.moveKey === "fc2")) {
-              use("heavy");
-              startAttack(f, mv.routes.heavy, mv.routes.heavy === "fcOH" ? "FLASH HIGH!" : "FLASH COMBO!");
-              return;
+              use("heavy"); startAttack(f, mv.routes.heavy, mv.routes.heavy === "fcOH" ? "FLASH HIGH!" : "FLASH COMBO!"); return;
             }
             if (inp.light && mv.routes.light && (onHit || mv.blockChain)) {
-              use("light");
-              startAttack(f, mv.routes.light, mv.routes.light === "fc4" ? "FLASH FINISH!" : null);
-              return;
+              use("light"); startAttack(f, mv.routes.light, mv.routes.light === "fc4" ? "FLASH FINISH!" : null); return;
             }
           }
         }
@@ -1590,11 +1873,7 @@
         if (f.stateT >= totalT) {
           f.state = !onGround ? "jump" : (inp.down ? "crouch" : "idle");
           f.anim = f.state === "crouch" ? "guard" : f.state;
-          f.moveKey = null;
-          f.moveData = null;
-          f.movePhase = "none";
-          f.moveContact = null;
-          f.extraRecoveryT = 0;
+          f.moveKey = null; f.moveData = null; f.movePhase = "none"; f.moveContact = null; f.extraRecoveryT = 0;
         }
       } else {
         // === NEUTRAL / MOVEMENT / CROUCH / AUTO-GUARD / ATTACK TRIGGERS ===
@@ -1602,8 +1881,11 @@
           use("boost");
         } else if (inp.ult && f.meter >= 100) {
           use("ult"); startAttack(f, "ult");
-        } else if (inp.special && f.meter >= 25) {
-          use("special"); startAttack(f, "special");
+        } else if (inp.special) {
+          const spKey = pickDirectionalSpecial(onGround, holdingForward, nowHoldingBack, inp.down);
+          if (f.meter >= -(f.def.moves[spKey].meter || 0)) { use("special"); startAttack(f, spKey); }
+        } else if (inp.throwBtn && onGround) {
+          use("throw"); use("light"); use("heavy"); startAttack(f, "throwMove");
         } else if (inp.heavy) {
           use("heavy");
           if (!onGround) startAttack(f, "airAtk");
@@ -1616,33 +1898,18 @@
           else if (inp.down) startAttack(f, "lowL");
           else startAttack(f, "fc1");
         } else if (inp.up && onGround) {
-          use("up");
-          f.vy = f.def.jumpVel;
-          f.y -= 2;
-          f.state = "jump";
-          f.anim = "jump";
-          f.animT = 0;
-          SFX.jump();
-          spawnSparks(f.x, GROUND_Y, "#cbd5e1", 6, 130, 2.5);
+          use("up"); f.vy = f.def.jumpVel; f.y -= 2; f.state = "jump"; f.anim = "jump"; f.animT = 0;
+          SFX.jump(); spawnSparks(f.x, GROUND_Y, "#cbd5e1", 6, 130, 2.5);
         } else if (onGround && nowHoldingBack && isUnderThreat(f, opp)) {
-          f.state = inp.down ? "guard_crouch" : "guard";
-          f.anim = "guard";
-          f.vx *= Math.pow(0.005, dt);
+          f.state = inp.down ? "guard_crouch" : "guard"; f.anim = "guard"; f.vx *= Math.pow(0.005, dt);
         } else if (onGround && inp.down) {
-          f.state = "crouch";
-          f.anim = "guard";
-          f.vx *= Math.pow(0.005, dt);
+          f.state = "crouch"; f.anim = "guard"; f.vx *= Math.pow(0.005, dt);
         } else {
           const airMult = onGround ? 1 : 0.88;
           const walkSpd = nowHoldingBack && onGround ? f.def.speed * 0.80 : f.def.speed;
           f.vx = moveDir * walkSpd * airMult;
-          if (onGround) {
-            f.state = moveDir !== 0 ? "run" : "idle";
-            f.anim = f.state;
-          } else {
-            f.state = "jump";
-            f.anim = "jump";
-          }
+          if (onGround) { f.state = moveDir !== 0 ? "run" : "idle"; f.anim = f.state; }
+          else { f.state = "jump"; f.anim = "jump"; }
         }
       }
 
@@ -1654,21 +1921,11 @@
       if (f.y >= GROUND_Y) {
         f.y = GROUND_Y;
         if (f.state === "tumble") {
-          // Hit ground without tech -> Knockdown bounce!
-          f.vy = 0;
-          f.vx *= 0.35;
-          f.state = "knockdown";
-          f.stateT = 0.52;
-          f.techWindowT = 0;
-          state.shake = Math.max(state.shake, 5);
-          SFX.knockdown();
-          spawnSparks(f.x, GROUND_Y, "#cbd5e1", 10, 170, 3);
+          f.vy = 0; f.vx *= 0.35; f.state = "knockdown"; f.stateT = 0.52; f.techWindowT = 0;
+          state.shake = Math.max(state.shake, 5); SFX.knockdown(); spawnSparks(f.x, GROUND_Y, "#cbd5e1", 10, 170, 3);
         } else {
           f.vy = 0;
-          if (f.state === "jump" || f.state === "tech") {
-            f.state = "idle";
-            f.anim = "idle";
-          }
+          if (f.state === "jump" || f.state === "tech") { f.state = "idle"; f.anim = "idle"; }
         }
       }
       f.x = Math.max(STAGE_MIN_X, Math.min(STAGE_MAX_X, f.x));
@@ -1678,6 +1935,7 @@
     function resolvePushbox() {
       const [a, b] = state.fighters;
       if (!a || !b || a.state === "ko" || b.state === "ko" || a.state === "tech" || b.state === "tech") return;
+      if (a.projInvuln > 0 || b.projInvuln > 0) return; // Phase step can weave smoothly!
       const minSep = 74;
       const dx = b.x - a.x;
       const dy = Math.abs(b.y - a.y);
@@ -1693,32 +1951,35 @@
       for (let i = state.projectiles.length - 1; i >= 0; i--) {
         const p = state.projectiles[i];
         p.x += p.vx * dt;
+        p.y += (p.vy || 0) * dt;
         p.life -= dt;
         if (p.hitCool > 0) p.hitCool -= dt;
+
+        // Ground impact for angled air shots!
+        if (p.y >= GROUND_Y - 12) {
+          spawnSparks(p.x, GROUND_Y - 6, p.color, 12, 240, 3.5);
+          state.projectiles.splice(i, 1);
+          continue;
+        }
 
         if (Math.random() < 0.72) {
           state.particles.push({
             x: p.x - p.facing * 14, y: p.y + (Math.random() - 0.5) * (p.r * 0.9),
             vx: -p.facing * 65, vy: (Math.random() - 0.5) * 45,
-            life: 0.16, maxLife: 0.16, color: p.color, size: 3.2 + p.lv * 0.8, grav: 0
+            life: 0.16, maxLife: 0.16, color: p.color, size: 3.2 + p.lv * 0.7, grav: 0
           });
         }
 
-        // Projectile Clash (higher level beam wins and keeps going!)
+        // Projectile Clash
         let removed = false;
         for (let j = i - 1; j >= 0; j--) {
           const q = state.projectiles[j];
           if (q.owner !== p.owner && Math.hypot(p.x - q.x, p.y - q.y) < p.r + q.r + 12) {
             const cx = (p.x + q.x) / 2, cy = (p.y + q.y) / 2;
-            SFX.clash();
-            state.hitStop = 0.10;
-            state.shake = 13;
-            spawnSparks(cx, cy, "#38bdf8", 20, 400, 5);
-            spawnSparks(cx, cy, "#f97316", 20, 400, 5);
-            spawnRing(cx, cy, "#facc15", 130);
-            spawnPopup(cx, cy - 36, "CLASH!!", "#facc15", 1.35);
-            p.hitsLeft--;
-            q.hitsLeft--;
+            SFX.clash(); state.hitStop = 0.10; state.shake = 13;
+            spawnSparks(cx, cy, "#38bdf8", 18, 380, 4.5); spawnSparks(cx, cy, "#f97316", 18, 380, 4.5);
+            spawnRing(cx, cy, "#facc15", 120); spawnPopup(cx, cy - 36, "CLASH!!", "#facc15", 1.3);
+            p.hitsLeft--; q.hitsLeft--;
             if (q.hitsLeft <= 0) { state.projectiles.splice(j, 1); i--; }
             if (p.hitsLeft <= 0) { state.projectiles.splice(i, 1); removed = true; }
             break;
@@ -1728,33 +1989,68 @@
 
         const opp = state.fighters[p.owner === 0 ? 1 : 0];
         const att = state.fighters[p.owner];
-        if (opp && opp.state !== "ko" && p.hitCool <= 0 && Math.abs(p.x - opp.x) < p.r + 36 && Math.abs(p.y - (opp.y - 68)) < p.r + 52) {
+        if (opp && opp.state !== "ko" && opp.projInvuln <= 0 && p.hitCool <= 0 && Math.abs(p.x - opp.x) < p.r + 36 && Math.abs(p.y - (opp.y - 68)) < p.r + 52) {
           const isFinalHit = p.hitsLeft <= 1;
           const perDmg = Math.round(p.dmg / (p.lv === 1 ? 1 : (p.lv === 2 ? 1.65 : 2.1)));
           applyHit(att, opp, {
-            dmg: perDmg,
-            kb: isFinalHit ? (240 + p.lv * 55) : 95,
-            hitstunF: 20,
-            blockstunF: 13,
-            heavy: true,
-            isUlt: false,
-            level: "mid",
-            hitX: p.x,
-            hitY: p.y,
-            knockdown: isFinalHit && p.lv >= 2,
-            launchVy: -310,
-            gemDrop: isFinalHit ? 1 : 0
+            dmg: perDmg, kb: isFinalHit ? (240 + p.lv * 50) : 95,
+            hitstunF: 22, blockstunF: 13, heavy: true, isUlt: false,
+            level: p.vy > 180 ? "high" : "mid", hitX: p.x, hitY: p.y,
+            knockdown: isFinalHit && p.lv >= 2, launchVy: -310, gemDrop: isFinalHit ? 1 : 0
           });
-          p.hitsLeft--;
-          p.hitCool = 0.08;
-          if (p.hitsLeft <= 0) {
-            state.projectiles.splice(i, 1);
-            continue;
-          }
+          p.hitsLeft--; p.hitCool = 0.08;
+          if (p.hitsLeft <= 0) { state.projectiles.splice(i, 1); continue; }
         }
 
-        if (p.life <= 0 || p.x < -100 || p.x > W + 100) {
-          state.projectiles.splice(i, 1);
+        if (p.life <= 0 || p.x < -100 || p.x > W + 100) state.projectiles.splice(i, 1);
+      }
+    }
+
+    // Update Kongming's Flame Pillars & Full-Screen Dragon Cannon Hazards!
+    function updateHazards(dt) {
+      for (let i = state.hazards.length - 1; i >= 0; i--) {
+        const h = state.hazards[i];
+        const opp = state.fighters[h.owner === 0 ? 1 : 0];
+        const att = state.fighters[h.owner];
+
+        if (h.kind === "pillar") {
+          if (h.warnT > 0) {
+            h.warnT -= dt;
+            if (h.warnT <= 0) {
+              SFX.pillarBlast();
+              state.shake = Math.max(state.shake, 9);
+              spawnSparks(h.x, GROUND_Y - 40, "#f59e0b", 24, 380, 5);
+            }
+          } else {
+            h.activeT -= dt;
+            if (!h.hitDone && opp && opp.state !== "ko" && Math.abs(opp.x - h.x) < h.r + 22 && opp.y > GROUND_Y - h.h) {
+              h.hitDone = true;
+              applyHit(att, opp, {
+                dmg: h.dmg, kb: 220, hitstunF: 30, blockstunF: 14,
+                heavy: true, isUlt: false, level: "mid", hitX: opp.x, hitY: opp.y - 68,
+                knockdown: true, launchVy: -420, gemDrop: 2
+              });
+            }
+            if (h.activeT <= 0) state.hazards.splice(i, 1);
+          }
+        } else if (h.kind === "cannon") {
+          h.activeT -= dt;
+          h.nextHitT -= dt;
+          if (h.hitsLeft > 0 && h.nextHitT <= 0 && opp && opp.state !== "ko") {
+            const ahead = (opp.x - h.x) * h.facing > -20;
+            const inBeamY = Math.abs((opp.y - 68) - h.y) < h.h * 0.72 + 45;
+            if (ahead && inBeamY) {
+              const isLast = h.hitsLeft === 1;
+              applyHit(att, opp, {
+                dmg: h.dmg, kb: isLast ? 540 : 120, hitstunF: 28, blockstunF: 16,
+                heavy: true, isUlt: true, level: "mid", hitX: opp.x, hitY: h.y,
+                knockdown: isLast, launchVy: -420, gemDrop: isLast ? 3 : 0
+              });
+              h.hitsLeft--;
+              h.nextHitT = 0.085;
+            }
+          }
+          if (h.activeT <= 0) state.hazards.splice(i, 1);
         }
       }
     }
@@ -1762,35 +2058,20 @@
     function updateStep(rawDt) {
       let dt = Math.min(0.05, rawDt);
 
-      if (state.cutIn) {
-        state.cutIn.timer -= dt;
-        if (state.cutIn.timer <= 0) state.cutIn = null;
-      }
-      if (state.banner) {
-        state.banner.timer -= dt;
-        if (state.banner.timer <= 0) state.banner = null;
-      }
+      if (state.cutIn) { state.cutIn.timer -= dt; if (state.cutIn.timer <= 0) state.cutIn = null; }
+      if (state.banner) { state.banner.timer -= dt; if (state.banner.timer <= 0) state.banner = null; }
       if (state.shake > 0) state.shake = Math.max(0, state.shake - 42 * dt);
 
       for (const e of state.embers) {
-        e.x += e.vx * dt;
-        e.y += e.vy * dt;
+        e.x += e.vx * dt; e.y += e.vy * dt;
         if (e.y < -10) { e.y = H + 10; e.x = Math.random() * W; }
         if (e.x < -10) e.x = W + 10;
         if (e.x > W + 10) e.x = -10;
       }
 
       if (state.phase === "menu") return;
-
-      if (state.hitStop > 0) {
-        state.hitStop = Math.max(0, state.hitStop - dt);
-        return;
-      }
-
-      if (state.slowMo > 0) {
-        state.slowMo = Math.max(0, state.slowMo - dt);
-        dt *= 0.28;
-      }
+      if (state.hitStop > 0) { state.hitStop = Math.max(0, state.hitStop - dt); return; }
+      if (state.slowMo > 0) { state.slowMo = Math.max(0, state.slowMo - dt); dt *= 0.28; }
 
       if (state.phase === "intro") {
         state.phaseTimer -= rawDt;
@@ -1804,22 +2085,15 @@
           const [f1, f2] = state.fighters;
           const winner = f1.hp >= f2.hp ? f1 : f2;
           winner.wins++;
-          state.phase = "ko";
-          state.phaseTimer = 2.2;
-          SFX.gong();
+          state.phase = "ko"; state.phaseTimer = 2.2; SFX.gong();
           state.banner = { text: "TIME OVER!", sub: `${winner.def.name} 獲勝！`, color: "#facc15", timer: 2.0, maxTimer: 2.0 };
         }
       } else if (state.phase === "ko") {
         state.phaseTimer -= rawDt;
         if (state.phaseTimer <= 0) {
           const [f1, f2] = state.fighters;
-          if (f1.wins >= 2 || f2.wins >= 2) {
-            state.phase = "match_over";
-            showResult(f1.wins >= 2 ? 0 : 1);
-          } else {
-            state.round++;
-            resetRound();
-          }
+          if (f1.wins >= 2 || f2.wins >= 2) { state.phase = "match_over"; showResult(f1.wins >= 2 ? 0 : 1); }
+          else { state.round++; resetRound(); }
         }
       }
 
@@ -1828,6 +2102,7 @@
         updateFighter(state.fighters[1], state.fighters[0], dt);
         resolvePushbox();
         updateProjectiles(dt);
+        updateHazards(dt);
         updateGems(dt);
 
         const ultBtn = document.getElementById("touch-ult-btn");
@@ -1841,34 +2116,26 @@
       }
 
       for (let i = state.particles.length - 1; i >= 0; i--) {
-        const p = state.particles[i];
-        p.life -= dt;
+        const p = state.particles[i]; p.life -= dt;
         if (p.life <= 0) { state.particles.splice(i, 1); continue; }
         if (p.type === "ring") p.r = p.maxR * (1 - p.life / p.maxLife);
         else { p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
       }
-
       for (let i = state.afterimages.length - 1; i >= 0; i--) {
         state.afterimages[i].life -= dt;
         if (state.afterimages[i].life <= 0) state.afterimages.splice(i, 1);
       }
-
       for (let i = state.popups.length - 1; i >= 0; i--) {
-        const u = state.popups[i];
-        u.life -= dt;
-        u.y += u.vy * dt;
-        u.vy *= 0.94;
+        const u = state.popups[i]; u.life -= dt; u.y += u.vy * dt; u.vy *= 0.94;
         if (u.life <= 0) state.popups.splice(i, 1);
       }
     }
 
     function showResult(winnerIdx) {
       const f = state.fighters[winnerIdx];
-      const titleEl = document.getElementById("result-title");
-      const statsEl = document.getElementById("result-stats");
       const role = winnerIdx === 0 ? "PLAYER 1" : (config.mode === "pvp" ? "PLAYER 2" : "CPU");
-      titleEl.textContent = `${role} — ${f.def.name} 勝利！`;
-      statsEl.textContent = `比數 ${state.fighters[0].wins} : ${state.fighters[1].wins} ｜ P1 最高連擊 ${state.matchStats.p1MaxCombo} Hit（總傷害 ${state.matchStats.p1Dmg}）｜ P2 最高連擊 ${state.matchStats.p2MaxCombo} Hit`;
+      document.getElementById("result-title").textContent = `${role} — ${f.def.name} 勝利！`;
+      document.getElementById("result-stats").textContent = `比數 ${state.fighters[0].wins} : ${state.fighters[1].wins} ｜ P1 最高連擊 ${state.matchStats.p1MaxCombo} Hit（總傷害 ${state.matchStats.p1Dmg}）｜ P2 最高連擊 ${state.matchStats.p2MaxCombo} Hit`;
       document.getElementById("overlay-result").classList.remove("hidden");
     }
 
@@ -1883,13 +2150,9 @@
         const ac = moveData.activeF * F;
         const rc = moveData.recoveryF * F + extraRecT;
         let p = 0;
-        if (animT < st) {
-          p = (animT / Math.max(0.001, st)) * 0.28; // windup anticipation
-        } else if (animT < st + ac) {
-          p = 0.28 + ((animT - st) / Math.max(0.001, ac)) * 0.44; // explosive strike peak!
-        } else {
-          p = 0.72 + Math.min(0.999, (animT - st - ac) / Math.max(0.001, rc)) * 0.279; // follow-through recovery
-        }
+        if (animT < st) p = (animT / Math.max(0.001, st)) * 0.28;
+        else if (animT < st + ac) p = 0.28 + ((animT - st) / Math.max(0.001, ac)) * 0.44;
+        else p = 0.72 + Math.min(0.999, (animT - st - ac) / Math.max(0.001, rc)) * 0.279;
         idx = Math.min(list.length - 1, Math.max(0, Math.floor(p * list.length)));
       } else {
         const fps = animName === "idle" ? 8 : (animName === "run" ? 13 : 10);
@@ -1900,43 +2163,26 @@
 
     function drawStage(t) {
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-      sky.addColorStop(0, "#070c18");
-      sky.addColorStop(0.52, "#122038");
-      sky.addColorStop(1, "#1e293b");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, H);
+      sky.addColorStop(0, "#070c18"); sky.addColorStop(0.52, "#122038"); sky.addColorStop(1, "#1e293b");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
 
       const moonGrad = ctx.createRadialGradient(W * 0.5, 165, 16, W * 0.5, 165, 160);
       moonGrad.addColorStop(0, "rgba(254, 249, 195, 0.92)");
       moonGrad.addColorStop(0.28, "rgba(253, 224, 71, 0.25)");
       moonGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
-      ctx.fillStyle = moonGrad;
-      ctx.beginPath();
-      ctx.arc(W * 0.5, 165, 160, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#fef9c3";
-      ctx.beginPath();
-      ctx.arc(W * 0.5, 165, 42, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = moonGrad; ctx.beginPath(); ctx.arc(W * 0.5, 165, 160, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fef9c3"; ctx.beginPath(); ctx.arc(W * 0.5, 165, 42, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = "#0e172a";
-      ctx.beginPath();
-      ctx.moveTo(0, GROUND_Y);
-      ctx.lineTo(0, 345); ctx.lineTo(140, 290); ctx.lineTo(290, 348);
-      ctx.lineTo(480, 275); ctx.lineTo(680, 340); ctx.lineTo(830, 285);
-      ctx.lineTo(W, 338); ctx.lineTo(W, GROUND_Y);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(0, 345); ctx.lineTo(140, 290); ctx.lineTo(290, 348);
+      ctx.lineTo(480, 275); ctx.lineTo(680, 340); ctx.lineTo(830, 285); ctx.lineTo(W, 338); ctx.lineTo(W, GROUND_Y); ctx.closePath(); ctx.fill();
 
       ctx.save();
       ctx.fillStyle = "#162136";
       ctx.fillRect(368, 220, 18, 248); ctx.fillRect(574, 220, 18, 248);
       ctx.fillRect(318, 210, 324, 20); ctx.fillRect(344, 250, 272, 12);
-      ctx.fillStyle = "rgba(239, 68, 68, 0.42)";
-      ctx.fillRect(326, 212, 308, 4); ctx.fillRect(468, 228, 24, 24);
-      ctx.fillStyle = "#111b2e";
-      ctx.fillRect(92, 260, 34, 208); ctx.fillRect(834, 260, 34, 208);
+      ctx.fillStyle = "rgba(239, 68, 68, 0.42)"; ctx.fillRect(326, 212, 308, 4); ctx.fillRect(468, 228, 24, 24);
+      ctx.fillStyle = "#111b2e"; ctx.fillRect(92, 260, 34, 208); ctx.fillRect(834, 260, 34, 208);
       const pulse = 0.45 + 0.35 * Math.sin(t * 2.8);
       ctx.fillStyle = `rgba(56, 189, 248, ${pulse * 0.7})`; ctx.fillRect(106, 278, 5, 150);
       ctx.fillStyle = `rgba(245, 158, 11, ${pulse * 0.7})`; ctx.fillRect(848, 278, 5, 150);
@@ -1944,81 +2190,98 @@
 
       const fl = ctx.createLinearGradient(0, GROUND_Y - 8, 0, H);
       fl.addColorStop(0, "#1e293b"); fl.addColorStop(0.18, "#0f172a"); fl.addColorStop(1, "#070b14");
-      ctx.fillStyle = fl;
-      ctx.fillRect(0, GROUND_Y - 8, W, H - GROUND_Y + 8);
+      ctx.fillStyle = fl; ctx.fillRect(0, GROUND_Y - 8, W, H - GROUND_Y + 8);
 
       const lineGrad = ctx.createLinearGradient(0, 0, W, 0);
-      lineGrad.addColorStop(0, "rgba(56, 189, 248, 0.15)");
-      lineGrad.addColorStop(0.5, "rgba(248, 250, 252, 0.55)");
-      lineGrad.addColorStop(1, "rgba(245, 158, 11, 0.15)");
-      ctx.fillStyle = lineGrad;
-      ctx.fillRect(0, GROUND_Y - 8, W, 2.5);
+      lineGrad.addColorStop(0, "rgba(56, 189, 248, 0.15)"); lineGrad.addColorStop(0.5, "rgba(248, 250, 252, 0.55)"); lineGrad.addColorStop(1, "rgba(245, 158, 11, 0.15)");
+      ctx.fillStyle = lineGrad; ctx.fillRect(0, GROUND_Y - 8, W, 2.5);
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)"; ctx.lineWidth = 1.2;
       for (let i = -5; i <= 5; i++) {
-        ctx.beginPath();
-        ctx.moveTo(W / 2 + i * 75, GROUND_Y - 6);
-        ctx.lineTo(W / 2 + i * 165, H);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W / 2 + i * 75, GROUND_Y - 6); ctx.lineTo(W / 2 + i * 165, H); ctx.stroke();
       }
-
       for (const e of state.embers) {
-        ctx.fillStyle = `hsla(${e.hue}, 95%, 68%, ${e.a})`;
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = `hsla(${e.hue}, 95%, 68%, ${e.a})`; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawHazards() {
+      for (const h of state.hazards) {
+        if (h.kind === "pillar") {
+          ctx.save();
+          if (h.warnT > 0) {
+            // Golden ground rune telegraph circle!
+            const p = 1 - h.warnT / 0.44;
+            ctx.strokeStyle = "#facc15";
+            ctx.fillStyle = `rgba(245, 158, 11, ${0.18 + p * 0.28})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(h.x, GROUND_Y, h.r * (0.6 + p * 0.4), 15, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.font = "900 12px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#fde047";
+            ctx.fillText("⚠ 火柱", h.x, GROUND_Y - 16);
+          } else {
+            // Erupting towering Golden Dragon Flame Pillar!
+            const a = Math.min(1, h.activeT / 0.25);
+            ctx.globalAlpha = a;
+            const gr = ctx.createLinearGradient(h.x - h.r, 0, h.x + h.r, 0);
+            gr.addColorStop(0, "rgba(239, 68, 68, 0)");
+            gr.addColorStop(0.25, "rgba(249, 115, 22, 0.88)");
+            gr.addColorStop(0.5, "rgba(254, 249, 195, 0.96)");
+            gr.addColorStop(0.75, "rgba(249, 115, 22, 0.88)");
+            gr.addColorStop(1, "rgba(239, 68, 68, 0)");
+            ctx.fillStyle = gr;
+            ctx.fillRect(h.x - h.r, GROUND_Y - h.h, h.r * 2, h.h + 4);
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(h.x, GROUND_Y, h.r * 1.15, 16, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        } else if (h.kind === "cannon") {
+          // Kongming Full-Screen Piercing Golden Dragon Beam Cannon!
+          const a = Math.min(1, (h.activeT / h.maxT) * 1.6);
+          const beamLen = W + 120;
+          const x1 = h.facing === 1 ? h.x : h.x - beamLen;
+          ctx.save();
+          ctx.globalAlpha = a;
+          const bg = ctx.createLinearGradient(0, h.y - h.h, 0, h.y + h.h);
+          bg.addColorStop(0, "rgba(239, 68, 68, 0)");
+          bg.addColorStop(0.22, "rgba(249, 115, 22, 0.88)");
+          bg.addColorStop(0.5, "rgba(255, 255, 255, 0.98)");
+          bg.addColorStop(0.78, "rgba(249, 115, 22, 0.88)");
+          bg.addColorStop(1, "rgba(239, 68, 68, 0)");
+          ctx.fillStyle = bg;
+          ctx.fillRect(x1, h.y - h.h, beamLen, h.h * 2);
+          // Origin flare orb
+          const fg = ctx.createRadialGradient(h.x, h.y, 8, h.x, h.y, h.h * 1.4);
+          fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.45, "#facc15"); fg.addColorStop(1, "rgba(239,68,68,0)");
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(h.x, h.y, h.h * 1.4, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
       }
     }
 
     function drawGems() {
       for (const g of state.gems) {
-        const blink = g.life < 2.0 && Math.floor(g.life * 10) % 2 === 0;
-        if (blink) continue;
+        if (g.life < 2.0 && Math.floor(g.life * 10) % 2 === 0) continue;
         const mainCol = g.kind === "beam" ? "#38bdf8" : "#facc15";
         const hiCol = g.kind === "beam" ? "#e0f2fe" : "#fef9c3";
-
         ctx.save();
-        // Ground shadow
-        ctx.fillStyle = "rgba(0,0,0,0.4)";
-        ctx.beginPath();
-        ctx.ellipse(g.x, GROUND_Y + 1, g.r * 0.9, 4, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Glow aura
+        ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(g.x, GROUND_Y + 1, g.r * 0.9, 4, 0, 0, Math.PI * 2); ctx.fill();
         const gr = ctx.createRadialGradient(g.x, g.y, 2, g.x, g.y, g.r * 2.1);
-        gr.addColorStop(0, hiCol);
-        gr.addColorStop(0.45, mainCol);
-        gr.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gr;
-        ctx.beginPath();
-        ctx.arc(g.x, g.y, g.r * 2.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Spinning faceted diamond / energy core!
+        gr.addColorStop(0, hiCol); gr.addColorStop(0.45, mainCol); gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 2.1, 0, Math.PI * 2); ctx.fill();
         ctx.translate(g.x, g.y);
-        const sx = 0.65 + 0.35 * Math.abs(Math.cos(g.spin));
-        ctx.scale(sx, 1);
-        ctx.fillStyle = mainCol;
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(0, -g.r);
-        ctx.lineTo(g.r * 0.85, 0);
-        ctx.lineTo(0, g.r);
-        ctx.lineTo(-g.r * 0.85, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Inner glint
+        ctx.scale(0.65 + 0.35 * Math.abs(Math.cos(g.spin)), 1);
+        ctx.fillStyle = mainCol; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(0, -g.r); ctx.lineTo(g.r * 0.85, 0); ctx.lineTo(0, g.r); ctx.lineTo(-g.r * 0.85, 0); ctx.closePath();
+        ctx.fill(); ctx.stroke();
         ctx.fillStyle = hiCol;
-        ctx.beginPath();
-        ctx.moveTo(0, -g.r * 0.55);
-        ctx.lineTo(g.r * 0.4, 0);
-        ctx.lineTo(0, g.r * 0.35);
-        ctx.lineTo(-g.r * 0.4, 0);
-        ctx.closePath();
+        ctx.beginPath(); ctx.moveTo(0, -g.r * 0.55); ctx.lineTo(g.r * 0.4, 0); ctx.lineTo(0, g.r * 0.35); ctx.lineTo(-g.r * 0.4, 0); ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
@@ -2030,176 +2293,119 @@
       const { img, fr } = getSpriteFrame(f.charId, f.anim, mvRef ? f.stateT : f.animT, mvRef, f.extraRecoveryT);
       const [sx, sy, sw, sh, ox, oy] = fr;
 
-      // Ground shadow
       const altRatio = Math.max(0.35, 1 - (GROUND_Y - f.y) / 340);
       ctx.save();
       ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
-      ctx.beginPath();
-      ctx.ellipse(f.x, GROUND_Y + 2, 54 * altRatio, 13 * altRatio, 0, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.ellipse(f.x, GROUND_Y + 2, 54 * altRatio, 13 * altRatio, 0, 0, Math.PI * 2); ctx.fill();
       if (f.meter >= 100 && f.state !== "ko") {
         const p = 0.5 + 0.5 * Math.sin(performance.now() * 0.01);
-        ctx.strokeStyle = f.def.accent;
-        ctx.globalAlpha = 0.35 + p * 0.4;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.ellipse(f.x, GROUND_Y + 2, 62 + p * 8, 16 + p * 3, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = f.def.accent; ctx.globalAlpha = 0.35 + p * 0.4; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(f.x, GROUND_Y + 2, 62 + p * 8, 16 + p * 3, 0, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
 
-      // Booster thruster cone
       if (f.state === "boost") {
         ctx.save();
         ctx.translate(f.x - f.facing * 42, f.y - 68);
         ctx.scale(f.facing, 1);
         const bg = ctx.createLinearGradient(0, 0, -95, 0);
-        bg.addColorStop(0, "rgba(255,255,255,0.95)");
-        bg.addColorStop(0.35, "rgba(52, 211, 153, 0.85)");
-        bg.addColorStop(1, "rgba(56, 189, 248, 0)");
-        ctx.fillStyle = bg;
-        ctx.beginPath();
-        ctx.moveTo(0, -14); ctx.lineTo(-92 - Math.random() * 24, 0); ctx.lineTo(0, 14);
-        ctx.closePath();
-        ctx.fill();
+        bg.addColorStop(0, "rgba(255,255,255,0.95)"); bg.addColorStop(0.35, "rgba(52, 211, 153, 0.85)"); bg.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(-92 - Math.random() * 24, 0); ctx.lineTo(0, 14); ctx.closePath(); ctx.fill();
         ctx.restore();
       }
 
       const isCrouchingVisual =
-        f.state === "crouch" ||
-        f.state === "guard_crouch" ||
+        f.state === "crouch" || f.state === "guard_crouch" ||
         (f.state === "blockstun" && f.holdingCrouch) ||
         (f.state === "attack" && f.moveData && f.moveData.crouchAtk);
 
-      // Clear visual recovery vulnerability when stuck in whiff / unsafe heavy / Just-Guarded recovery!
       const isPunishableRecovery =
-        f.state === "attack" &&
-        f.movePhase === "recovery" &&
-        f.moveData &&
-        (f.extraRecoveryT > 0 || (f.moveContact !== "hit" && f.moveData.recoveryF >= 22));
+        f.state === "attack" && f.movePhase === "recovery" && f.moveData &&
+        (f.extraRecoveryT > 0 || (f.moveContact !== "hit" && f.moveData.recoveryF >= 26));
 
       ctx.save();
       ctx.translate(f.x, f.y);
       if (f.state === "ko" || f.state === "knockdown") {
-        ctx.translate(0, -14);
-        ctx.rotate(-f.facing * 1.18);
-        ctx.globalAlpha = f.state === "ko" ? 0.82 : 0.95;
+        ctx.translate(0, -14); ctx.rotate(-f.facing * 1.18); ctx.globalAlpha = f.state === "ko" ? 0.82 : 0.95;
       } else if (f.state === "tumble") {
-        ctx.translate(0, -56);
-        ctx.rotate(-f.facing * (0.45 + f.animT * 5.2));
-        ctx.translate(0, 56);
+        ctx.translate(0, -56); ctx.rotate(-f.facing * (0.45 + f.animT * 5.2)); ctx.translate(0, 56);
       } else if (f.state === "tech") {
-        ctx.translate(0, -56);
-        ctx.rotate(f.facing * (f.animT * 18));
-        ctx.translate(0, 56);
-        ctx.globalAlpha = 0.85;
+        ctx.translate(0, -56); ctx.rotate(f.facing * (f.animT * 18)); ctx.translate(0, 56); ctx.globalAlpha = 0.85;
       } else if (f.state === "boost") {
         ctx.rotate(f.facing * 0.14);
       } else if (isPunishableRecovery) {
-        ctx.rotate(f.facing * 0.08); // visible over-extension during heavy recovery!
+        ctx.rotate(f.facing * 0.08);
       }
 
-      // Wakeup / Tech invulnerability shimmer
-      if (f.invuln > 0 && f.state !== "attack" && Math.floor(performance.now() / 55) % 2 === 0) {
-        ctx.globalAlpha = 0.58;
-      }
+      if (f.projInvuln > 0) ctx.globalAlpha = 0.45;
+      else if (f.invuln > 0 && f.state !== "attack" && Math.floor(performance.now() / 55) % 2 === 0) ctx.globalAlpha = 0.58;
 
       const scaleX = f.facing * (isCrouchingVisual ? 1.24 : 1.18);
       const scaleY = isCrouchingVisual ? 0.94 : 1.18;
       ctx.scale(scaleX, scaleY);
 
-      if (f.mirrorAlt) {
-        ctx.filter = "hue-rotate(155deg) saturate(1.25)";
-      } else if (f.state === "hit" && Math.floor(performance.now() / 45) % 2 === 0) {
-        ctx.filter = "brightness(1.85)";
-      } else if (isPunishableRecovery) {
-        ctx.filter = "brightness(0.84) saturate(0.85)";
-      }
+      if (f.mirrorAlt) ctx.filter = "hue-rotate(155deg) saturate(1.25)";
+      else if (f.state === "hit" && Math.floor(performance.now() / 45) % 2 === 0) ctx.filter = "brightness(1.85)";
+      else if (isPunishableRecovery) ctx.filter = "brightness(0.84) saturate(0.85)";
       ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
       ctx.restore();
 
-      // Startup Telegraph Glint for humanly reactable Overhead (紅・上段) & Low Sweep (綠・下段)!
+      // Startup Telegraph Glint for Overhead (紅) & Low Sweep (綠)!
       if (f.state === "attack" && f.movePhase === "startup" && f.moveData && f.moveData.heavy && !f.moveData.isUlt && !f.moveData.proj) {
         const lv = f.moveData.level;
         if (lv === "high" || lv === "low") {
           const p = f.stateT / Math.max(0.01, f.moveData.startupF * F);
-          const gx = f.x + f.facing * 26;
-          const gy = lv === "high" ? f.y - 118 : f.y - 26;
+          const gx = f.x + f.facing * 26, gy = lv === "high" ? f.y - 118 : f.y - 26;
           const col = lv === "high" ? "#fb7185" : "#34d399";
           ctx.save();
           ctx.globalAlpha = 0.45 + 0.55 * Math.sin(p * Math.PI);
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 3;
-          const r = 10 + (1 - p) * 18;
-          ctx.beginPath();
-          ctx.arc(gx, gy, r, 0, Math.PI * 2);
-          ctx.stroke();
-          // 4-point starburst glint
+          ctx.strokeStyle = col; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(gx, gy, 10 + (1 - p) * 18, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
           ctx.moveTo(gx, gy - 12); ctx.lineTo(gx + 3.5, gy - 3.5); ctx.lineTo(gx + 12, gy);
           ctx.lineTo(gx + 3.5, gy + 3.5); ctx.lineTo(gx, gy + 12); ctx.lineTo(gx - 3.5, gy + 3.5);
-          ctx.lineTo(gx - 12, gy); ctx.lineTo(gx - 3.5, gy - 3.5);
-          ctx.closePath();
-          ctx.fill();
+          ctx.lineTo(gx - 12, gy); ctx.lineTo(gx - 3.5, gy - 3.5); ctx.closePath(); ctx.fill();
           ctx.restore();
         }
       }
 
-      // Recovery Vulnerability Tag ("破綻!" amber shimmer on Just Guarded or Heavy Whiff/Block recovery)
       if (isPunishableRecovery) {
         ctx.save();
-        ctx.globalAlpha = 0.88;
-        ctx.font = "900 12px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#020617";
-        const rTxt = f.extraRecoveryT > 0 ? "受創硬直!" : "收招破綻";
+        ctx.globalAlpha = 0.88; ctx.font = "900 12px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.lineWidth = 3; ctx.strokeStyle = "#020617";
+        const rTxt = f.extraRecoveryT > 0 ? "受創硬直!" : (f.moveData.isThrow ? "抓空破綻" : "收招破綻");
         ctx.strokeText(rTxt, f.x, f.y - 122);
         ctx.fillStyle = f.extraRecoveryT > 0 ? "#facc15" : "#fb923c";
         ctx.fillText(rTxt, f.x, f.y - 122);
         ctx.restore();
       }
 
-      // Tech Recovery Prompt above tumbling fighter!
       if (f.state === "tumble" && f.techWindowT > 0 && (f.side === 0 || config.mode === "pvp")) {
         ctx.save();
-        ctx.font = "900 13px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = "#020617";
-        const hint = f.side === 0 ? "[O / 跳] 受身!" : "[5 / ↑] 受身!";
-        ctx.strokeText(hint, f.x, f.y - 115);
-        ctx.fillStyle = "#e879f9";
-        ctx.fillText(hint, f.x, f.y - 115);
+        ctx.font = "900 13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.lineWidth = 3.5; ctx.strokeStyle = "#020617";
+        const hint = f.side === 0 ? "[O / 受身] 回復!" : "[5 / ↑] 受身!";
+        ctx.strokeText(hint, f.x, f.y - 115); ctx.fillStyle = "#e879f9"; ctx.fillText(hint, f.x, f.y - 115);
         ctx.restore();
       }
 
-      // High (紅/上段) & Low (綠/下段) active slash arc cue
       if (f.state === "attack" && f.moveData && !f.moveData.isUlt && !f.moveData.proj && f.movePhase === "active") {
         const mv = f.moveData;
         ctx.save();
-        ctx.globalAlpha = 0.82;
-        ctx.translate(f.x + f.facing * 42, f.y);
-        ctx.scale(f.facing, 1);
+        ctx.globalAlpha = 0.82; ctx.translate(f.x + f.facing * 42, f.y); ctx.scale(f.facing, 1);
         if (mv.level === "high") {
-          ctx.strokeStyle = "#fb7185";
-          ctx.lineWidth = 5.5;
-          ctx.beginPath();
-          ctx.arc(10, -96, 62, -Math.PI * 0.75, Math.PI * 0.18);
-          ctx.stroke();
+          ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.arc(10, -96, 62, -Math.PI * 0.75, Math.PI * 0.18); ctx.stroke();
         } else if (mv.level === "low") {
-          ctx.strokeStyle = "#34d399";
-          ctx.lineWidth = 5.5;
-          ctx.beginPath();
-          ctx.ellipse(24, -18, 74, 16, 0, -Math.PI * 0.2, Math.PI * 0.85);
-          ctx.stroke();
+          ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.ellipse(24, -18, 74, 16, 0, -Math.PI * 0.2, Math.PI * 0.85); ctx.stroke();
+        } else if (mv.specialKind === "dpSlash") {
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.arc(0, -82, 74, -Math.PI * 0.85, Math.PI * 0.1); ctx.stroke();
         }
         ctx.restore();
       }
 
-      // Guard hexagonal shield
       if (f.state === "guard" || f.state === "guard_crouch" || f.state === "blockstun" || f.guardFlashT > 0) {
         const lowG = f.state === "guard_crouch" || (f.state === "blockstun" && f.holdingCrouch);
         ctx.save();
@@ -2213,9 +2419,7 @@
           const rx = Math.cos(a) * 26, ry = Math.sin(a) * (lowG ? 38 : 48);
           if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
         }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
     }
@@ -2227,8 +2431,7 @@
         const [sx, sy, sw, sh, ox, oy] = fr;
         ctx.save();
         ctx.globalAlpha = (g.life / g.maxLife) * 0.36;
-        ctx.translate(g.x, g.y);
-        ctx.scale(g.facing * 1.18, 1.18);
+        ctx.translate(g.x, g.y); ctx.scale(g.facing * 1.18, 1.18);
         ctx.filter = "brightness(1.5) saturate(1.5)";
         ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
         ctx.restore();
@@ -2239,37 +2442,23 @@
       for (const p of state.projectiles) {
         ctx.save();
         ctx.translate(p.x, p.y);
+        const ang = Math.atan2(p.vy || 0, Math.abs(p.vx));
         ctx.scale(p.facing, 1);
+        ctx.rotate(ang);
 
         const gr = ctx.createRadialGradient(0, 0, 4, 0, 0, p.r * 2.0);
-        gr.addColorStop(0, p.core);
-        gr.addColorStop(0.45, p.color);
-        gr.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gr;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.r * 2.0, 0, Math.PI * 2);
-        ctx.fill();
+        gr.addColorStop(0, p.core); gr.addColorStop(0.45, p.color); gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, p.r * 2.0, 0, Math.PI * 2); ctx.fill();
 
-        if (p.style === "sonic") {
-          ctx.strokeStyle = p.core;
-          ctx.lineWidth = 4 + p.lv * 1.6;
-          ctx.beginPath();
-          ctx.arc(-8, 0, p.r, -Math.PI * 0.46, Math.PI * 0.46);
-          ctx.stroke();
-          ctx.strokeStyle = p.lv === 3 ? "#facc15" : "#c084fc";
-          ctx.lineWidth = 3 + p.lv;
-          ctx.beginPath();
-          ctx.arc(-18, 0, p.r * 0.80, -Math.PI * 0.42, Math.PI * 0.42);
-          ctx.stroke();
+        if (p.style === "bolt") {
+          ctx.fillStyle = p.core;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.8; ctx.stroke();
         } else {
           ctx.fillStyle = p.core;
-          ctx.beginPath();
-          ctx.arc(0, 0, p.r * 1.08, -Math.PI * 0.54, Math.PI * 0.54);
-          ctx.quadraticCurveTo(4, 0, 0, -p.r * 1.08);
-          ctx.fill();
-          ctx.strokeStyle = p.lv === 3 ? "#fef08a" : "#ef4444";
-          ctx.lineWidth = 3.5 + p.lv;
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, p.r * 1.08, -Math.PI * 0.54, Math.PI * 0.54);
+          ctx.quadraticCurveTo(4, 0, 0, -p.r * 1.08); ctx.fill();
+          ctx.strokeStyle = p.lv === 3 ? "#fef08a" : "#ef4444"; ctx.lineWidth = 3.5 + p.lv; ctx.stroke();
         }
         ctx.restore();
       }
@@ -2278,34 +2467,17 @@
     function drawParticlesAndPopups() {
       for (const p of state.particles) {
         const a = Math.max(0, p.life / p.maxLife);
-        ctx.save();
-        ctx.globalAlpha = a;
-        if (p.type === "ring") {
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = 4 * a + 1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * a + 0.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.save(); ctx.globalAlpha = a;
+        if (p.type === "ring") { ctx.strokeStyle = p.color; ctx.lineWidth = 4 * a + 1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke(); }
+        else { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * a + 0.8, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
       }
-
       for (const u of state.popups) {
         const a = Math.min(1, (u.life / u.maxLife) * 1.5);
-        ctx.save();
-        ctx.globalAlpha = a;
+        ctx.save(); ctx.globalAlpha = a;
         ctx.font = `900 ${Math.round(18 * u.scale)}px system-ui, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
-        ctx.strokeText(u.text, u.x, u.y);
-        ctx.fillStyle = u.color;
-        ctx.fillText(u.text, u.x, u.y);
+        ctx.textAlign = "center"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
+        ctx.strokeText(u.text, u.x, u.y); ctx.fillStyle = u.color; ctx.fillText(u.text, u.x, u.y);
         ctx.restore();
       }
     }
@@ -2313,32 +2485,22 @@
     function drawHUD() {
       if (state.fighters.length < 2) return;
       const [f1, f2] = state.fighters;
-
       const barY = 22, barH = 21, barW = 338;
       const p1X = 78, p2X = W - 78 - barW;
 
       function drawPort(f, x) {
         ctx.save();
-        ctx.fillStyle = "#0f172a";
-        ctx.strokeStyle = f.def.accent;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(x, 14, 56, 56, 8);
-        ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.strokeStyle = f.def.accent; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(x, 14, 56, 56, 8); ctx.fill();
         if (assetsReady) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(x + 2, 16, 52, 52, 6);
-          ctx.clip();
+          ctx.save(); ctx.beginPath(); ctx.roundRect(x + 2, 16, 52, 52, 6); ctx.clip();
           if (f.mirrorAlt) ctx.filter = "hue-rotate(155deg) saturate(1.25)";
           ctx.drawImage(imgs.portraits, f.def.portX, 0, 160, 160, x + 2, 16, 52, 52);
           ctx.restore();
         }
-        ctx.stroke();
-        ctx.restore();
+        ctx.stroke(); ctx.restore();
       }
-      drawPort(f1, 14);
-      drawPort(f2, W - 70);
+      drawPort(f1, 14); drawPort(f2, W - 70);
 
       function drawBar(f, x, rightAligned) {
         const hpRatio = Math.max(0, f.hp / f.def.maxHp);
@@ -2347,31 +2509,20 @@
         ctx.font = "800 13px system-ui, sans-serif";
         ctx.fillStyle = "#f8fafc";
         ctx.textAlign = rightAligned ? "right" : "left";
-        const tag = f.side === 0 ? `P1  ${f.def.name}` : `${f.def.name}  ${config.mode === "pvp" ? "P2" : "CPU"}`;
+        const tag = f.side === 0 ? `P1  ${f.def.name}・${f.def.roleTag}` : `${f.def.roleTag}・${f.def.name}  ${config.mode === "pvp" ? "P2" : "CPU"}`;
         ctx.fillText(tag, rightAligned ? x + barW : x, barY - 6);
 
         for (let r = 0; r < 2; r++) {
           const gx = rightAligned ? x + 10 + r * 18 : x + barW - 10 - r * 18;
-          ctx.beginPath();
-          ctx.arc(gx, barY - 10, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = f.wins > r ? "#facc15" : "rgba(148, 163, 184, 0.25)";
-          ctx.fill();
-          ctx.strokeStyle = "rgba(255,255,255,0.45)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(gx, barY - 10, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = f.wins > r ? "#facc15" : "rgba(148, 163, 184, 0.25)"; ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.2; ctx.stroke();
         }
 
-        // HP Bar
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.strokeStyle = "rgba(226, 232, 240, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(x, barY, barW, barH, 5);
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)"; ctx.strokeStyle = "rgba(226, 232, 240, 0.35)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, barY, barW, barH, 5); ctx.fill(); ctx.stroke();
 
-        const tw = (barW - 4) * trailRatio;
-        const hw = (barW - 4) * hpRatio;
+        const tw = (barW - 4) * trailRatio, hw = (barW - 4) * hpRatio;
         ctx.fillStyle = "#ef4444";
         ctx.fillRect(rightAligned ? x + 2 : x + barW - 2 - tw, barY + 2, tw, barH - 4);
 
@@ -2382,64 +2533,43 @@
         ctx.fillStyle = g;
         ctx.fillRect(rightAligned ? x + 2 : x + barW - 2 - hw, barY + 2, hw, barH - 4);
 
-        // Energy Meter (氣槽)
         const my = barY + barH + 5, mh = 9, mw = barW * 0.72;
         const mx = rightAligned ? x + barW - mw : x;
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.fillRect(mx, my, mw, mh);
-        const mRatio = Math.min(1, f.meter / 100);
-        const isFull = f.meter >= 100;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)"; ctx.fillRect(mx, my, mw, mh);
+        const mRatio = Math.min(1, f.meter / 100), isFull = f.meter >= 100;
         const pulse = isFull ? (0.7 + 0.3 * Math.sin(performance.now() * 0.015)) : 1;
         ctx.fillStyle = isFull ? `rgba(250, 204, 21, ${pulse})` : (f.side === 0 ? "#38bdf8" : "#fb923c");
         const fw = (mw - 2) * mRatio;
         ctx.fillRect(rightAligned ? mx + mw - 1 - fw : mx + 1, my + 1, fw, mh - 2);
-        ctx.strokeStyle = isFull ? "#facc15" : "rgba(148,163,184,0.4)";
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(mx, my, mw, mh);
+        ctx.strokeStyle = isFull ? "#facc15" : "rgba(148,163,184,0.4)"; ctx.lineWidth = 1.2; ctx.strokeRect(mx, my, mw, mh);
 
-        // Booster Gauge (噴射推進槽)
-        const bw = barW * 0.24;
-        const bx = rightAligned ? x : x + mw + 8;
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.fillRect(bx, my, bw, mh);
+        const bw = barW * 0.24, bx = rightAligned ? x : x + mw + 8;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)"; ctx.fillRect(bx, my, bw, mh);
         const bRatio = Math.min(1, f.boost / 100);
         ctx.fillStyle = f.boost < 24 ? "#64748b" : "#10b981";
         const bfw = (bw - 2) * bRatio;
         ctx.fillRect(rightAligned ? bx + bw - 1 - bfw : bx + 1, my + 1, bfw, mh - 2);
-        ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
-        ctx.lineWidth = 1.1;
-        ctx.strokeRect(bx, my, bw, mh);
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.5)"; ctx.lineWidth = 1.1; ctx.strokeRect(bx, my, bw, mh);
 
-        // Pocket Fighter Gem Level Badges (氣波 LV.1-3 & 奧義 LV.1-3)
-        const bLv = getGemLevel(f.beamExp);
-        const uLv = getGemLevel(f.ultExp);
-        const gemY = my + 24;
+        const bLv = getGemLevel(f.beamExp), uLv = getGemLevel(f.ultExp), gemY = my + 24;
         ctx.font = "800 12px system-ui, sans-serif";
         ctx.textAlign = rightAligned ? "right" : "left";
-
-        const badgeTxt = `◆氣波 Lv.${bLv}   ◆奧義 Lv.${uLv}`;
         ctx.fillStyle = "#e2e8f0";
-        ctx.fillText(badgeTxt, rightAligned ? x + barW : x, gemY);
+        ctx.fillText(`◆必殺 Lv.${bLv}   ◆奧義 Lv.${uLv}`, rightAligned ? x + barW : x, gemY);
 
-        // Small colored gem progress dots below
         const bNeed = bLv === 3 ? 3 : (f.beamExp - GEM_THRESHOLDS[bLv - 1]);
         const uNeed = uLv === 3 ? 3 : (f.ultExp - GEM_THRESHOLDS[uLv - 1]);
         const baseX = rightAligned ? x + barW - 148 : x;
         for (let k = 0; k < 3; k++) {
-          ctx.fillStyle = k < bNeed ? "#38bdf8" : "rgba(148,163,184,0.28)";
-          ctx.fillRect(baseX + k * 14, gemY + 4, 11, 4);
-          ctx.fillStyle = k < uNeed ? "#facc15" : "rgba(148,163,184,0.28)";
-          ctx.fillRect(baseX + 82 + k * 14, gemY + 4, 11, 4);
+          ctx.fillStyle = k < bNeed ? "#38bdf8" : "rgba(148,163,184,0.28)"; ctx.fillRect(baseX + k * 14, gemY + 4, 11, 4);
+          ctx.fillStyle = k < uNeed ? "#facc15" : "rgba(148,163,184,0.28)"; ctx.fillRect(baseX + 82 + k * 14, gemY + 4, 11, 4);
         }
 
-        // BOOST label & MAX callout
-        ctx.font = "800 11px system-ui, sans-serif";
-        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#6ee7b7";
         ctx.textAlign = rightAligned ? "left" : "right";
         ctx.fillText("BOOST", rightAligned ? bx : bx + bw, my + 21);
         if (isFull) {
-          ctx.font = "900 12px system-ui, sans-serif";
-          ctx.fillStyle = "#fde047";
+          ctx.font = "900 12px system-ui, sans-serif"; ctx.fillStyle = "#fde047";
           ctx.fillText("奧義 MAX [U]", rightAligned ? bx + 84 : bx + bw - 48, my + 21);
         }
       }
@@ -2447,35 +2577,21 @@
       drawBar(f1, p1X, false);
       drawBar(f2, p2X, true);
 
-      // Center Timer Badge
       ctx.save();
-      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(W / 2 - 34, 14, 68, 48, 10);
-      ctx.fill();
-      ctx.stroke();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(W / 2 - 34, 14, 68, 48, 10); ctx.fill(); ctx.stroke();
       ctx.font = "900 26px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillStyle = state.timer <= 15 ? "#f87171" : "#ffffff";
-      ctx.textAlign = "center";
+      ctx.fillStyle = state.timer <= 15 ? "#f87171" : "#ffffff"; ctx.textAlign = "center";
       ctx.fillText(config.mode === "train" ? "∞" : String(Math.ceil(state.timer)).padStart(2, "0"), W / 2, 47);
       ctx.restore();
 
-      // Combo Counters
       [f1, f2].forEach(f => {
         if (f.comboCount >= 2) {
           const cx = f.side === 0 ? 115 : W - 115;
-          ctx.save();
-          ctx.textAlign = "center";
-          ctx.font = "900 32px system-ui, sans-serif";
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = "#020617";
-          ctx.strokeText(`${f.comboCount} HIT!`, cx, 138);
-          ctx.fillStyle = f.def.accent;
-          ctx.fillText(`${f.comboCount} HIT!`, cx, 138);
-          ctx.font = "800 12px system-ui, sans-serif";
-          ctx.fillStyle = "#fef08a";
+          ctx.save(); ctx.textAlign = "center"; ctx.font = "900 32px system-ui, sans-serif";
+          ctx.lineWidth = 5; ctx.strokeStyle = "#020617"; ctx.strokeText(`${f.comboCount} HIT!`, cx, 138);
+          ctx.fillStyle = f.def.accent; ctx.fillText(`${f.comboCount} HIT!`, cx, 138);
+          ctx.font = "800 12px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
           ctx.fillText(f.comboCount >= 4 ? "FLASH COMBO!" : "COMBO", cx, 156);
           ctx.restore();
         }
@@ -2484,82 +2600,41 @@
 
     function drawCutInAndBanner() {
       if (state.cutIn) {
-        const c = state.cutIn;
-        const p = 1 - c.timer / c.maxTimer;
+        const c = state.cutIn, p = 1 - c.timer / c.maxTimer;
         const alpha = p < 0.15 ? p / 0.15 : (p > 0.78 ? (1 - p) / 0.22 : 1);
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = c.accent;
-        ctx.beginPath();
-        ctx.moveTo(0, 178); ctx.lineTo(W, 152); ctx.lineTo(W, 318); ctx.lineTo(0, 344);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#090f1d";
-        ctx.beginPath();
-        ctx.moveTo(0, 186); ctx.lineTo(W, 160); ctx.lineTo(W, 310); ctx.lineTo(0, 336);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = c.accent;
-        ctx.lineWidth = 2;
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = "rgba(2, 6, 23, 0.65)"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = c.accent; ctx.beginPath(); ctx.moveTo(0, 178); ctx.lineTo(W, 152); ctx.lineTo(W, 318); ctx.lineTo(0, 344); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#090f1d"; ctx.beginPath(); ctx.moveTo(0, 186); ctx.lineTo(W, 160); ctx.lineTo(W, 310); ctx.lineTo(0, 336); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = c.accent; ctx.lineWidth = 2;
         for (let i = 0; i < 10; i++) {
-          const ly = 185 + i * 14;
-          const off = ((performance.now() * 1.4 + i * 97) % W);
-          ctx.beginPath();
-          ctx.moveTo(off, ly); ctx.lineTo(off + 140, ly - 4);
-          ctx.stroke();
+          const ly = 185 + i * 14, off = ((performance.now() * 1.4 + i * 97) % W);
+          ctx.beginPath(); ctx.moveTo(off, ly); ctx.lineTo(off + 140, ly - 4); ctx.stroke();
         }
-
         if (assetsReady) {
-          const sx = CHARS[c.charId].portX;
-          const px = c.side === 0 ? 110 : W - 290;
+          const sx = CHARS[c.charId].portX, px = c.side === 0 ? 110 : W - 290;
           ctx.drawImage(imgs.portraits, sx, 0, 160, 160, px, 164, 172, 172);
         }
-
-        ctx.font = "900 34px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = "#020617";
+        ctx.font = "900 34px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.lineWidth = 6; ctx.strokeStyle = "#020617";
         ctx.strokeText(c.label, W / 2 + (c.side === 0 ? 80 : -80), 264);
-        ctx.fillStyle = "#fef08a";
-        ctx.fillText(c.label, W / 2 + (c.side === 0 ? 80 : -80), 264);
+        ctx.fillStyle = "#fef08a"; ctx.fillText(c.label, W / 2 + (c.side === 0 ? 80 : -80), 264);
         ctx.restore();
       }
-
       if (state.banner) {
-        const b = state.banner;
-        const p = 1 - b.timer / b.maxTimer;
+        const b = state.banner, p = 1 - b.timer / b.maxTimer;
         const sc = p < 0.16 ? 1.45 - (p / 0.16) * 0.45 : 1;
         const alpha = p > 0.78 ? (1 - p) / 0.22 : 1;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        ctx.translate(W / 2, H * 0.43);
-        ctx.scale(sc, sc);
-        ctx.textAlign = "center";
-        ctx.font = "900 62px system-ui, sans-serif";
-        ctx.lineWidth = 10;
-        ctx.strokeStyle = "rgba(2, 6, 23, 0.92)";
-        ctx.strokeText(b.text, 0, 0);
-        ctx.fillStyle = b.color;
-        ctx.fillText(b.text, 0, 0);
-        if (b.sub) {
-          ctx.font = "800 22px system-ui, sans-serif";
-          ctx.lineWidth = 5;
-          ctx.strokeText(b.sub, 0, 42);
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillText(b.sub, 0, 42);
-        }
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.translate(W / 2, H * 0.43); ctx.scale(sc, sc); ctx.textAlign = "center";
+        ctx.font = "900 62px system-ui, sans-serif"; ctx.lineWidth = 10; ctx.strokeStyle = "rgba(2, 6, 23, 0.92)";
+        ctx.strokeText(b.text, 0, 0); ctx.fillStyle = b.color; ctx.fillText(b.text, 0, 0);
+        if (b.sub) { ctx.font = "800 22px system-ui, sans-serif"; ctx.lineWidth = 5; ctx.strokeText(b.sub, 0, 42); ctx.fillStyle = "#f8fafc"; ctx.fillText(b.sub, 0, 42); }
         ctx.restore();
       }
     }
 
     function render(t) {
       ctx.clearRect(0, 0, W, H);
-
       ctx.save();
       const sx = state.shake > 0 ? (Math.random() - 0.5) * state.shake * 1.6 : 0;
       const sy = state.shake > 0 ? (Math.random() - 0.5) * state.shake * 1.2 : 0;
@@ -2573,6 +2648,7 @@
       drawAfterimages();
       const sorted = [...state.fighters].sort((a, b) => (a.state === "attack" ? 1 : 0) - (b.state === "attack" ? 1 : 0));
       sorted.forEach(drawFighter);
+      drawHazards();
       drawProjectiles();
       drawParticlesAndPopups();
       ctx.restore();
@@ -2593,7 +2669,7 @@
     }
     requestAnimationFrame(loop);
 
-    // === UI MENU HANDLERS ===
+    // === UI HANDLERS ===
     function syncMenuUI() {
       document.querySelectorAll(".mode-btn").forEach(b => {
         const active = b.dataset.mode === config.mode;
@@ -2617,15 +2693,14 @@
         if (c.dataset.side === "p1" && c.dataset.char === config.p1Char) c.classList.add("selected-p1");
         if (c.dataset.side === "p2" && c.dataset.char === config.p2Char) c.classList.add("selected-p2");
       });
-      document.getElementById("p1-pick-label").textContent = CHARS[config.p1Char].name;
-      document.getElementById("p2-pick-label").textContent = CHARS[config.p2Char].name;
+      document.getElementById("p1-pick-label").textContent = `${CHARS[config.p1Char].name}（${CHARS[config.p1Char].roleTag}）`;
+      document.getElementById("p2-pick-label").textContent = `${CHARS[config.p2Char].name}（${CHARS[config.p2Char].roleTag}）`;
     }
 
     document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { config.mode = b.dataset.mode; syncMenuUI(); }));
     document.querySelectorAll(".diff-btn").forEach(b => b.addEventListener("click", () => { config.diff = b.dataset.diff; syncMenuUI(); }));
     document.querySelectorAll(".fighter-card").forEach(c => c.addEventListener("click", () => {
-      if (c.dataset.side === "p1") config.p1Char = c.dataset.char;
-      else config.p2Char = c.dataset.char;
+      if (c.dataset.side === "p1") config.p1Char = c.dataset.char; else config.p2Char = c.dataset.char;
       syncMenuUI();
     }));
 
@@ -2635,12 +2710,19 @@
     document.getElementById("btn-menu").addEventListener("click", () => {
       state.phase = "menu";
       document.getElementById("overlay-result").classList.add("hidden");
+      document.getElementById("overlay-movelist").classList.add("hidden");
       document.getElementById("overlay-menu").classList.remove("hidden");
     });
     document.getElementById("btn-back-menu").addEventListener("click", () => {
       state.phase = "menu";
       document.getElementById("overlay-result").classList.add("hidden");
       document.getElementById("overlay-menu").classList.remove("hidden");
+    });
+    document.getElementById("btn-movelist").addEventListener("click", () => {
+      document.getElementById("overlay-movelist").classList.toggle("hidden");
+    });
+    document.getElementById("btn-close-movelist").addEventListener("click", () => {
+      document.getElementById("overlay-movelist").classList.add("hidden");
     });
     document.getElementById("btn-sound").addEventListener("click", e => {
       const on = SFX.toggle();
