@@ -137,6 +137,7 @@
         <button id="btn-menu" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">選單</button>
         <button id="btn-restart" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">重開本場</button>
         <button id="btn-touch-toggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">虛擬搖桿</button>
+        <button id="btn-hitbox-toggle" type="button" title="顯示／隱藏攻擊判定框與受擊框 (F2)" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">判定框：關</button>
         <button id="btn-sound" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] border border-[var(--border)] hover:opacity-90 cursor-pointer">音效：開</button>
       </div>
     </header>
@@ -492,61 +493,61 @@
           // Normals (Fast melee startup, heavier deliberate recovery!)
           fc1: {
             anim: "slash1", startupF: 8, activeF: 4, recoveryF: 21,
-            hitstunF: 24, blockstunF: 11, dmg: 44, range: 132, kb: 135, meter: 7, lunge: 95,
+            hitstunF: 24, blockstunF: 11, dmg: 44, range: 198, hb: [16, -126, 166, -22], kb: 135, meter: 7, lunge: 95,
             level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "輕斬"
           },
           fc2: {
             anim: "slash2", startupF: 10, activeF: 4, recoveryF: 27,
-            hitstunF: 27, blockstunF: 12, dmg: 54, range: 144, kb: 165, meter: 8, lunge: 125,
+            hitstunF: 27, blockstunF: 12, dmg: 54, range: 206, hb: [16, -134, 174, -22], kb: 165, meter: 8, lunge: 125,
             level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "二連斬"
           },
           fc3: {
             anim: "kick", startupF: 11, activeF: 6, recoveryF: 30,
-            hitstunF: 29, blockstunF: 12, dmg: 60, range: 138, kb: 185, meter: 9, lunge: 140,
+            hitstunF: 29, blockstunF: 12, dmg: 60, range: 170, hb: [16, -138, 138, -44], kb: 185, meter: 9, lunge: 140,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "迅雷連踢"
           },
           fc4: {
             anim: "slash3", startupF: 13, activeF: 5, recoveryF: 40,
-            hitstunF: 32, blockstunF: 12, dmg: 86, range: 166, kb: 390, meter: 12, lunge: 170,
+            hitstunF: 32, blockstunF: 12, dmg: 86, range: 212, hb: [14, -124, 180, -4], kb: 390, meter: 12, lunge: 170,
             level: "mid", heavy: true, knockdown: true, launchVy: -375, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "月牙破・終結"
           },
           midH: {
             anim: "kick", startupF: 14, activeF: 6, recoveryF: 36,
-            hitstunF: 28, blockstunF: 13, dmg: 78, range: 136, kb: 245, meter: 10, lunge: 135,
+            hitstunF: 28, blockstunF: 13, dmg: 78, range: 174, hb: [16, -140, 142, -44], kb: 245, meter: 10, lunge: 135,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・迅雷亂踢"
           },
           fcOH: {
             anim: "slash2", startupF: 20, activeF: 5, recoveryF: 38,
-            hitstunF: 28, blockstunF: 12, dmg: 80, range: 152, kb: 290, meter: 11, lunge: 165, hop: -245,
+            hitstunF: 28, blockstunF: 12, dmg: 80, range: 200, hb: [16, -152, 168, -24], kb: 290, meter: 11, lunge: 165, hop: -245,
             level: "high", heavy: true, knockdown: true, launchVy: -305, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・破防兜割"
           },
           airAtk: {
             anim: "slash1", startupF: 8, activeF: 8, recoveryF: 16,
-            hitstunF: 24, blockstunF: 14, dmg: 60, range: 140, kb: 170, meter: 8, lunge: 75,
+            hitstunF: 24, blockstunF: 14, dmg: 60, range: 190, hb: [10, -128, 158, -14], kb: 170, meter: 8, lunge: 75,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・跳躍斬"
           },
           lowL: {
             anim: "slash3", startupF: 9, activeF: 4, recoveryF: 22,
-            hitstunF: 23, blockstunF: 10, dmg: 42, range: 136, kb: 125, meter: 6, lunge: 85,
+            hitstunF: 23, blockstunF: 10, dmg: 42, range: 190, hb: [14, -58, 158, -2], kb: 125, meter: 6, lunge: 85,
             level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・低掃斬"
           },
           lowH: {
             anim: "slash3", startupF: 16, activeF: 5, recoveryF: 40,
-            hitstunF: 30, blockstunF: 12, dmg: 74, range: 160, kb: 295, meter: 10, lunge: 135,
+            hitstunF: 30, blockstunF: 12, dmg: 74, range: 204, hb: [14, -62, 172, -2], kb: 295, meter: 10, lunge: 135,
             level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -280, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・足拂月牙"
           },
           fcLow: {
             anim: "slash3", startupF: 15, activeF: 5, recoveryF: 39,
-            hitstunF: 30, blockstunF: 12, dmg: 76, range: 162, kb: 310, meter: 10, lunge: 145,
+            hitstunF: 30, blockstunF: 12, dmg: 76, range: 204, hb: [14, -62, 172, -2], kb: 310, meter: 10, lunge: 145,
             level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支掃腿"
           },
@@ -554,21 +555,21 @@
           // 1) Neutral L: 蒼穹震波掌 (Close-Mid Shockwave Palm that SHATTERS projectiles!)
           specNeutral: {
             anim: "palm", startupF: 12, activeF: 8, recoveryF: 34,
-            hitstunF: 28, blockstunF: 14, dmg: 76, range: 175, kb: 320, meter: -15, lunge: 55,
+            hitstunF: 28, blockstunF: 14, dmg: 76, range: 256, hb: [20, -162, 224, -16], kb: 320, meter: -15, lunge: 55,
             level: "mid", heavy: true, knockdown: false, specialKind: "shatterPalm", superCancel: true, gemDrop: 1,
             routes: {}, label: "蒼穹震波掌"
           },
           // 2) Forward + L: 迅影居合突進 (High-speed iai lunge slash; Lv.3 hits twice!)
           specFwd: {
             anim: "slash3", startupF: 13, activeF: 9, recoveryF: 38,
-            hitstunF: 30, blockstunF: 12, dmg: 86, range: 168, kb: 330, meter: -15, lunge: 560,
+            hitstunF: 30, blockstunF: 12, dmg: 86, range: 212, hb: [16, -118, 180, -10], kb: 330, meter: -15, lunge: 560,
             level: "mid", heavy: true, knockdown: true, launchVy: -310, specialKind: "iaiDash", superCancel: true, gemDrop: 2,
             routes: {}, label: "迅影居合突進"
           },
           // 3) Down + L: 武者升龍斬 (Anti-Air Invincible DP! Dedicated rising slash sprite!)
           specDown: {
             anim: "dp", startupF: 8, activeF: 12, recoveryF: 44,
-            hitstunF: 32, blockstunF: 12, dmg: 92, range: 145, kb: 270, meter: -18, lunge: 165, hop: -540,
+            hitstunF: 32, blockstunF: 12, dmg: 92, range: 108, hb: [-14, -206, 76, -24], kb: 270, meter: -18, lunge: 165, hop: -540,
             level: "mid", heavy: true, knockdown: true, launchVy: -460, specialKind: "dpSlash", superCancel: true, gemDrop: 2,
             routes: {}, label: "武者升龍斬"
           },
@@ -582,21 +583,21 @@
           // 5) Air + L: 急降斷空斬 (Dedicated diagonal dive slash sprite!)
           specAir: {
             anim: "dive", startupF: 9, activeF: 16, recoveryF: 34,
-            hitstunF: 28, blockstunF: 12, dmg: 82, range: 148, kb: 290, meter: -15, lunge: 390,
+            hitstunF: 28, blockstunF: 12, dmg: 82, range: 110, hb: [-14, -124, 78, 4], kb: 290, meter: -15, lunge: 390,
             level: "high", heavy: true, knockdown: true, launchVy: -270, specialKind: "diveSlash", gemDrop: 2,
             routes: {}, label: "急降斷空斬"
           },
           // Close Throw (J+K or H — Unblockable grab vs turtles, big whiff recovery!)
           throwMove: {
             anim: "palm", startupF: 9, activeF: 5, recoveryF: 34,
-            hitstunF: 32, blockstunF: 0, dmg: 90, range: 102, kb: 430, meter: 8, lunge: 40,
+            hitstunF: 32, blockstunF: 0, dmg: 90, range: 106, hb: [12, -112, 74, -24], kb: 430, meter: 8, lunge: 40,
             level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -360, gemDrop: 2,
             routes: {}, label: "阿賴耶識摔投"
           },
           // Ultimate (U — Melee Overdrive Plasma Sky-Cleave!)
           ult: {
             anim: "ult", startupF: 18, activeF: 14, recoveryF: 44,
-            hitstunF: 36, blockstunF: 16, dmg: 120, range: 230, kb: 500, meter: -100, lunge: 275,
+            hitstunF: 36, blockstunF: 16, dmg: 120, range: 204, hb: [14, -248, 172, -2], kb: 500, meter: -100, lunge: 275,
             level: "mid", heavy: true, isUlt: true, ultKind: "meleeCleave", knockdown: true, launchVy: -450, gemDrop: 3,
             routes: {}, label: "奧義・武者破空斬"
           }
@@ -622,61 +623,61 @@
           // Normals (Slightly slower startup up close than Barbatos, longer spacing pushback!)
           fc1: {
             anim: "slash1", startupF: 10, activeF: 4, recoveryF: 22,
-            hitstunF: 23, blockstunF: 11, dmg: 46, range: 142, kb: 175, meter: 7, lunge: 90,
+            hitstunF: 23, blockstunF: 11, dmg: 46, range: 140, hb: [12, -138, 108, -24], kb: 175, meter: 7, lunge: 90,
             level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "龍牙斬"
           },
           fc2: {
             anim: "slash2", startupF: 12, activeF: 4, recoveryF: 28,
-            hitstunF: 26, blockstunF: 12, dmg: 56, range: 152, kb: 210, meter: 8, lunge: 115,
+            hitstunF: 26, blockstunF: 12, dmg: 56, range: 154, hb: [14, -124, 122, -18], kb: 210, meter: 8, lunge: 115,
             level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "炎龍連牙"
           },
           fc3: {
             anim: "slash1", startupF: 12, activeF: 5, recoveryF: 31,
-            hitstunF: 28, blockstunF: 12, dmg: 60, range: 156, kb: 250, meter: 9, lunge: 120,
+            hitstunF: 28, blockstunF: 12, dmg: 60, range: 144, hb: [12, -142, 112, -24], kb: 250, meter: 9, lunge: 120,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "龍翼亂舞"
           },
           fc4: {
             anim: "special", startupF: 14, activeF: 6, recoveryF: 40,
-            hitstunF: 32, blockstunF: 12, dmg: 84, range: 172, kb: 480, meter: 12, lunge: 140,
+            hitstunF: 32, blockstunF: 12, dmg: 84, range: 176, hb: [14, -124, 144, -10], kb: 480, meter: 12, lunge: 140,
             level: "mid", heavy: true, knockdown: true, launchVy: -365, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "炎龍推離・終結"
           },
           midH: {
-            anim: "slash2", startupF: 16, activeF: 6, recoveryF: 37,
-            hitstunF: 28, blockstunF: 13, dmg: 78, range: 160, kb: 310, meter: 10, lunge: 130,
+            anim: "special", startupF: 16, activeF: 6, recoveryF: 37,
+            hitstunF: 28, blockstunF: 13, dmg: 78, range: 176, hb: [14, -128, 144, -12], kb: 310, meter: 10, lunge: 130,
             level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: { light: "fc4" }, label: "重・炎龍破"
           },
           fcOH: {
-            anim: "slash2", startupF: 20, activeF: 5, recoveryF: 39,
-            hitstunF: 28, blockstunF: 12, dmg: 80, range: 156, kb: 320, meter: 11, lunge: 150, hop: -250,
+            anim: "special", startupF: 20, activeF: 5, recoveryF: 39,
+            hitstunF: 28, blockstunF: 12, dmg: 80, range: 172, hb: [14, -148, 140, -20], kb: 320, meter: 11, lunge: 150, hop: -250,
             level: "high", heavy: true, knockdown: true, launchVy: -310, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "上段・翔龍壓斬"
           },
           airAtk: {
             anim: "slash1", startupF: 9, activeF: 8, recoveryF: 16,
-            hitstunF: 24, blockstunF: 14, dmg: 60, range: 144, kb: 200, meter: 8, lunge: 70,
+            hitstunF: 24, blockstunF: 14, dmg: 60, range: 144, hb: [10, -132, 112, -14], kb: 200, meter: 8, lunge: 70,
             level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
             routes: {}, label: "空中・飛翼斬"
           },
           lowL: {
             anim: "lowSweep", startupF: 10, activeF: 4, recoveryF: 22,
-            hitstunF: 22, blockstunF: 10, dmg: 44, range: 144, kb: 160, meter: 6, lunge: 80,
+            hitstunF: 22, blockstunF: 10, dmg: 44, range: 130, hb: [12, -56, 98, -2], kb: 160, meter: 6, lunge: 80,
             level: "low", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
             routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・地龍斬"
           },
           lowH: {
             anim: "lowSweep", startupF: 16, activeF: 5, recoveryF: 40,
-            hitstunF: 30, blockstunF: 12, dmg: 74, range: 166, kb: 340, meter: 10, lunge: 130,
+            hitstunF: 30, blockstunF: 12, dmg: 74, range: 140, hb: [12, -60, 108, -2], kb: 340, meter: 10, lunge: 130,
             level: "low", heavy: true, knockdown: true, launchVy: -285, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・炎龍掃尾"
           },
           fcLow: {
             anim: "lowSweep", startupF: 15, activeF: 5, recoveryF: 39,
-            hitstunF: 30, blockstunF: 12, dmg: 76, range: 168, kb: 350, meter: 10, lunge: 135,
+            hitstunF: 30, blockstunF: 12, dmg: 76, range: 140, hb: [12, -60, 108, -2], kb: 350, meter: 10, lunge: 135,
             level: "low", heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
             routes: {}, label: "下段・分支龍尾"
           },
@@ -684,7 +685,7 @@
           // 1) Neutral L: 天翔龍烈焰波 (Horizontal Dragon Crescent Wave, Lv.1->3 multi-hit!)
           specNeutral: {
             anim: "special", startupF: 16, activeF: 5, recoveryF: 38,
-            hitstunF: 26, blockstunF: 13, dmg: 68, range: 135, kb: 270, meter: -15, lunge: 40,
+            hitstunF: 26, blockstunF: 13, dmg: 68, range: 174, hb: [14, -122, 142, -14], kb: 270, meter: -15, lunge: 40,
             level: "mid", heavy: true, specialKind: "dragonWave", superCancel: true, gemDrop: 1,
             proj: { speed: 560, dmg: 78, color: "#f97316", core: "#fef08a", r: 29, style: "flame" },
             routes: {}, label: "天翔龍烈焰波"
@@ -692,7 +693,7 @@
           // 2) Forward + L: 龍牙連射彈 (Dedicated dragon-fire cannon pose!)
           specFwd: {
             anim: "cannon", startupF: 15, activeF: 12, recoveryF: 40,
-            hitstunF: 22, blockstunF: 12, dmg: 46, range: 120, kb: 200, meter: -15, lunge: 25,
+            hitstunF: 22, blockstunF: 12, dmg: 46, range: 166, hb: [24, -140, 134, -64], kb: 200, meter: -15, lunge: 25,
             level: "mid", heavy: true, specialKind: "rapidVolley", superCancel: true, gemDrop: 1,
             routes: {}, label: "龍牙連射彈"
           },
@@ -706,7 +707,7 @@
           // 4) Back + L: 翼陣退步砲 (Anti-pressure escape! Backflips away & fires covering bolt!)
           specBack: {
             anim: "jump", startupF: 10, activeF: 7, recoveryF: 36,
-            hitstunF: 26, blockstunF: 12, dmg: 58, range: 145, kb: 360, meter: -18, lunge: -360, hop: -340,
+            hitstunF: 26, blockstunF: 12, dmg: 58, range: 140, hb: [10, -122, 108, -24], kb: 360, meter: -18, lunge: -360, hop: -340,
             level: "mid", heavy: true, specialKind: "wingRetreat", gemDrop: 1,
             routes: {}, label: "翼陣退步砲"
           },
@@ -720,7 +721,7 @@
           // Close Throw: 翼擊推離投 (Pushes rushdown attacker far away across arena!)
           throwMove: {
             anim: "guard", startupF: 10, activeF: 5, recoveryF: 35,
-            hitstunF: 32, blockstunF: 0, dmg: 82, range: 104, kb: 590, meter: 8, lunge: 30,
+            hitstunF: 32, blockstunF: 0, dmg: 82, range: 110, hb: [12, -114, 78, -24], kb: 590, meter: 8, lunge: 30,
             level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -350, gemDrop: 2,
             routes: {}, label: "翼擊推離投"
           },
@@ -745,7 +746,7 @@
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
 
-    const config = { mode: "cpu", diff: "normal", p1Char: "azure", p2Char: "golden" };
+    const config = { mode: "cpu", diff: "normal", p1Char: "azure", p2Char: "golden", showHitboxes: false };
     const keys = {};
     const inputBuf = { 0: {}, 1: {} };
     const lastTap = { p1L: 0, p1R: 0, p2L: 0, p2R: 0 };
@@ -939,6 +940,18 @@
     if ("ontouchstart" in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
       touchEl.classList.remove("hidden");
     }
+    function toggleHitboxOverlay() {
+      config.showHitboxes = !config.showHitboxes;
+      const b = document.getElementById("btn-hitbox-toggle");
+      if (b) {
+        b.textContent = config.showHitboxes ? "判定框：開" : "判定框：關";
+        b.classList.toggle("border-emerald-400", config.showHitboxes);
+        b.classList.toggle("text-emerald-300", config.showHitboxes);
+      }
+    }
+    document.getElementById("btn-hitbox-toggle").addEventListener("click", toggleHitboxOverlay);
+    window.addEventListener("keydown", e => { if (e.code === "F2") { e.preventDefault(); toggleHitboxOverlay(); } });
+
     document.getElementById("btn-touch-toggle").addEventListener("click", () => {
       touchEl.classList.toggle("hidden");
     });
@@ -1293,14 +1306,103 @@
       };
     }
 
+    // === TRUE 2D AABB HURTBOX / HITBOX / PUSHBOX ENGINE (PIXEL-MATCHED TO SPRITES) ===
+    function boxesOverlap(a, b) {
+      return !!(a && b && a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0);
+    }
+
+    function boxOverlapCenter(a, b) {
+      return {
+        x: (Math.max(a.x0, b.x0) + Math.min(a.x1, b.x1)) * 0.5,
+        y: (Math.max(a.y0, b.y0) + Math.min(a.y1, b.y1)) * 0.5
+      };
+    }
+
+    function isFighterCrouchBox(f) {
+      return f.state === "crouch" || f.state === "guard_crouch" ||
+        (f.state === "blockstun" && f.holdingCrouch) ||
+        (f.state === "attack" && f.moveData && (f.moveData.crouchAtk || f.moveData.level === "low"));
+    }
+
+    // Tight armor hurtbox (excludes trailing ponytail, outer wing tips, and extended weapon tips!)
+    function getHurtbox(f, includeInvuln = false) {
+      if (!f || f.state === "ko" || f.state === "knockdown") return null;
+      if (!includeInvuln && f.invuln > 0) return null;
+      const isBarb = f.charId === "azure";
+      const onGround = f.y >= GROUND_Y - 2;
+      let hw, topY, botY;
+      if (!onGround) {
+        hw = isBarb ? 30 : 32; topY = isBarb ? -132 : -136; botY = -24;
+      } else if (isFighterCrouchBox(f)) {
+        hw = isBarb ? 36 : 38; topY = isBarb ? -84 : -88; botY = -2;
+      } else {
+        hw = isBarb ? 32 : 34; topY = isBarb ? -126 : -130; botY = -2;
+      }
+      return { x0: f.x - hw, y0: f.y + topY, x1: f.x + hw, y1: f.y + botY };
+    }
+
+    // Inner body pushbox so characters never overlap on ground while allowing clean jump cross-ups!
+    function getPushbox(f) {
+      if (!f || f.state === "ko" || f.state === "tech" || f.projInvuln > 0) return null;
+      const onGround = f.y >= GROUND_Y - 2;
+      const crouch = onGround && isFighterCrouchBox(f);
+      const hw = onGround ? (crouch ? 30 : 28) : 24;
+      const topY = onGround ? (crouch ? -76 : -108) : -112;
+      const botY = onGround ? -4 : -28;
+      return { x0: f.x - hw, y0: f.y + topY, x1: f.x + hw, y1: f.y + botY };
+    }
+
+    // World-space attack hitbox for the fighter's current move during Active frames!
+    function getActiveHitbox(f) {
+      if (!f || f.state !== "attack" || f.movePhase !== "active" || !f.moveData) return null;
+      const mv = f.moveData;
+      if (!mv.hb || mv.dmg <= 0 || mv.ultKind === "dragonCannon") return null;
+      const specLv = getGemLevel(f.beamExp);
+      const extraR = (mv.specialKind === "shatterPalm" || mv.specialKind === "iaiDash") ? (specLv - 1) * 16 : 0;
+      const [lx0, ly0, lx1Raw, ly1] = mv.hb;
+      const lx1 = lx1Raw + extraR;
+      const xA = f.x + f.facing * lx0;
+      const xB = f.x + f.facing * lx1;
+      return {
+        x0: Math.min(xA, xB), x1: Math.max(xA, xB),
+        y0: f.y + ly0, y1: f.y + ly1,
+        level: mv.level
+      };
+    }
+
+    function getProjectileHitbox(p) {
+      const rx = p.style === "bolt" ? p.r * 1.15 : p.r * 1.0;
+      const ry = p.style === "bolt" ? p.r * 0.58 : p.r * 0.92;
+      return { x0: p.x - rx, y0: p.y - ry, x1: p.x + rx, y1: p.y + ry };
+    }
+
+    function getHazardHitbox(h) {
+      if (h.kind === "pillar") {
+        if (h.warnT > 0) return null;
+        const rx = h.r * 0.85;
+        return { x0: h.x - rx, y0: GROUND_Y - h.h, x1: h.x + rx, y1: GROUND_Y };
+      }
+      if (h.kind === "cannon") {
+        const beamLen = W + 120;
+        const x0 = h.facing === 1 ? h.x : h.x - beamLen;
+        const x1 = h.facing === 1 ? h.x + beamLen : h.x;
+        const hy = h.h * 0.78;
+        return { x0, y0: h.y - hy, x1, y1: h.y + hy };
+      }
+      return null;
+    }
+
     function isUnderThreat(f, opp) {
       const dist = Math.abs(opp.x - f.x);
-      if (opp.state === "attack" && opp.movePhase !== "recovery" && dist < 245) return true;
-      if (state.hazards.some(h => h.owner !== f.side && h.kind === "cannon")) return true;
+      if (opp.state === "attack" && opp.movePhase !== "recovery") {
+        const threatR = (opp.moveData && opp.moveData.hb) ? (opp.moveData.hb[2] + 95) : 230;
+        if (dist < threatR) return true;
+      }
+      if (state.hazards.some(h => h.owner !== f.side && (h.kind === "cannon" || (h.kind === "pillar" && Math.abs(h.x - f.x) < h.r + 58)))) return true;
       return state.projectiles.some(p => {
         if (p.owner === f.side) return false;
-        const toward = (p.vx > 0 && p.x < f.x + 30) || (p.vx < 0 && p.x > f.x - 30);
-        return toward && Math.abs(p.x - f.x) < 270;
+        const toward = (p.vx > 0 && p.x < f.x + 42) || (p.vx < 0 && p.x > f.x - 42);
+        return toward && Math.abs(p.x - f.x) < 275;
       });
     }
 
@@ -1745,11 +1847,13 @@
           if (mv.specialKind === "shatterPalm") {
             // Barbatos Neutral L: Shatter nearby enemy projectiles!
             f.projFired = true;
-            const shatterR = 165 + (specLv - 1) * 35;
-            spawnRing(f.x + f.facing * 52, f.y - 68, "#38bdf8", shatterR * 0.75);
+            const shatterBox = getActiveHitbox(f) || { x0: f.x - 160, y0: f.y - 170, x1: f.x + 160, y1: f.y - 10 };
+            const sPad = 24 + (specLv - 1) * 14;
+            const sZone = { x0: shatterBox.x0 - sPad, y0: shatterBox.y0 - sPad, x1: shatterBox.x1 + sPad, y1: shatterBox.y1 + sPad };
+            spawnRing(f.x + f.facing * 95, f.y - 84, "#38bdf8", 128 + (specLv - 1) * 22);
             for (let pi = state.projectiles.length - 1; pi >= 0; pi--) {
               const p = state.projectiles[pi];
-              if (p.owner !== f.side && Math.abs(p.x - (f.x + f.facing * 55)) < shatterR && Math.abs(p.y - (f.y - 68)) < 120) {
+              if (p.owner !== f.side && boxesOverlap(sZone, getProjectileHitbox(p))) {
                 SFX.shatter();
                 spawnSparks(p.x, p.y, "#38bdf8", 18, 360, 4.5);
                 spawnPopup(p.x, p.y - 26, "彈幕震碎!", "#38bdf8", 1.05);
@@ -1834,36 +1938,31 @@
           SFX.swing();
         }
 
-        // Melee Hitbox during Active Frames!
-        if (f.movePhase === "active" && mv.dmg > 0 && mv.ultKind !== "dragonCannon") {
-          const dx = (opp.x - f.x) * f.facing;
-          const dy = Math.abs(opp.y - f.y);
-          const extraR = (mv.specialKind === "shatterPalm" || mv.specialKind === "iaiDash") ? (specLv - 1) * 24 : 0;
-          const inRange = dx > -30 && dx < mv.range + extraR && dy < (mv.specialKind === "dpSlash" ? 175 : 122);
-
+        // True 2D AABB Melee Hitbox vs Defender Hurtbox during Active Frames!
+        const atkBox = getActiveHitbox(f);
+        const defBox = atkBox ? getHurtbox(opp) : null;
+        const inRange = !!(atkBox && defBox && boxesOverlap(atkBox, defBox));
+        if (inRange) {
+          const hitPt = boxOverlapCenter(atkBox, defBox);
           if (mv.isUlt) {
-            if (f.ultHitsLeft > 0 && f.stateT >= f.ultNextHitT && inRange) {
+            if (f.ultHitsLeft > 0 && f.stateT >= f.ultNextHitT) {
               const ultLv = getGemLevel(f.ultExp);
               const isLast = f.ultHitsLeft === 1;
               const perHitDmg = Math.round((mv.dmg * (1 + (ultLv - 1) * 0.20)) / (ultLv === 1 ? 1.4 : (ultLv === 2 ? 1.85 : 2.2)));
-              const hx = (f.x + opp.x) / 2 + f.facing * 20;
-              const hy = Math.min(f.y, opp.y) - 76;
               const res = applyHit(f, opp, {
                 dmg: perHitDmg, kb: isLast ? mv.kb : 90, hitstunF: 26, blockstunF: mv.blockstunF,
-                heavy: true, isUlt: true, level: "mid", hitX: hx, hitY: hy,
+                heavy: true, isUlt: true, level: "mid", hitX: hitPt.x, hitY: hitPt.y,
                 knockdown: isLast, launchVy: -420 - ultLv * 30, gemDrop: isLast ? mv.gemDrop : 0
               });
               if (res) f.moveContact = res;
               f.ultHitsLeft--;
               f.ultNextHitT = f.stateT + 0.085;
             }
-          } else if (!f.moveContact && inRange) {
-            const hx = (f.x + opp.x) / 2 + f.facing * 18;
-            const hy = mv.level === "low" ? opp.y - 28 : (mv.level === "high" ? opp.y - 102 : Math.min(f.y, opp.y) - 72);
+          } else if (!f.moveContact) {
             const scaledSpecialDmg = mv.specialKind ? Math.round(mv.dmg * (1 + (specLv - 1) * 0.16)) : mv.dmg;
             const res = applyHit(f, opp, {
               dmg: scaledSpecialDmg, kb: mv.kb, hitstunF: mv.hitstunF, blockstunF: mv.blockstunF,
-              heavy: mv.heavy, isUlt: false, isThrow: !!mv.isThrow, level: mv.level, hitX: hx, hitY: hy,
+              heavy: mv.heavy, isUlt: false, isThrow: !!mv.isThrow, level: mv.level, hitX: hitPt.x, hitY: hitPt.y,
               knockdown: !!mv.knockdown, launchVy: mv.launchVy, gemDrop: mv.gemDrop || 1
             });
             if (res) f.moveContact = res;
@@ -1991,17 +2090,13 @@
 
     function resolvePushbox() {
       const [a, b] = state.fighters;
-      if (!a || !b || a.state === "ko" || b.state === "ko" || a.state === "tech" || b.state === "tech") return;
-      if (a.projInvuln > 0 || b.projInvuln > 0) return; // Phase step can weave smoothly!
-      const minSep = 74;
-      const dx = b.x - a.x;
-      const dy = Math.abs(b.y - a.y);
-      if (Math.abs(dx) < minSep && dy < 95) {
-        const push = (minSep - Math.abs(dx)) * 0.5;
-        const dir = dx >= 0 ? 1 : -1;
-        a.x = Math.max(STAGE_MIN_X, a.x - dir * push);
-        b.x = Math.min(STAGE_MAX_X, b.x + dir * push);
-      }
+      const pa = getPushbox(a), pb = getPushbox(b);
+      if (!pa || !pb || !boxesOverlap(pa, pb)) return;
+      const overlapX = Math.min(pa.x1, pb.x1) - Math.max(pa.x0, pb.x0);
+      const push = overlapX * 0.5;
+      const dir = b.x >= a.x ? 1 : -1;
+      a.x = Math.max(STAGE_MIN_X, a.x - dir * push);
+      b.x = Math.min(STAGE_MAX_X, b.x + dir * push);
     }
 
     function updateProjectiles(dt) {
@@ -2046,13 +2141,16 @@
 
         const opp = state.fighters[p.owner === 0 ? 1 : 0];
         const att = state.fighters[p.owner];
-        if (opp && opp.state !== "ko" && opp.projInvuln <= 0 && p.hitCool <= 0 && Math.abs(p.x - opp.x) < p.r + 36 && Math.abs(p.y - (opp.y - 68)) < p.r + 52) {
+        const pBox = getProjectileHitbox(p);
+        const oppHurt = (opp && opp.projInvuln <= 0 && p.hitCool <= 0) ? getHurtbox(opp) : null;
+        if (oppHurt && boxesOverlap(pBox, oppHurt)) {
+          const pt = boxOverlapCenter(pBox, oppHurt);
           const isFinalHit = p.hitsLeft <= 1;
           const perDmg = Math.round(p.dmg / (p.lv === 1 ? 1 : (p.lv === 2 ? 1.65 : 2.1)));
           applyHit(att, opp, {
             dmg: perDmg, kb: isFinalHit ? (240 + p.lv * 50) : 95,
             hitstunF: 22, blockstunF: 13, heavy: true, isUlt: false,
-            level: p.vy > 180 ? "high" : "mid", hitX: p.x, hitY: p.y,
+            level: p.vy > 180 ? "high" : "mid", hitX: pt.x, hitY: pt.y,
             knockdown: isFinalHit && p.lv >= 2, launchVy: -310, gemDrop: isFinalHit ? 1 : 0
           });
           p.hitsLeft--; p.hitCool = 0.08;
@@ -2081,11 +2179,14 @@
             }
           } else {
             h.activeT -= dt;
-            if (!h.hitDone && opp && opp.state !== "ko" && Math.abs(opp.x - h.x) < h.r + 22 && opp.y > GROUND_Y - h.h) {
+            const hBox = getHazardHitbox(h);
+            const oppHurt = !h.hitDone ? getHurtbox(opp) : null;
+            if (hBox && oppHurt && boxesOverlap(hBox, oppHurt)) {
+              const pt = boxOverlapCenter(hBox, oppHurt);
               h.hitDone = true;
               applyHit(att, opp, {
                 dmg: h.dmg, kb: 220, hitstunF: 30, blockstunF: 14,
-                heavy: true, isUlt: false, level: "mid", hitX: opp.x, hitY: opp.y - 68,
+                heavy: true, isUlt: false, level: "mid", hitX: pt.x, hitY: pt.y,
                 knockdown: true, launchVy: -420, gemDrop: 2
               });
             }
@@ -2094,14 +2195,15 @@
         } else if (h.kind === "cannon") {
           h.activeT -= dt;
           h.nextHitT -= dt;
-          if (h.hitsLeft > 0 && h.nextHitT <= 0 && opp && opp.state !== "ko") {
-            const ahead = (opp.x - h.x) * h.facing > -20;
-            const inBeamY = Math.abs((opp.y - 68) - h.y) < h.h * 0.72 + 45;
-            if (ahead && inBeamY) {
+          if (h.hitsLeft > 0 && h.nextHitT <= 0) {
+            const hBox = getHazardHitbox(h);
+            const oppHurt = getHurtbox(opp);
+            if (hBox && oppHurt && boxesOverlap(hBox, oppHurt)) {
+              const pt = boxOverlapCenter(hBox, oppHurt);
               const isLast = h.hitsLeft === 1;
               applyHit(att, opp, {
                 dmg: h.dmg, kb: isLast ? 540 : 120, hitstunF: 28, blockstunF: 16,
-                heavy: true, isUlt: true, level: "mid", hitX: opp.x, hitY: h.y,
+                heavy: true, isUlt: true, level: "mid", hitX: pt.x, hitY: pt.y,
                 knockdown: isLast, launchVy: -420, gemDrop: isLast ? 3 : 0
               });
               h.hitsLeft--;
@@ -2479,8 +2581,9 @@
           ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 5.5;
           ctx.beginPath(); ctx.arc(10, -96, 62, -Math.PI * 0.75, Math.PI * 0.18); ctx.stroke();
         } else if (mv.level === "low") {
+          const rx = mv.hb ? Math.max(38, (mv.hb[2] - 42) * 0.72) : 64;
           ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5.5;
-          ctx.beginPath(); ctx.ellipse(24, -18, 74, 16, 0, -Math.PI * 0.2, Math.PI * 0.85); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(rx * 0.35, -18, rx, 14, 0, -Math.PI * 0.2, Math.PI * 0.85); ctx.stroke();
         } else if (mv.specialKind === "dpSlash") {
           // Swirling Rising Dragon Tornado Sword Vortex!
           const ph = performance.now() * 0.03;
@@ -2775,6 +2878,59 @@
       }
     }
 
+
+    function drawHitboxesOverlay() {
+      if (!config.showHitboxes) return;
+      ctx.save();
+      ctx.lineWidth = 2;
+      ctx.font = "700 10px ui-monospace, monospace";
+      ctx.textAlign = "left";
+
+      const drawBox = (b, fill, stroke, label, dashed = false) => {
+        if (!b) return;
+        const bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+        ctx.save();
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.fillRect(b.x0, b.y0, bw, bh);
+        ctx.strokeRect(b.x0, b.y0, bw, bh);
+        if (label) {
+          ctx.setLineDash([]);
+          ctx.fillStyle = stroke;
+          ctx.fillText(label, b.x0 + 3, b.y0 + 11);
+        }
+        ctx.restore();
+      };
+
+      for (const f of state.fighters) {
+        // Pushbox (Yellow)
+        drawBox(getPushbox(f), "rgba(250, 204, 21, 0.14)", "rgba(250, 204, 21, 0.85)", null, false);
+        // Hurtbox (Green, or dashed Cyan when invulnerable, dashed Violet when proj-invuln)
+        const hb = getHurtbox(f, true);
+        if (hb) {
+          if (f.invuln > 0) drawBox(hb, "rgba(56, 189, 248, 0.14)", "#38bdf8", "無敵", true);
+          else if (f.projInvuln > 0) drawBox(hb, "rgba(192, 132, 252, 0.16)", "#c084fc", "穿波無敵", true);
+          else drawBox(hb, "rgba(34, 197, 94, 0.20)", "#22c55e", `受擊 P${f.side + 1}`, false);
+        }
+        // Active Attack Hitbox (Red)
+        const ab = getActiveHitbox(f);
+        if (ab) {
+          const lvTxt = ab.level === "high" ? "上段" : (ab.level === "low" ? "下段" : (ab.level === "throw" ? "投技" : "中段"));
+          drawBox(ab, "rgba(239, 68, 68, 0.30)", "#ef4444", `攻擊:${lvTxt}`, false);
+        }
+      }
+      // Projectile & Hazard Hitboxes (Red)
+      for (const p of state.projectiles) {
+        drawBox(getProjectileHitbox(p), "rgba(239, 68, 68, 0.28)", "#f87171", "飛彈", false);
+      }
+      for (const h of state.hazards) {
+        const hb = getHazardHitbox(h);
+        if (hb) drawBox(hb, "rgba(239, 68, 68, 0.26)", "#fb923c", h.kind === "cannon" ? "光束炮" : "火柱", false);
+      }
+      ctx.restore();
+    }
+
     function render(t) {
       ctx.clearRect(0, 0, W, H);
       ctx.save();
@@ -2793,6 +2949,7 @@
       drawHazards();
       drawProjectiles();
       drawParticlesAndPopups();
+      drawHitboxesOverlay();
       ctx.restore();
 
       if (state.phase !== "menu") {
