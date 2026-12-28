@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>機甲無雙：武者巴巴托斯 vs 天翔龍孔明 — SD FIGHTER</title>
+  <title>機甲無雙：SD 格鬥無雙 — 巴巴托斯 × 孔明 × 赤焰呂布</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -128,8 +128,8 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-2.5 h-6 rounded-sm bg-sky-500 shrink-0"></div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">機甲無雙：武者巴巴托斯 vs 天翔龍孔明</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">近戰突進 vs 遠戰彈幕・方向必殺 5 招＋破防投・寶石 Lv.1–3・Touch 搖桿</p>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">機甲無雙：巴巴托斯 × 天翔龍孔明 × 赤焰呂布</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">近戰突進 × 遠戰彈幕 × 重型霸體近戰・各 5 招方向必殺＋破防投・像素判定框</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
@@ -149,12 +149,12 @@
         <canvas id="game-canvas" width="960" height="540" class="w-full h-full"></canvas>
 
         <!-- Start / Character Select Overlay -->
-        <div id="overlay-menu" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/84 backdrop-blur-sm z-20 overflow-y-auto">
-          <div class="w-full max-w-2xl rounded-xl border border-slate-700/80 bg-slate-900/95 text-slate-100 p-4 sm:p-5 space-y-3.5 shadow-2xl">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div id="overlay-menu" class="absolute inset-0 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/84 backdrop-blur-sm z-20 overflow-y-auto">
+          <div class="w-full max-w-3xl rounded-xl border border-slate-700/80 bg-slate-900/95 text-slate-100 p-3.5 sm:p-4 space-y-2.5 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <div>
-                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">SD FIGHTER — MELEE VS ZONER</div>
-                <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">選擇模式與機體</h2>
+                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">SD FIGHTER — 3 FIGHTERS ROSTER</div>
+                <h2 class="text-base sm:text-xl font-black tracking-tight text-white">選擇模式與機體</h2>
               </div>
               <div class="flex gap-1.5" id="mode-tabs">
                 <button data-mode="cpu" class="mode-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-500 text-slate-950 cursor-pointer">1P vs CPU</button>
@@ -163,30 +163,39 @@
               </div>
             </div>
 
-            <!-- Fighter Selection Grid -->
+            <!-- Fighter Selection Grid (3 Fighters!) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <!-- P1 Picker -->
-              <div class="space-y-2">
+              <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-bold">
                   <span class="text-sky-400">PLAYER 1 機體</span>
                   <span id="p1-pick-label" class="text-slate-300">武者巴巴托斯（近戰型）</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-side="p1" data-char="azure" class="fighter-card selected-p1 rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
+                <div class="grid grid-cols-1 gap-1.5">
+                  <button type="button" data-side="p1" data-char="azure" class="fighter-card selected-p1 rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
                       <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯</div>
-                        <div class="text-xs text-sky-300 truncate">近戰・突進／升龍／穿波</div>
+                        <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯 <span class="text-sky-400 font-bold">近戰突進</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">高機動・震波消彈／居合突進／穿波閃步</div>
                       </div>
                     </div>
                   </button>
-                  <button type="button" data-side="p1" data-char="golden" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
+                  <button type="button" data-side="p1" data-char="crimson" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-rose-500/50 shrink-0" data-char="crimson" width="64" height="64"></canvas>
                       <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-white truncate">天翔龍孔明</div>
-                        <div class="text-xs text-amber-300 truncate">遠戰・火波／火柱／巨炮</div>
+                        <div class="text-xs font-extrabold text-white truncate">赤焰呂布 <span class="text-rose-400 font-bold">霸體近戰</span> <span class="ml-1 px-1 py-0.2 rounded bg-rose-500/25 text-rose-300 text-[10px]">NEW</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">長戟高血・霸體衝拳／旋風碎彈／破防指令投</div>
+                      </div>
+                    </div>
+                  </button>
+                  <button type="button" data-side="p1" data-char="golden" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white truncate">天翔龍孔明 <span class="text-amber-400 font-bold">遠戰彈幕</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">多軌控場・烈焰波／火柱／退步砲／巨炮</div>
                       </div>
                     </div>
                   </button>
@@ -194,27 +203,36 @@
               </div>
 
               <!-- P2 Picker -->
-              <div class="space-y-2">
+              <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-bold">
                   <span id="p2-role-title" class="text-amber-400">CPU 對手</span>
                   <span id="p2-pick-label" class="text-slate-300">天翔龍孔明（遠戰型）</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-side="p2" data-char="azure" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
+                <div class="grid grid-cols-1 gap-1.5">
+                  <button type="button" data-side="p2" data-char="azure" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="azure" width="64" height="64"></canvas>
                       <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯</div>
-                        <div class="text-xs text-sky-300 truncate">近戰・突進連段壓制</div>
+                        <div class="text-xs font-extrabold text-white truncate">武者巴巴托斯 <span class="text-sky-400 font-bold">近戰突進</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">高速連段・近身擇防壓制</div>
                       </div>
                     </div>
                   </button>
-                  <button type="button" data-side="p2" data-char="golden" class="fighter-card selected-p2 rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-left cursor-pointer">
+                  <button type="button" data-side="p2" data-char="crimson" class="fighter-card rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <canvas class="port-preview w-12 h-12 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-rose-500/50 shrink-0" data-char="crimson" width="64" height="64"></canvas>
                       <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-white truncate">天翔龍孔明</div>
-                        <div class="text-xs text-amber-300 truncate">遠戰・多軌彈幕控場</div>
+                        <div class="text-xs font-extrabold text-white truncate">赤焰呂布 <span class="text-rose-400 font-bold">霸體近戰</span> <span class="ml-1 px-1 py-0.2 rounded bg-rose-500/25 text-rose-300 text-[10px]">NEW</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">方天畫戟・霸體衝拳硬扛彈幕／指令擒拿</div>
+                      </div>
+                    </div>
+                  </button>
+                  <button type="button" data-side="p2" data-char="golden" class="fighter-card selected-p2 rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <canvas class="port-preview w-10 h-10 rounded-md bg-slate-950/90 border border-slate-700 shrink-0" data-char="golden" width="64" height="64"></canvas>
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white truncate">天翔龍孔明 <span class="text-amber-400 font-bold">遠戰彈幕</span></div>
+                        <div class="text-[11px] text-slate-300 truncate">遠程壓制・連射彈與火柱封鎖</div>
                       </div>
                     </div>
                   </button>
@@ -223,9 +241,10 @@
             </div>
 
             <!-- Archetype Quick Summary -->
-            <div class="rounded-lg bg-slate-800/70 border border-slate-700/70 px-3 py-2 text-xs text-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              <span><strong class="text-sky-400">武者巴巴托斯（近戰）</strong>：中立<code class="text-white">L</code>震波消彈・<code class="text-white">前L</code>居合突進・<code class="text-white">下L</code>無敵升龍・<code class="text-white">後L</code>穿波閃步・<code class="text-white">空L</code>急降斬</span>
-              <span><strong class="text-amber-400">天翔龍孔明（遠戰）</strong>：中立<code class="text-white">L</code>烈焰波・<code class="text-white">前L</code>連射彈・<code class="text-white">下L</code>地面火柱・<code class="text-white">後L</code>翼陣退步砲・<code class="text-white">空L</code>斜射彈</span>
+            <div class="rounded-lg bg-slate-800/70 border border-slate-700/70 px-3 py-1.5 text-[11px] text-slate-300 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <span><strong class="text-sky-400">巴巴托斯（快攻近戰）</strong>：<code class="text-white">L</code>震波・<code class="text-white">前L</code>居合・<code class="text-white">下L</code>升龍・<code class="text-white">後L</code>穿波・<code class="text-white">空L</code>急降</span>
+              <span><strong class="text-rose-400">赤焰呂布（霸體近戰）</strong>：<code class="text-white">L</code>旋風碎彈・<code class="text-white">前L</code>霸體衝拳・<code class="text-white">下L</code>昇龍戟・<code class="text-white">後L</code>指令投・<code class="text-white">空L</code>斷空落</span>
+              <span><strong class="text-amber-400">天翔龍孔明（遠戰）</strong>：<code class="text-white">L</code>烈焰波・<code class="text-white">前L</code>連射・<code class="text-white">下L</code>火柱・<code class="text-white">後L</code>退步砲・<code class="text-white">空L</code>斜射</span>
             </div>
 
             <!-- Difficulty & Start Row -->
@@ -244,13 +263,13 @@
         </div>
 
         <!-- Move List Overlay Modal -->
-        <div id="overlay-movelist" class="hidden absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/88 backdrop-blur-sm z-30 overflow-y-auto">
-          <div class="w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-900/98 text-slate-100 p-4 sm:p-5 space-y-3 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div id="overlay-movelist" class="hidden absolute inset-0 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/88 backdrop-blur-sm z-30 overflow-y-auto">
+          <div class="w-full max-w-4xl rounded-xl border border-slate-700 bg-slate-900/98 text-slate-100 p-3.5 sm:p-4 space-y-2.5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h2 class="text-base sm:text-lg font-black text-white">完整招式表（指令以面向右側為例）</h2>
               <button id="btn-close-movelist" type="button" class="px-3 py-1 text-xs font-bold rounded-md bg-slate-800 border border-slate-700 hover:bg-slate-700 cursor-pointer">關閉</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <div class="rounded-lg border border-sky-500/30 bg-slate-950/60 p-3 space-y-1.5">
                 <div class="font-black text-sky-400 text-sm">武者巴巴托斯 — 近戰突進型</div>
                 <div><strong>J→J→J→J</strong>：四段 Flash 連斬（終結擊飛）</div>
@@ -276,6 +295,19 @@
                 <div><strong>空中 + L</strong>：天翔斜射龍彈（滯空向斜下 45° 射擊）</div>
                 <div><strong>貼身 J+K / 投</strong>：翼擊推離投（破防並大幅吹飛對手）</div>
                 <div><strong>U（滿氣）</strong>：奧義・龍神焚天炮（<span class="text-amber-300">全畫面貫穿巨炮</span>）</div>
+              </div>
+              <div class="rounded-lg border border-rose-500/35 bg-slate-950/60 p-3 space-y-1.5">
+                <div class="font-black text-rose-400 text-sm">赤焰呂布 — 重型霸體近戰</div>
+                <div><strong>J→J→J→J</strong>：長戟刺→橫掃→霸拳→破軍劈斬</div>
+                <div><strong>J→J→K / 前+K</strong>：上段・霸王裂地斬（紅閃・破蹲防）</div>
+                <div><strong>J→J→↓K / ↓+K</strong>：下段・赤焰掃堂戟（綠閃・破站防）</div>
+                <div><strong>L（中立）</strong>：方天旋風戟（雙側多段炎風・<span class="text-rose-300">捲碎對手飛彈</span>）</div>
+                <div><strong>前 + L</strong>：赤兔霸體衝拳（<span class="text-rose-300">霸體硬扛 1 擊</span>強行突進重拳）</div>
+                <div><strong>下 + L</strong>：霸王昇龍戟（<span class="text-rose-300">對空無敵反擊</span>・大範圍上挑）</div>
+                <div><strong>後 + L</strong>：鬼神擒拿投（<span class="text-rose-300">中距破防指令投</span>・強抓龜防）</div>
+                <div><strong>空中 + L</strong>：飛將斷空落（斜下高速重戟墜劈）</div>
+                <div><strong>貼身 J+K / 投</strong>：鬼神破甲投（高傷破防摔投）</div>
+                <div><strong>U（滿氣）</strong>：奧義・無雙赤焰天戟（旋風連斬＋赤焰劈空）</div>
               </div>
             </div>
             <div class="text-xs text-slate-400">
@@ -368,15 +400,16 @@
     "use strict";
 
     // === EMBEDDED SPRITE ASSETS (INJECTED AT BUILD) ===
-    const SPRITE_META = {"p1":{"w":1234,"h":1973,"anims":{"idle":[[178,1377,150,135,-57,-133],[630,1377,158,130,-63,-128],[790,1377,147,130,-52,-128],[330,1377,150,135,-57,-133],[939,1377,157,129,-62,-127],[482,1377,146,131,-51,-129]],"run":[[515,1642,112,115,-65,-113],[900,1642,128,110,-80,-112],[481,1763,137,107,-90,-111],[1030,1642,131,110,-81,-111],[340,1763,139,108,-90,-112],[766,1642,132,111,-81,-111],[629,1642,135,113,-83,-113]],"guard":[[901,1763,139,98,-88,-92],[2,1874,138,97,-93,-92],[142,1874,136,95,-96,-91]],"slash1":[[204,919,112,155,-54,-172],[791,1077,210,146,-51,-177],[495,1077,294,149,-142,-161],[209,1077,284,151,-132,-164],[902,919,290,152,-140,-165]],"slash2":[[2,1077,205,152,-137,-169],[1003,1077,224,144,-57,-174],[318,919,281,154,-126,-163],[601,919,299,153,-148,-161],[146,1231,229,142,-165,-151]],"slash3":[[377,1231,152,142,-86,-154],[2,551,311,193,-133,-164],[601,551,336,175,-161,-151],[898,1231,334,136,-168,-119],[206,1642,205,117,-134,-108]],"kick":[[220,1515,104,124,-55,-124],[531,1231,189,142,-68,-142],[405,746,205,166,-67,-166],[2,746,206,171,-64,-171],[722,1231,174,141,-62,-141],[612,746,205,165,-65,-165],[2,1377,174,136,-55,-136],[709,1515,130,122,-57,-122]],"palm":[[413,1642,100,116,-57,-116],[2,1763,122,109,-57,-109],[2,919,200,156,-64,-152],[430,317,256,231,-76,-191],[2,317,313,232,-88,-188],[939,317,291,209,-71,-177],[315,551,284,183,-76,-164]],"ult":[[1098,1377,110,129,-57,-110],[2,1642,202,119,-78,-113],[781,317,156,214,-48,-211],[688,317,91,231,-53,-227],[317,317,111,232,-51,-227],[504,2,192,309,-52,-227],[2,2,234,313,-56,-227],[238,2,264,313,-66,-225],[698,2,295,274,-81,-185],[210,746,193,170,-67,-107]],"hit":[[2,1231,142,144,-63,-138],[841,1515,138,122,-68,-110],[760,1763,139,100,-82,-92]],"jump":[[126,1763,105,109,-63,-107],[2,1515,107,125,-57,-123],[572,1515,135,123,-66,-121],[819,746,148,159,-69,-157],[620,1763,138,102,-74,-100]],"dp":[[233,1763,105,109,-63,-94],[939,551,96,174,-48,-174],[1037,551,96,174,-48,-174],[969,746,148,159,-69,-151]],"dive":[[111,1515,107,125,-57,-159],[326,1515,121,124,-60,-124],[449,1515,121,124,-60,-124],[1042,1763,139,98,-88,-92]],"win":[[981,1515,107,122,-64,-122]]}},"p2":{"w":1258,"h":1422,"anims":{"idle":[[928,182,202,146,-103,-143],[2,339,201,146,-103,-143],[411,339,203,144,-105,-143],[205,339,204,145,-106,-142],[2,487,205,143,-106,-141],[616,339,204,144,-105,-142],[822,339,203,144,-105,-142]],"run":[[521,772,176,131,-110,-129],[346,772,173,132,-91,-130],[892,632,166,134,-90,-132],[1027,339,169,144,-84,-142],[209,487,187,143,-83,-141],[854,487,196,139,-77,-137]],"jump":[[173,182,207,152,-117,-150],[645,487,207,140,-112,-138],[699,772,146,131,-108,-129],[370,1040,136,126,-101,-124],[477,1171,128,123,-92,-120]],"guard":[[2,182,169,155,-91,-153],[1052,487,181,138,-97,-135],[847,772,176,131,-110,-129]],"slash1":[[2,908,202,130,-69,-128],[1060,632,176,134,-106,-131],[982,2,172,161,-93,-158],[826,2,154,164,-72,-161],[2,772,148,134,-75,-131]],"slash2":[[152,772,192,133,-79,-131],[508,1040,183,125,-76,-122],[607,1171,180,123,-74,-121],[789,1171,179,123,-73,-121],[970,1171,172,123,-66,-121],[363,1297,176,122,-70,-120],[693,1040,188,124,-69,-121]],"special":[[2,1297,178,123,-73,-121],[541,1297,176,122,-70,-120],[883,1040,188,124,-69,-121],[596,908,234,129,-109,-127],[162,632,234,135,-115,-133],[832,908,234,129,-116,-126]],"ult":[[206,908,190,130,-80,-127],[1068,908,188,129,-76,-126],[2,1040,180,129,-69,-126],[184,1040,184,128,-73,-126],[398,908,196,130,-71,-127],[398,632,245,135,-114,-133],[398,487,245,141,-120,-139],[645,632,245,135,-121,-132]],"hit":[[719,1297,252,121,-142,-119],[2,632,158,138,-66,-136],[634,2,190,165,-92,-163]],"lowSweep":[[1073,1040,167,124,-104,-122],[2,1171,151,124,-72,-124],[155,1171,151,124,-72,-124],[308,1171,167,124,-104,-122]],"summon":[[1025,772,176,131,-110,-129],[2,2,156,178,-97,-177],[160,2,156,178,-97,-177],[318,2,156,178,-97,-177]],"cannon":[[182,1297,179,123,-73,-121],[382,182,180,152,-62,-151],[564,182,180,152,-62,-151],[746,182,180,152,-62,-151]],"win":[[476,2,156,178,-97,-177]]}}};
-    const SPRITE_URIS = {"p1":"assets/p1_atlas.webp","p2":"assets/p2_atlas.webp","portraits":"assets/portraits.webp","cutinP1":"assets/cutin_p1.webp","cutinP2":"assets/cutin_p2.webp","fxExplosion":"assets/fx_explosion.webp"};
+    const SPRITE_META = {"p1":{"w":1234,"h":1973,"anims":{"idle":[[178,1377,150,135,-57,-133],[630,1377,158,130,-63,-128],[790,1377,147,130,-52,-128],[330,1377,150,135,-57,-133],[939,1377,157,129,-62,-127],[482,1377,146,131,-51,-129]],"run":[[515,1642,112,115,-65,-113],[900,1642,128,110,-80,-112],[481,1763,137,107,-90,-111],[1030,1642,131,110,-81,-111],[340,1763,139,108,-90,-112],[766,1642,132,111,-81,-111],[629,1642,135,113,-83,-113]],"guard":[[901,1763,139,98,-88,-92],[2,1874,138,97,-93,-92],[142,1874,136,95,-96,-91]],"slash1":[[204,919,112,155,-54,-172],[791,1077,210,146,-51,-177],[495,1077,294,149,-142,-161],[209,1077,284,151,-132,-164],[902,919,290,152,-140,-165]],"slash2":[[2,1077,205,152,-137,-169],[1003,1077,224,144,-57,-174],[318,919,281,154,-126,-163],[601,919,299,153,-148,-161],[146,1231,229,142,-165,-151]],"slash3":[[377,1231,152,142,-86,-154],[2,551,311,193,-133,-164],[601,551,336,175,-161,-151],[898,1231,334,136,-168,-119],[206,1642,205,117,-134,-108]],"kick":[[220,1515,104,124,-55,-124],[531,1231,189,142,-68,-142],[405,746,205,166,-67,-166],[2,746,206,171,-64,-171],[722,1231,174,141,-62,-141],[612,746,205,165,-65,-165],[2,1377,174,136,-55,-136],[709,1515,130,122,-57,-122]],"palm":[[413,1642,100,116,-57,-116],[2,1763,122,109,-57,-109],[2,919,200,156,-64,-152],[430,317,256,231,-76,-191],[2,317,313,232,-88,-188],[939,317,291,209,-71,-177],[315,551,284,183,-76,-164]],"ult":[[1098,1377,110,129,-57,-110],[2,1642,202,119,-78,-113],[781,317,156,214,-48,-211],[688,317,91,231,-53,-227],[317,317,111,232,-51,-227],[504,2,192,309,-52,-227],[2,2,234,313,-56,-227],[238,2,264,313,-66,-225],[698,2,295,274,-81,-185],[210,746,193,170,-67,-107]],"hit":[[2,1231,142,144,-63,-138],[841,1515,138,122,-68,-110],[760,1763,139,100,-82,-92]],"jump":[[126,1763,105,109,-63,-107],[2,1515,107,125,-57,-123],[572,1515,135,123,-66,-121],[819,746,148,159,-69,-157],[620,1763,138,102,-74,-100]],"dp":[[233,1763,105,109,-63,-94],[939,551,96,174,-48,-174],[1037,551,96,174,-48,-174],[969,746,148,159,-69,-151]],"dive":[[111,1515,107,125,-57,-159],[326,1515,121,124,-60,-124],[449,1515,121,124,-60,-124],[1042,1763,139,98,-88,-92]],"win":[[981,1515,107,122,-64,-122]]}},"p2":{"w":1258,"h":1422,"anims":{"idle":[[928,182,202,146,-103,-143],[2,339,201,146,-103,-143],[411,339,203,144,-105,-143],[205,339,204,145,-106,-142],[2,487,205,143,-106,-141],[616,339,204,144,-105,-142],[822,339,203,144,-105,-142]],"run":[[521,772,176,131,-110,-129],[346,772,173,132,-91,-130],[892,632,166,134,-90,-132],[1027,339,169,144,-84,-142],[209,487,187,143,-83,-141],[854,487,196,139,-77,-137]],"jump":[[173,182,207,152,-117,-150],[645,487,207,140,-112,-138],[699,772,146,131,-108,-129],[370,1040,136,126,-101,-124],[477,1171,128,123,-92,-120]],"guard":[[2,182,169,155,-91,-153],[1052,487,181,138,-97,-135],[847,772,176,131,-110,-129]],"slash1":[[2,908,202,130,-69,-128],[1060,632,176,134,-106,-131],[982,2,172,161,-93,-158],[826,2,154,164,-72,-161],[2,772,148,134,-75,-131]],"slash2":[[152,772,192,133,-79,-131],[508,1040,183,125,-76,-122],[607,1171,180,123,-74,-121],[789,1171,179,123,-73,-121],[970,1171,172,123,-66,-121],[363,1297,176,122,-70,-120],[693,1040,188,124,-69,-121]],"special":[[2,1297,178,123,-73,-121],[541,1297,176,122,-70,-120],[883,1040,188,124,-69,-121],[596,908,234,129,-109,-127],[162,632,234,135,-115,-133],[832,908,234,129,-116,-126]],"ult":[[206,908,190,130,-80,-127],[1068,908,188,129,-76,-126],[2,1040,180,129,-69,-126],[184,1040,184,128,-73,-126],[398,908,196,130,-71,-127],[398,632,245,135,-114,-133],[398,487,245,141,-120,-139],[645,632,245,135,-121,-132]],"hit":[[719,1297,252,121,-142,-119],[2,632,158,138,-66,-136],[634,2,190,165,-92,-163]],"lowSweep":[[1073,1040,167,124,-104,-122],[2,1171,151,124,-72,-124],[155,1171,151,124,-72,-124],[308,1171,167,124,-104,-122]],"summon":[[1025,772,176,131,-110,-129],[2,2,156,178,-97,-177],[160,2,156,178,-97,-177],[318,2,156,178,-97,-177]],"cannon":[[182,1297,179,123,-73,-121],[382,182,180,152,-62,-151],[564,182,180,152,-62,-151],[746,182,180,152,-62,-151]],"win":[[476,2,156,178,-97,-177]]}},"p3":{"w":1024,"h":760,"anims":{"idle":[[352,185,171,148,-62,-143],[352,185,171,148,-62,-143],[527,185,171,146,-63,-141],[527,185,171,146,-63,-141]],"run":[[177,185,171,149,-98,-142],[177,185,171,149,-98,-142]],"jump":[[464,4,147,158,-85,-156],[464,4,147,158,-85,-156]],"guard":[[702,185,175,144,-62,-139],[702,185,175,144,-62,-139]],"crouch":[[151,342,167,142,-77,-132],[151,342,167,142,-77,-132]],"hit":[[4,342,143,143,-83,-133],[4,342,143,143,-83,-133]],"win":[[4,4,142,177,-77,-171]],"slash1":[[4,489,155,135,-106,-132],[163,489,191,135,-67,-131],[163,489,191,135,-67,-131],[163,489,191,135,-67,-131],[716,489,185,133,-71,-128]],"slash2":[[4,489,155,135,-106,-132],[358,489,182,134,-88,-129],[358,489,182,134,-88,-129],[358,489,182,134,-88,-129],[352,185,171,148,-62,-143]],"punch":[[4,489,155,135,-106,-132],[468,342,163,139,-84,-135],[468,342,163,139,-84,-135],[468,342,163,139,-84,-135],[352,185,171,148,-62,-143]],"slam":[[615,4,136,155,-86,-151],[615,4,136,155,-86,-151],[635,342,161,139,-83,-131],[635,342,161,139,-83,-131],[352,185,171,148,-62,-143]],"lowThrust":[[151,342,167,142,-77,-132],[4,628,165,128,-67,-123],[4,628,165,128,-67,-123],[151,342,167,142,-77,-132]],"lowSweep":[[151,342,167,142,-77,-132],[4,628,165,128,-67,-123],[4,628,165,128,-67,-123],[322,342,142,140,-68,-127],[151,342,167,142,-77,-132]],"spin":[[4,489,155,135,-106,-132],[755,4,166,154,-89,-149],[544,489,168,134,-83,-129],[755,4,166,154,-89,-149],[544,489,168,134,-83,-129],[352,185,171,148,-62,-143]],"armorRush":[[173,628,166,128,-89,-122],[173,628,166,128,-89,-122],[468,342,163,139,-84,-135],[468,342,163,139,-84,-135],[352,185,171,148,-62,-143]],"dp":[[4,489,155,135,-106,-132],[150,4,151,162,-63,-160],[150,4,151,162,-63,-160],[464,4,147,158,-85,-156]],"grab":[[800,342,175,136,-88,-131],[800,342,175,136,-88,-131],[468,342,163,139,-84,-135],[635,342,161,139,-83,-131],[352,185,171,148,-62,-143]],"dive":[[464,4,147,158,-85,-156],[305,4,155,160,-81,-158],[305,4,155,160,-81,-158],[635,342,161,139,-83,-131]],"ult":[[615,4,136,155,-86,-151],[755,4,166,154,-89,-149],[544,489,168,134,-83,-129],[755,4,166,154,-89,-149],[544,489,168,134,-83,-129],[615,4,136,155,-86,-151],[4,185,169,153,-88,-143],[4,185,169,153,-88,-143],[4,4,142,177,-77,-171]]}}};
+    const SPRITE_URIS = {"p1":"assets/p1_atlas.webp","p2":"assets/p2_atlas.webp","p3":"assets/p3_atlas.webp","portraits":"assets/portraits.webp","cutinP1":"assets/cutin_p1.webp","cutinP2":"assets/cutin_p2.webp","cutinP3":"assets/cutin_p3.webp","fxExplosion":"assets/fx_explosion.webp"};
 
-    const imgs = { p1: new Image(), p2: new Image(), portraits: new Image(), cutinP1: new Image(), cutinP2: new Image(), fxExplosion: new Image() };
+    const imgs = { p1: new Image(), p2: new Image(), p3: new Image(), portraits: new Image(), cutinP1: new Image(), cutinP2: new Image(), cutinP3: new Image(), fxExplosion: new Image() };
+    const PORTRAIT_X = { azure: 0, golden: 160, crimson: 320 };
     let assetsReady = false;
     let loadedCount = 0;
     function onAssetLoad() {
       loadedCount++;
-      if (loadedCount === 6) { assetsReady = true; renderPortraits(); }
+      if (loadedCount === Object.keys(imgs).length) { assetsReady = true; renderPortraits(); }
     }
     Object.keys(imgs).forEach(k => { imgs[k].onload = onAssetLoad; imgs[k].src = SPRITE_URIS[k]; });
 
@@ -384,7 +417,7 @@
       document.querySelectorAll(".port-preview").forEach(cv => {
         const ctx2 = cv.getContext("2d");
         ctx2.clearRect(0, 0, cv.width, cv.height);
-        const sx = cv.dataset.char === "azure" ? 0 : 160;
+        const sx = PORTRAIT_X[cv.dataset.char] ?? 0;
         ctx2.drawImage(imgs.portraits, sx, 0, 160, 160, 0, 0, cv.width, cv.height);
       });
     }
@@ -733,6 +766,136 @@
             routes: {}, label: "奧義・龍神焚天炮"
           }
         }
+      },
+
+      // === 赤焰呂布：重型霸體近戰 (HEAVY BRUISER / POLEARM MELEE) ===
+      crimson: {
+        id: "crimson",
+        role: "melee",
+        roleTag: "霸體近戰",
+        name: "赤焰呂布",
+        en: "SEKITO LU BU",
+        atlasKey: "p3",
+        portX: 320,
+        accent: "#f43f5e",
+        accent2: "#ec4899",
+        speed: 252,
+        boostSpeed: 620,
+        jumpVel: -725,
+        maxHp: 1160,
+        moves: {
+          // Heavy Polearm Normals: longer reach & higher dmg, slightly heavier startup/recovery!
+          fc1: {
+            anim: "slash1", startupF: 10, activeF: 5, recoveryF: 23,
+            hitstunF: 25, blockstunF: 12, dmg: 52, range: 180, hb: [18, -112, 148, -30], kb: 155, meter: 7, lunge: 85,
+            level: "mid", heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
+            routes: { light: "fc2", heavy: "fcOH", lowHeavy: "lowH" }, label: "長戟刺"
+          },
+          fc2: {
+            anim: "slash2", startupF: 11, activeF: 5, recoveryF: 28,
+            hitstunF: 28, blockstunF: 13, dmg: 64, range: 158, hb: [14, -124, 126, -16], kb: 185, meter: 8, lunge: 115,
+            level: "mid", heavy: false, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            routes: { light: "fc3", heavy: "fcOH", lowHeavy: "fcLow" }, label: "烈焰橫掃"
+          },
+          fc3: {
+            anim: "punch", startupF: 12, activeF: 6, recoveryF: 31,
+            hitstunF: 30, blockstunF: 13, dmg: 70, range: 134, hb: [16, -116, 102, -32], kb: 215, meter: 9, lunge: 135,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 1,
+            routes: { light: "fc4", heavy: "fc4", lowHeavy: "fcLow" }, label: "霸拳重擊"
+          },
+          fc4: {
+            anim: "slam", startupF: 14, activeF: 6, recoveryF: 42,
+            hitstunF: 34, blockstunF: 13, dmg: 98, range: 146, hb: [12, -148, 114, -2], kb: 430, meter: 12, lunge: 155,
+            level: "mid", heavy: true, knockdown: true, launchVy: -400, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: {}, label: "破軍劈斬・終結"
+          },
+          midH: {
+            anim: "slash2", startupF: 15, activeF: 6, recoveryF: 37,
+            hitstunF: 29, blockstunF: 14, dmg: 86, range: 162, hb: [14, -126, 130, -16], kb: 270, meter: 10, lunge: 120,
+            level: "mid", heavy: true, blockChain: false, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: { light: "fc4" }, label: "重・方天橫掃"
+          },
+          fcOH: {
+            anim: "slam", startupF: 21, activeF: 5, recoveryF: 40,
+            hitstunF: 30, blockstunF: 13, dmg: 92, range: 146, hb: [12, -158, 114, -14], kb: 320, meter: 11, lunge: 145, hop: -220,
+            level: "high", heavy: true, knockdown: true, launchVy: -320, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: {}, label: "上段・霸王裂地斬"
+          },
+          airAtk: {
+            anim: "slash2", startupF: 9, activeF: 8, recoveryF: 16,
+            hitstunF: 25, blockstunF: 14, dmg: 68, range: 150, hb: [10, -130, 118, -12], kb: 195, meter: 8, lunge: 65,
+            level: "high", heavy: false, specialCancel: false, boostCancel: false, gemDrop: 1,
+            routes: {}, label: "空中・飛將橫斬"
+          },
+          lowL: {
+            anim: "lowThrust", startupF: 10, activeF: 5, recoveryF: 23,
+            hitstunF: 24, blockstunF: 11, dmg: 48, range: 154, hb: [16, -64, 122, -2], kb: 145, meter: 6, lunge: 75,
+            level: "low", crouchAtk: true, heavy: false, blockChain: true, specialCancel: true, boostCancel: true, gemDrop: 1,
+            routes: { light: "fc2", heavy: "lowH", lowHeavy: "lowH" }, label: "下段・低刺戟"
+          },
+          lowH: {
+            anim: "lowSweep", startupF: 16, activeF: 6, recoveryF: 41,
+            hitstunF: 31, blockstunF: 13, dmg: 82, range: 160, hb: [16, -68, 128, -2], kb: 320, meter: 10, lunge: 120,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -295, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: {}, label: "下段・赤焰掃堂戟"
+          },
+          fcLow: {
+            anim: "lowSweep", startupF: 15, activeF: 6, recoveryF: 40,
+            hitstunF: 31, blockstunF: 13, dmg: 84, range: 160, hb: [16, -68, 128, -2], kb: 335, meter: 10, lunge: 125,
+            level: "low", crouchAtk: true, heavy: true, knockdown: true, launchVy: -310, specialCancel: true, boostCancel: true, gemDrop: 2,
+            routes: {}, label: "下段・分支掃戟"
+          },
+          // === LU BU 5 UNIQUE HEAVY MELEE SPECIALS (Direction + L) ===
+          // 1) Neutral L: 方天旋風戟 (360° Multi-Hit Crimson Flame Hurricane — destroys projectiles!)
+          specNeutral: {
+            anim: "spin", startupF: 13, activeF: 16, recoveryF: 36,
+            hitstunF: 28, blockstunF: 13, dmg: 40, range: 140, hb: [-92, -148, 108, -14], kb: 270, meter: -15, lunge: 75,
+            level: "mid", heavy: true, knockdown: false, specialKind: "halberdSpin", superCancel: true, gemDrop: 2,
+            routes: {}, label: "方天旋風戟"
+          },
+          // 2) Forward + L: 赤兔霸體衝拳 (1-Hit Super Armor Dash Punch — plows through pokes & fireballs!)
+          specFwd: {
+            anim: "armorRush", startupF: 15, activeF: 10, recoveryF: 40,
+            hitstunF: 32, blockstunF: 13, dmg: 96, range: 138, hb: [14, -120, 106, -24], kb: 410, meter: -18, lunge: 540,
+            level: "mid", heavy: true, knockdown: true, launchVy: -350, specialKind: "armorRush", superCancel: true, gemDrop: 2,
+            routes: {}, label: "赤兔霸體衝拳"
+          },
+          // 3) Down + L: 霸王昇龍戟 (Invincible Anti-Air Rising Halberd DP!)
+          specDown: {
+            anim: "dp", startupF: 9, activeF: 12, recoveryF: 45,
+            hitstunF: 33, blockstunF: 12, dmg: 98, range: 142, hb: [6, -196, 110, -24], kb: 290, meter: -18, lunge: 150, hop: -520,
+            level: "mid", heavy: true, knockdown: true, launchVy: -470, specialKind: "dpSlash", superCancel: true, gemDrop: 2,
+            routes: {}, label: "霸王昇龍戟"
+          },
+          // 4) Back + L: 鬼神擒拿投 (Unblockable Lunging Command Grab — crushes turtles!)
+          specBack: {
+            anim: "grab", startupF: 12, activeF: 6, recoveryF: 40,
+            hitstunF: 34, blockstunF: 0, dmg: 108, range: 138, hb: [12, -116, 106, -22], kb: 460, meter: -15, lunge: 240,
+            level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -395, specialKind: "cmdGrab", gemDrop: 2,
+            routes: {}, label: "鬼神擒拿投"
+          },
+          // 5) Air + L: 飛將斷空落 (Diagonal Downward Halberd Meteor Drop!)
+          specAir: {
+            anim: "dive", startupF: 10, activeF: 16, recoveryF: 35,
+            hitstunF: 29, blockstunF: 13, dmg: 90, range: 126, hb: [6, -126, 94, 4], kb: 320, meter: -15, lunge: 375,
+            level: "high", heavy: true, knockdown: true, launchVy: -290, specialKind: "diveSlash", gemDrop: 2,
+            routes: {}, label: "飛將斷空落"
+          },
+          // Close Throw: 鬼神破甲投 (Highest damage close grab!)
+          throwMove: {
+            anim: "grab", startupF: 10, activeF: 5, recoveryF: 35,
+            hitstunF: 33, blockstunF: 0, dmg: 102, range: 118, hb: [12, -114, 86, -24], kb: 450, meter: 8, lunge: 45,
+            level: "throw", heavy: true, isThrow: true, knockdown: true, launchVy: -380, gemDrop: 2,
+            routes: {}, label: "鬼神破甲投"
+          },
+          // Ultimate (U — Multi-Hit Flame Hurricane into Colossal Crimson Halberd Sky-Cleave!)
+          ult: {
+            anim: "ult", startupF: 18, activeF: 16, recoveryF: 45,
+            hitstunF: 38, blockstunF: 17, dmg: 134, range: 154, hb: [-64, -178, 122, -2], kb: 540, meter: -100, lunge: 255,
+            level: "mid", heavy: true, isUlt: true, ultKind: "meleeCleave", knockdown: true, launchVy: -480, gemDrop: 3,
+            routes: {}, label: "奧義・無雙赤焰天戟"
+          }
+        }
       }
     };
 
@@ -813,6 +976,8 @@
         moveContact: null,
         extraRecoveryT: 0,
         projInvuln: 0,     // Projectile-only invulnerability (Barbatos Phase Step!)
+        armorHits: 0,      // Super Armor hits remaining (Lu Bu Crimson Armor Rush!)
+        armorFlashT: 0,    // Visual flash when absorbing a hit via Super Armor
         ultHitsLeft: 0,
         ultNextHitT: 0,
         specialStepDone: 0,
@@ -1223,6 +1388,7 @@
       f.stateT = 0;
       f.projFired = false;
       f.specialStepDone = 0;
+      f.armorHits = 0;
       f.vx = f.facing * mv.lunge;
 
       if (mv.hop && (f.y >= GROUND_Y - 1 || mv.specialKind === "dpSlash" || mv.specialKind === "wingRetreat")) {
@@ -1236,7 +1402,18 @@
       if (mv.specialKind === "dpSlash") {
         f.invuln = 0.16; // Classic invincible anti-air DP startup!
         SFX.dp();
-        spawnRing(f.x, f.y - 60, "#38bdf8", 85);
+        spawnRing(f.x, f.y - 60, f.def.accent, 88);
+      } else if (mv.specialKind === "armorRush") {
+        f.armorHits = specLv >= 3 ? 2 : 1; // Super Armor absorbs 1 hit (2 at Lv.3!)
+        SFX.dp();
+        spawnRing(f.x, f.y - 64, "#f43f5e", 92);
+        spawnPopup(f.x, f.y - 122, specLv >= 3 ? "霸體突進 ×2!" : "霸體突進!", "#fb7185", 0.96);
+      } else if (mv.specialKind === "halberdSpin") {
+        SFX.swing();
+        spawnRing(f.x, f.y - 72, "#ec4899", 96);
+      } else if (mv.specialKind === "cmdGrab") {
+        SFX.swing();
+        spawnRing(f.x, f.y - 68, "#fb923c", 72);
       } else if (mv.specialKind === "phaseStep") {
         f.projInvuln = 0.34; // Passes straight through fireballs!
         SFX.phaseStep();
@@ -1329,14 +1506,15 @@
       if (!f || f.state === "ko" || f.state === "knockdown") return null;
       if (!includeInvuln && f.invuln > 0) return null;
       const isBarb = f.charId === "azure";
+      const isLuBu = f.charId === "crimson";
       const onGround = f.y >= GROUND_Y - 2;
       let hw, topY, botY;
       if (!onGround) {
-        hw = isBarb ? 30 : 32; topY = isBarb ? -132 : -136; botY = -24;
+        hw = isLuBu ? 33 : (isBarb ? 30 : 32); topY = isLuBu ? -140 : (isBarb ? -132 : -136); botY = -24;
       } else if (isFighterCrouchBox(f)) {
-        hw = isBarb ? 36 : 38; topY = isBarb ? -84 : -88; botY = -2;
+        hw = isLuBu ? 39 : (isBarb ? 36 : 38); topY = isLuBu ? -92 : (isBarb ? -84 : -88); botY = -2;
       } else {
-        hw = isBarb ? 32 : 34; topY = isBarb ? -126 : -130; botY = -2;
+        hw = isLuBu ? 35 : (isBarb ? 32 : 34); topY = isLuBu ? -134 : (isBarb ? -126 : -130); botY = -2;
       }
       return { x0: f.x - hw, y0: f.y + topY, x1: f.x + hw, y1: f.y + botY };
     }
@@ -1358,7 +1536,7 @@
       const mv = f.moveData;
       if (!mv.hb || mv.dmg <= 0 || mv.ultKind === "dragonCannon") return null;
       const specLv = getGemLevel(f.beamExp);
-      const extraR = (mv.specialKind === "shatterPalm" || mv.specialKind === "iaiDash") ? (specLv - 1) * 16 : 0;
+      const extraR = (mv.specialKind === "shatterPalm" || mv.specialKind === "iaiDash" || mv.specialKind === "halberdSpin" || mv.specialKind === "armorRush") ? (specLv - 1) * 14 : 0;
       const [lx0, ly0, lx1Raw, ly1] = mv.hb;
       const lx1 = lx1Raw + extraR;
       const xA = f.x + f.facing * lx0;
@@ -1439,8 +1617,13 @@
       // Barbatos Anti-Projectile reactions (Phase Step or Shatter Palm!)
       const nearProj = state.projectiles.find(p => p.owner !== f.side && Math.abs(p.x - f.x) < 165);
       if (!isZoner && nearProj && f.meter >= 15 && Math.random() < dp.guardChance * 0.5) {
-        if (Math.random() < 0.55) { inp[away] = true; inp.special = true; } // 後+L Phase Step through fireball!
-        else { inp.special = true; } // 中立 L Shatter Palm!
+        if (f.charId === "crimson") {
+          if (f.meter >= 18 && Math.random() < 0.55) { inp[towards] = true; inp.special = true; } // 前+L Armor Rush through fireball!
+          else { inp.special = true; } // 中立 L Halberd Spin shatter!
+        } else {
+          if (Math.random() < 0.55) { inp[away] = true; inp.special = true; } // 後+L Phase Step through fireball!
+          else { inp.special = true; } // 中立 L Shatter Palm!
+        }
         return inp;
       }
 
@@ -1537,23 +1720,46 @@
           return inp;
         }
 
-        // MELEE RUSHDOWN (Barbatos) Gameplan
-        if (dist < 138) {
-          const r = Math.random();
-          if ((opp.state === "guard" || opp.state === "guard_crouch" || opp.state === "blockstun") && dist < 100 && r < 0.34) {
-            inp.throwBtn = true; f.aiCooldown = dp.react + 0.35;
-          } else if (r < 0.42) { inp.light = true; f.aiCooldown = dp.react + 0.22; }
-          else if (r < 0.64) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.24; }
-          else if (r < 0.82) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
-          else { inp.heavy = true; f.aiCooldown = dp.react + 0.34; }
-        } else if (dist >= 150 && dist < 340 && f.meter >= 15 && Math.random() < 0.45) {
-          inp[towards] = true; inp.special = true; // Iai Dash!
-          f.aiCooldown = dp.react + 0.55;
-        } else if (dist < 240 && Math.random() < 0.16) {
-          inp.up = true; inp[towards] = true;
-          f.aiCooldown = dp.react + 0.35;
+        // HEAVY BRUISER MELEE (Lu Bu) vs RUSHDOWN MELEE (Barbatos) Gameplan
+        const isLuBu = f.charId === "crimson";
+        if (isLuBu) {
+          if (dist < 162) {
+            const r = Math.random();
+            if ((opp.state === "guard" || opp.state === "guard_crouch" || opp.state === "blockstun") && dist < 130 && f.meter >= 15 && r < 0.45) {
+              inp[away] = true; inp.special = true; f.aiCooldown = dp.react + 0.48; // Command Grab!
+            } else if (f.meter >= 15 && dist < 125 && r < 0.28) {
+              inp.special = true; f.aiCooldown = dp.react + 0.50; // Halberd Spin!
+            } else if (r < 0.46) { inp.light = true; f.aiCooldown = dp.react + 0.25; }
+            else if (r < 0.68) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.26; }
+            else if (r < 0.84) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.38; }
+            else { inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
+          } else if (dist >= 162 && dist < 350 && f.meter >= 18 && Math.random() < 0.50) {
+            inp[towards] = true; inp.special = true; // Super Armor Rush!
+            f.aiCooldown = dp.react + 0.58;
+          } else if (dist < 250 && Math.random() < 0.14) {
+            inp.up = true; inp[towards] = true;
+            f.aiCooldown = dp.react + 0.38;
+          } else {
+            f.aiCooldown = dp.react;
+          }
         } else {
-          f.aiCooldown = dp.react;
+          if (dist < 138) {
+            const r = Math.random();
+            if ((opp.state === "guard" || opp.state === "guard_crouch" || opp.state === "blockstun") && dist < 100 && r < 0.34) {
+              inp.throwBtn = true; f.aiCooldown = dp.react + 0.35;
+            } else if (r < 0.42) { inp.light = true; f.aiCooldown = dp.react + 0.22; }
+            else if (r < 0.64) { inp.down = true; inp.light = true; f.aiCooldown = dp.react + 0.24; }
+            else if (r < 0.82) { inp[towards] = true; inp.heavy = true; f.aiCooldown = dp.react + 0.36; }
+            else { inp.heavy = true; f.aiCooldown = dp.react + 0.34; }
+          } else if (dist >= 150 && dist < 340 && f.meter >= 15 && Math.random() < 0.45) {
+            inp[towards] = true; inp.special = true; // Iai Dash!
+            f.aiCooldown = dp.react + 0.55;
+          } else if (dist < 240 && Math.random() < 0.16) {
+            inp.up = true; inp[towards] = true;
+            f.aiCooldown = dp.react + 0.35;
+          } else {
+            f.aiCooldown = dp.react;
+          }
         }
       }
       return inp;
@@ -1616,6 +1822,39 @@
         spawnRing(gx, gy, perfectGuard ? "#facc15" : "#38bdf8", perfectGuard ? 90 : 54);
         spawnPopup(gx, gy - 32, perfectGuard ? "JUST GUARD! 反擊!" : (isCrouchGuard ? `蹲擋 -${chip}` : `站擋 -${chip}`), perfectGuard ? "#facc15" : "#7dd3fc", perfectGuard ? 1.15 : 0.88);
         return "block";
+      }
+
+      // === SUPER ARMOR (霸體) — Absorbs non-throw, non-ult hits without flinching! ===
+      if (!isThrow && !isUlt && defender.state === "attack" && defender.armorHits > 0 && defender.movePhase !== "recovery") {
+        defender.armorHits--;
+        defender.armorFlashT = 0.24;
+        const armorDmg = Math.max(4, Math.round(dmg * 0.45));
+        defender.hp = Math.max(0, defender.hp - armorDmg);
+        defender.meter = Math.min(100, defender.meter + 8);
+        state.hitStop = 0.068;
+        state.shake = 5.5;
+        SFX.guard(true);
+        spawnSparks(hitX, hitY, "#f43f5e", 16, 300, 4.5);
+        spawnRing(hitX, hitY, "#fb7185", 82);
+        spawnPopup(defender.x, defender.y - 128, `霸體扛傷! -${armorDmg}`, "#fb7185", 1.06);
+        if (defender.hp <= 0) {
+          if (config.mode === "train") {
+            defender.hp = defender.def.maxHp;
+            spawnPopup(defender.x, defender.y - 110, "HP RESET", "#34d399", 1.0);
+          } else {
+            defender.state = "ko";
+            defender.armorHits = 0;
+            defender.vy = -420;
+            defender.vx = attacker.facing * 440;
+            state.phase = "ko";
+            state.phaseTimer = 1.6;
+            state.hitStop = 0.28;
+            state.shake = 18;
+            SFX.ko();
+            spawnExplosion(defender.x, defender.y - 70, 210, 0.48);
+          }
+        }
+        return "armor";
       }
 
       const isCounter = !isThrow && defender.state === "attack" && defender.movePhase === "startup";
@@ -1744,6 +1983,7 @@
       if (f.invuln > 0) f.invuln = Math.max(0, f.invuln - dt);
       if (f.projInvuln > 0) f.projInvuln = Math.max(0, f.projInvuln - dt);
       if (f.guardFlashT > 0) f.guardFlashT = Math.max(0, f.guardFlashT - dt);
+      if (f.armorFlashT > 0) f.armorFlashT = Math.max(0, f.armorFlashT - dt);
       if (f.comboTimer > 0) {
         f.comboTimer -= dt;
         if (f.comboTimer <= 0) { f.comboCount = 0; f.boostCancelsUsed = 0; }
@@ -1829,22 +2069,39 @@
         const activeEndT = (mv.startupF + mv.activeF) * F;
         const totalT = getMoveTotalDur(mv) + f.extraRecoveryT;
 
-        // Horizontal drag (keep high velocity during Iai Dash, Phase Step, Dive Slash, Wing Retreat)
-        const lowDrag = ["iaiDash", "phaseStep", "diveSlash", "wingRetreat"].includes(mv.specialKind) && f.stateT < activeEndT;
+        // Horizontal drag (keep high velocity during Dash/Rush/Dive/Retreat specials)
+        const lowDrag = ["iaiDash", "phaseStep", "diveSlash", "wingRetreat", "armorRush"].includes(mv.specialKind) && f.stateT < activeEndT;
         f.vx *= Math.pow(lowDrag ? 0.35 : 0.025, dt);
 
         if (f.stateT < startupT) f.movePhase = "startup";
         else if (f.stateT < activeEndT) f.movePhase = "active";
-        else f.movePhase = "recovery";
+        else { f.movePhase = "recovery"; f.armorHits = 0; }
 
-        // Afterimages for fast Barbatos specials
-        if (["iaiDash", "phaseStep", "dpSlash", "diveSlash"].includes(mv.specialKind) && f.movePhase !== "recovery" && Math.random() < 0.75) {
+        // Afterimages for fast specials & Lu Bu Crimson Armor Rush / Spin
+        if (["iaiDash", "phaseStep", "dpSlash", "diveSlash", "armorRush", "halberdSpin", "cmdGrab"].includes(mv.specialKind) && f.movePhase !== "recovery" && Math.random() < 0.75) {
           state.afterimages.push({ charId: f.charId, anim: f.anim, animT: f.animT, x: f.x, y: f.y, facing: f.facing, color: f.def.accent, life: 0.16, maxLife: 0.16 });
         }
 
         // === SPECIAL MOVE BEHAVIORS ON ACTIVE START ===
         if (f.stateT >= startupT && !f.projFired) {
-          if (mv.specialKind === "shatterPalm") {
+          if (mv.specialKind === "halberdSpin") {
+            // Lu Bu Neutral L: 360° Flame Halberd Hurricane shreds enemy projectiles!
+            f.projFired = true;
+            const spinBox = getActiveHitbox(f) || { x0: f.x - 115, y0: f.y - 160, x1: f.x + 115, y1: f.y - 10 };
+            const sPad = 24 + (specLv - 1) * 14;
+            const sZone = { x0: spinBox.x0 - sPad, y0: spinBox.y0 - sPad, x1: spinBox.x1 + sPad, y1: spinBox.y1 + sPad };
+            spawnRing(f.x, f.y - 84, "#ec4899", 125 + (specLv - 1) * 20);
+            for (let pi = state.projectiles.length - 1; pi >= 0; pi--) {
+              const p = state.projectiles[pi];
+              if (p.owner !== f.side && boxesOverlap(sZone, getProjectileHitbox(p))) {
+                SFX.shatter();
+                spawnSparks(p.x, p.y, "#f43f5e", 18, 360, 4.5);
+                spawnPopup(p.x, p.y - 26, "旋風碎彈!", "#fb7185", 1.05);
+                f.meter = Math.min(100, f.meter + 8);
+                state.projectiles.splice(pi, 1);
+              }
+            }
+          } else if (mv.specialKind === "shatterPalm") {
             // Barbatos Neutral L: Shatter nearby enemy projectiles!
             f.projFired = true;
             const shatterBox = getActiveHitbox(f) || { x0: f.x - 160, y0: f.y - 170, x1: f.x + 160, y1: f.y - 10 };
@@ -1938,6 +2195,19 @@
           SFX.swing();
         }
 
+        // Lu Bu Neutral+L: Multi-hit spinning flame hurricane (Lv.1=2 hits, Lv.2=3 hits, Lv.3=4 hits!)
+        if (mv.specialKind === "halberdSpin" && f.movePhase === "active") {
+          const totalSpins = specLv + 1;
+          const interval = (mv.activeF * F) / totalSpins;
+          if (f.specialStepDone < totalSpins - 1 && f.stateT >= startupT + (f.specialStepDone + 1) * interval) {
+            f.specialStepDone++;
+            f.moveContact = null; // allow next spin strike!
+            f.vx = f.facing * 120;
+            SFX.swing();
+            spawnSparks(f.x + f.facing * 24, f.y - 78, "#ec4899", 8, 220, 3.2);
+          }
+        }
+
         // True 2D AABB Melee Hitbox vs Defender Hurtbox during Active Frames!
         const atkBox = getActiveHitbox(f);
         const defBox = atkBox ? getHurtbox(opp) : null;
@@ -1959,11 +2229,15 @@
               f.ultNextHitT = f.stateT + 0.085;
             }
           } else if (!f.moveContact) {
-            const scaledSpecialDmg = mv.specialKind ? Math.round(mv.dmg * (1 + (specLv - 1) * 0.16)) : mv.dmg;
+            const isSpinLast = mv.specialKind === "halberdSpin" && f.specialStepDone >= specLv;
+            const scaledSpecialDmg = mv.specialKind ? Math.round(mv.dmg * (1 + (specLv - 1) * 0.14)) : mv.dmg;
             const res = applyHit(f, opp, {
-              dmg: scaledSpecialDmg, kb: mv.kb, hitstunF: mv.hitstunF, blockstunF: mv.blockstunF,
+              dmg: scaledSpecialDmg,
+              kb: mv.specialKind === "halberdSpin" ? (isSpinLast ? 330 : 75) : mv.kb,
+              hitstunF: mv.hitstunF, blockstunF: mv.blockstunF,
               heavy: mv.heavy, isUlt: false, isThrow: !!mv.isThrow, level: mv.level, hitX: hitPt.x, hitY: hitPt.y,
-              knockdown: !!mv.knockdown, launchVy: mv.launchVy, gemDrop: mv.gemDrop || 1
+              knockdown: !!mv.knockdown || isSpinLast, launchVy: isSpinLast ? -340 : mv.launchVy,
+              gemDrop: (mv.specialKind === "halberdSpin" && !isSpinLast) ? 0 : (mv.gemDrop || 1)
             });
             if (res) f.moveContact = res;
           }
@@ -1999,9 +2273,10 @@
         }
 
         if (f.stateT >= totalT) {
+          const crouchAnim = SPRITE_META[f.def.atlasKey].anims.crouch ? "crouch" : "guard";
           f.state = !onGround ? "jump" : (inp.down ? "crouch" : "idle");
-          f.anim = f.state === "crouch" ? "guard" : f.state;
-          f.moveKey = null; f.moveData = null; f.movePhase = "none"; f.moveContact = null; f.extraRecoveryT = 0;
+          f.anim = f.state === "crouch" ? crouchAnim : f.state;
+          f.moveKey = null; f.moveData = null; f.movePhase = "none"; f.moveContact = null; f.extraRecoveryT = 0; f.armorHits = 0;
         }
       } else {
         // === NEUTRAL / MOVEMENT / CROUCH / AUTO-GUARD / ATTACK TRIGGERS ===
@@ -2031,7 +2306,7 @@
         } else if (onGround && nowHoldingBack && isUnderThreat(f, opp)) {
           f.state = inp.down ? "guard_crouch" : "guard"; f.anim = "guard"; f.vx *= Math.pow(0.005, dt);
         } else if (onGround && inp.down) {
-          f.state = "crouch"; f.anim = "guard"; f.vx *= Math.pow(0.005, dt);
+          f.state = "crouch"; f.anim = SPRITE_META[f.def.atlasKey].anims.crouch ? "crouch" : "guard"; f.vx *= Math.pow(0.005, dt);
         } else {
           const airMult = onGround ? 1 : 0.88;
           const walkSpd = nowHoldingBack && onGround ? f.def.speed * 0.80 : f.def.speed;
@@ -2494,10 +2769,11 @@
         ctx.restore();
       }
 
-      const isCrouchingVisual =
+      const hasDedicatedCrouchArt = f.anim === "crouch" || f.anim === "lowThrust" || f.anim === "lowSweep";
+      const isCrouchingVisual = !hasDedicatedCrouchArt && (
         f.state === "crouch" || f.state === "guard_crouch" ||
         (f.state === "blockstun" && f.holdingCrouch) ||
-        (f.state === "attack" && f.moveData && f.moveData.crouchAtk);
+        (f.state === "attack" && f.moveData && f.moveData.crouchAtk));
 
       const isPunishableRecovery =
         f.state === "attack" && f.movePhase === "recovery" && f.moveData &&
@@ -2528,11 +2804,25 @@
       const scaleY = (isCrouchingVisual ? 0.94 : 1.18) * (f.jSy || 1);
       ctx.scale(scaleX, scaleY);
 
+      const armorActive = f.state === "attack" && f.armorHits > 0 && f.movePhase !== "recovery";
       if (f.mirrorAlt) ctx.filter = "hue-rotate(155deg) saturate(1.25)";
+      else if (f.armorFlashT > 0) ctx.filter = "brightness(1.75) sepia(0.35) saturate(2.2)";
+      else if (armorActive) ctx.filter = "drop-shadow(0 0 6px #f43f5e) brightness(1.12)";
       else if (f.state === "hit" && Math.floor(performance.now() / 45) % 2 === 0) ctx.filter = "brightness(1.85)";
       else if (isPunishableRecovery) ctx.filter = "brightness(0.84) saturate(0.85)";
       ctx.drawImage(img, sx, sy, sw, sh, ox, oy, sw, sh);
       ctx.restore();
+
+      // Super Armor Crimson-Gold Aura Ring!
+      if (armorActive || f.armorFlashT > 0) {
+        ctx.save();
+        const p = 0.55 + 0.45 * Math.sin(performance.now() * 0.025);
+        ctx.strokeStyle = f.armorFlashT > 0 ? "#fde047" : "#f43f5e";
+        ctx.lineWidth = f.armorFlashT > 0 ? 4.5 : 3;
+        ctx.globalAlpha = 0.5 + p * 0.4;
+        ctx.beginPath(); ctx.ellipse(f.x, f.y - 68, 46 + p * 8, 66 + p * 6, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
 
       // Startup Telegraph Glint for Overhead (紅) & Low Sweep (綠)!
       if (f.state === "attack" && f.movePhase === "startup" && f.moveData && f.moveData.heavy && !f.moveData.isUlt && !f.moveData.proj) {
@@ -2584,13 +2874,33 @@
           const rx = mv.hb ? Math.max(38, (mv.hb[2] - 42) * 0.72) : 64;
           ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5.5;
           ctx.beginPath(); ctx.ellipse(rx * 0.35, -18, rx, 14, 0, -Math.PI * 0.2, Math.PI * 0.85); ctx.stroke();
+        } else if (mv.specialKind === "halberdSpin") {
+          // 360° Spinning Crimson-Pink Flame Halberd Vortex!
+          const ph = performance.now() * 0.038;
+          for (let k = 0; k < 3; k++) {
+            const wy = -46 - k * 34;
+            const wr = 84 + k * 10;
+            ctx.strokeStyle = k % 2 === 0 ? "#ec4899" : "#fda4af";
+            ctx.lineWidth = 5.5 - k * 0.8;
+            ctx.beginPath();
+            ctx.ellipse(-36, wy, wr, 18, 0, ph + k * 1.5, ph + k * 1.5 + Math.PI * 1.55);
+            ctx.stroke();
+          }
+        } else if (mv.specialKind === "armorRush") {
+          // Blazing Crimson Fist Dash Shock Cone!
+          ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.arc(32, -74, 42, -Math.PI * 0.42, Math.PI * 0.42); ctx.stroke();
+          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(40, -74, 30, -Math.PI * 0.35, Math.PI * 0.35); ctx.stroke();
         } else if (mv.specialKind === "dpSlash") {
-          // Swirling Rising Dragon Tornado Sword Vortex!
+          // Swirling Rising Tornado Vortex (tinted to character accent!)
           const ph = performance.now() * 0.03;
+          const c1 = f.charId === "crimson" ? "#fb7185" : "#7dd3fc";
+          const c2 = f.charId === "crimson" ? "#fbcfe8" : "#e0f2fe";
           for (let k = 0; k < 4; k++) {
             const wy = -30 - k * 42;
             const wr = 52 + k * 12;
-            ctx.strokeStyle = k % 2 === 0 ? "#7dd3fc" : "#e0f2fe";
+            ctx.strokeStyle = k % 2 === 0 ? c1 : c2;
             ctx.lineWidth = 5 - k * 0.6;
             ctx.beginPath();
             ctx.ellipse(-28, wy, wr, 14, -0.18, ph + k, ph + k + Math.PI * 1.4);
@@ -2598,7 +2908,7 @@
           }
         } else if (mv.specialKind === "diveSlash") {
           // Blazing Diagonal Meteor Dive Streak!
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 8;
+          ctx.strokeStyle = f.def.accent; ctx.lineWidth = 8;
           ctx.beginPath(); ctx.moveTo(-75, -155); ctx.lineTo(42, -16); ctx.stroke();
           ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.moveTo(-62, -142); ctx.lineTo(46, -12); ctx.stroke();
@@ -2832,7 +3142,7 @@
         ctx.beginPath(); ctx.moveTo(0, 154); ctx.lineTo(W, 124); ctx.lineTo(W, 348); ctx.lineTo(0, 378); ctx.closePath(); ctx.clip();
         ctx.fillStyle = "#090f1d"; ctx.fillRect(0, 110, W, 280);
         if (assetsReady) {
-          const ciImg = c.charId === "azure" ? imgs.cutinP1 : imgs.cutinP2;
+          const ciImg = c.charId === "azure" ? imgs.cutinP1 : (c.charId === "crimson" ? imgs.cutinP3 : imgs.cutinP2);
           const dw = 560, dh = 315;
           const dx = (c.side === 0 ? 0 : W - dw) + slide;
           ctx.drawImage(ciImg, dx, 102, dw, dh);
